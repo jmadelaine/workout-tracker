@@ -1,0 +1,62 @@
+import React from 'react';
+import _ from 'lodash';
+import Util from './../../utils/util.js';
+import AddExerciseToWorkoutForm from './AddExerciseToWorkoutForm.js';
+import WorkoutExercisesDisplay from './WorkoutExercisesDisplay.js';
+
+class WorkoutEditPanel extends React.Component {
+    state = {
+        workoutName: '',
+        workoutExercises: []
+    };
+
+    componentDidMount = () => {
+        // Create local copy of workout on state so we can edit
+        // and choose to save or discard changes before writing to db
+        this.setState({
+            workoutName: this.props.workout.name,
+            workoutExercises: _.cloneDeep(this.props.workout.exercises)
+        });
+    };
+
+
+    addExercise = (exercise, sets, reps) => {
+        this.setState((prevState) => ({
+            workoutExercises: prevState.workoutExercises.concat({
+                id: Util.generateId(),
+                exercise: exercise,
+                sets: sets,
+                reps: reps
+            })
+        }));
+    };
+
+    removeExercise = (id) => {
+        this.setState((prevState) => ({
+            workoutExercises: prevState.workoutExercises.filter(e => e.id !== id)
+        }));
+    };
+
+    saveWorkout = () => {
+        let editedWorkout = {
+            id: this.props.workout.id,
+            name: this.state.workoutName,
+            exercises: this.state.workoutExercises
+        };
+
+        this.props.saveWorkout(editedWorkout);
+    }
+
+    render() {
+        return (
+            <div className="edit-panel">
+                <h1>{this.state.workoutName}</h1>
+                <AddExerciseToWorkoutForm exercises={this.props.exercises} addExercise={this.addExercise} />
+                <WorkoutExercisesDisplay workoutExercises={this.state.workoutExercises} removeExercise={this.removeExercise} />
+                <button className="button-large" onClick={this.saveWorkout}>Save</button>
+            </div>
+        );
+    }
+}
+
+export default WorkoutEditPanel;

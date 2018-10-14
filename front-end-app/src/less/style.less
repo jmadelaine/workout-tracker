@@ -1,0 +1,229 @@
+@default-font-family: 'roboto', 'helvetica', 'arial', 'sans-serif';
+    @background-white: #fff;
+    @text-back-light: #F5F8F9;
+    @container-back-light: #D0D9E5;
+    @text-back-dark: #90ABC4;
+    @background-dark: #344351;
+    @background-dark-shadow: #2A3844;
+    @text-dark: #2A3844;
+    @text-light: #F5F8F9;
+
+h1, h2, h3, h4, h5, h6, p, a, span, label, div, button {
+    font-size: 1em;
+    font-family: @default-font-family;
+    color: @text-dark;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+body {
+    margin: 0;
+    background: @background-white;
+}
+
+// MENU
+.main-menu {
+    width: 160px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    background: @text-back-dark;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.main-menu-item {
+    padding: 8px;
+    margin: 4px 0;
+    cursor: pointer;
+    font-weight: bold;
+    display: block;
+}
+
+// Page
+.page-base {
+    margin: 0 0 0 160px;
+}
+
+.page {
+    .page-base;
+}
+
+.page-heading {
+    width: 100%;
+    padding: 16px;
+    border-bottom: 8px solid @container-back-light;
+}
+
+.page-sidebar {
+    width: 300px;
+    background: @container-back-light;
+    border-radius: 4px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.page-content {
+    padding: 8px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+// Clickable
+.clickable-text {
+    cursor: pointer;
+}
+
+.clickable-text:hover {
+    text-decoration: underline; 
+}
+
+.button-base {
+    background: linear-gradient(@background-dark, @background-dark-shadow);
+    border: none;
+    border-radius: 4px;
+    color: @text-light;
+    cursor: pointer;
+    display: inline-block;
+    margin: 8px;
+}
+
+.button-medium {
+    .button-base;
+    font-size: 1em;
+    padding: 8px;
+}
+
+.button-medium:hover {
+    background: linear-gradient(@background-dark-shadow, @background-dark);
+}
+
+.button-large {
+    .button-base;
+    font-size: 1em;
+    padding: 12px;
+}
+
+.button-large:hover {
+    background: linear-gradient(@background-dark-shadow, @background-dark);
+}
+
+// TABLE
+.table-base {
+    background: @container-back-light;
+    margin: 8px;
+    padding: 0 0 8px 0;
+    border-radius: 4px;
+    min-height: 276px;
+}
+
+.workout-table {
+    .table-base;
+    display: inline-block;
+    vertical-align: top;
+    width:800px;
+}
+
+.table-row-heading {
+    padding: 12px 12px;
+    background: @text-back-dark;
+    border-radius: 4px 4px 0 0;
+    font-weight: bold;
+    margin: 0 0 12px 0;
+}
+
+.table-row-entry {
+    padding: 11px 0;
+    border: 1px solid @text-back-light;
+    border-radius: 4px;
+    background: @text-back-light;
+    cursor: move;
+    margin: 12px;
+}
+
+.table-row-entry:hover {
+    border: 1px solid @text-back-dark;
+}
+
+.table-cell-content {
+    width: 100%;
+    padding: 12px 0;
+}
+
+.table-row-form {
+    width: 500px;
+    display: inline-block;
+    border-radius: 4px;
+    margin: 32px 12px 12px 12px;
+    background: @text-back-light;
+}
+
+.table-cell-input {
+    .table-cell-content;
+    box-sizing: border-box;
+    border: none;
+    background: none;
+    outline-width: 0;
+}
+
+.table-cell-base {
+    box-sizing: border-box;
+    display: inline-block;
+}
+
+.table-cell-50 {
+    .table-cell-base;
+    padding: 0 12px;
+    width: 50%;
+}
+
+.table-cell-20 {
+    .table-cell-base;
+    padding: 0 12px;
+    width: 20%;
+}
+
+.table-cell-10 {
+    .table-cell-base;
+    padding: 0 12px;
+    width: 10%;
+}
+
+// Input, Forms
+.form-base {
+    box-sizing: border-box;
+ //   width: 100%;
+    background: @container-back-light;
+    padding: 8px;
+    margin: 8px;
+    border-radius: 4px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.add-exercise-form {
+    .form-base;
+    width: 300px;
+}
+
+.form-section {
+    padding: 4px;
+}
+
+.form-input {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 4px;
+    border: none;
+    margin: 0;
+    padding: 8px;
+    font-size: 1em;
+    background: @text-back-light;
+    outline-width: 0;    
+}
