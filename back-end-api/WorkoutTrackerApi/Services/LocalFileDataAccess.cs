@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using WorkoutTrackerApi.Models;
 using WorkoutTrackerApi.Services.Interfaces;
 
@@ -32,7 +33,25 @@ namespace WorkoutTrackerApi.Services
 
         public void SaveUserWorkout(Workout workout)
         {
-            throw new NotImplementedException();
+            var dataString = File.ReadAllText(_userWorkoutFilePath);
+            var workouts = JsonConvert.DeserializeObject<List<Workout>>(dataString);
+
+            var existingWorkout = workouts.Where(w => w.Id == workout.Id).FirstOrDefault();
+
+            if (existingWorkout != null)
+            {
+                workouts.Remove(existingWorkout);
+            }
+
+            workouts.Add(workout);
+
+            workouts = workouts.OrderBy(w => w.Name).ToList();
+
+            var newDataString = JsonConvert.SerializeObject(workouts);
+
+            // write to file
+
+            File.WriteAllText(_userWorkoutFilePath, newDataString);
         }
     }
 }

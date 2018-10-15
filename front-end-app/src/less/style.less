@@ -46,6 +46,51 @@ body {
     display: block;
 }
 
+// Error Popup
+
+.error-popup-container {
+    min-width: 300px;
+    box-sizing: border-box;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    display: inline-block;
+}
+
+.error-popup {
+    padding: 16px;
+    margin: 0 0 8px 0;
+    border-radius: 4px;
+    background: #701;
+    display: block;
+    clear: both;
+    min-width: 300px;
+    position: relative;
+}
+
+.error-popup-message {
+    color: @text-light;
+    display: block;
+}
+
+.error-popup-close-button {
+    color: @text-light;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 20px;
+    height: 20px;
+    background: #901;
+    border-radius: 50%;
+    cursor: pointer;
+    text-align: center;
+}
+
+.error-popup-close-button:hover {
+    background: #b01;
+}
+
 // Page
 .page-base {
     margin: 0 0 0 160px;
@@ -59,6 +104,7 @@ body {
     width: 100%;
     padding: 16px;
     border-bottom: 8px solid @container-back-light;
+    box-sizing: border-box;
 }
 
 .page-sidebar {

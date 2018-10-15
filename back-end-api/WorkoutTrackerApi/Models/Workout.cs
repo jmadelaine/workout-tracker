@@ -1,11 +1,15 @@
-﻿using System.Collections.Generic;
+﻿using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace WorkoutTrackerApi.Models
 {
     public class Workout
     {
+        [JsonProperty(PropertyName = "id")]
         public string Id { get; set; }
+        [JsonProperty(PropertyName = "name")]
         public string Name { get; set; }
+        [JsonProperty(PropertyName = "exercises")]
         public List<WorkoutExercise> Exercises { get; set; }
     }
 }

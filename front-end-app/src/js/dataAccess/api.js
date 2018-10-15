@@ -19,7 +19,7 @@ Api.getUserWorkouts = () => {
 }
 
 Api.saveUserWorkout = (workout) => {
-    let endpoint = '';
+    let endpoint = 'http://localhost:56969/userdata/saveuserworkout';
 
     console.log('Saving workout to API...');
 

@@ -6,24 +6,27 @@ import DiaryPage from './DiaryPage/DiaryPage.js';
 import DashboardPage from './DashboardPage/DashboardPage.js';
 import StatsPage from './StatsPage/StatsPage.js';
 import Api from '../dataAccess/api.js';
+import ErrorPopupContainer from './ErrorPopup/ErrorPopupContainer.js';
+import Util from './../utils/util.js';
 
 class App extends React.Component {
   state = {
+    errors: [],
     page: Pages.create,
     exercises: [],
     userWorkouts: []
   };
 
+  componentDidCatch(error, info) {
+    // Display fallback UI
+    // You can also log the error to an error reporting service
+    console.log('App => componentDidCatch => handle errors here!');
+  }
+
   componentDidMount = () => {
     this.getExercises();
     this.getUserWorkouts();
   }
-
-  setPage = (page) => {
-    this.setState({
-      page: page
-    });
-  };
 
   getExercises = () => {
     Api.getExercises()
@@ -32,8 +35,8 @@ class App extends React.Component {
           exercises: response.data
         });
       })
-      .catch((ex) => {
-        console.error('Could not retrieve exercises from service - ' + ex.message);
+      .catch((error) => {
+        this.pushErrorToErrors('Retrieve exercises', error);
       });
   };
 
@@ -44,12 +47,47 @@ class App extends React.Component {
           userWorkouts: response.data
         });
       })
-      .catch((ex) => {
-        console.error('Could not retrieve user workouts from service - ' + ex.message);
+      .catch((error) => {
+        this.pushErrorToErrors('Retrieve user workouts', error);
       });
   };
 
+  setPage = (page) => {
+    this.setState({
+      page: page
+    });
+  };
+
+  pushErrorToErrors = (action, error) => {
+    let errorId = Util.generateId();
+    this.setState((prevState) => ({
+      errors: prevState.errors.concat({
+        id: errorId,
+        action: action,
+        reason: error.message
+      })
+    }));
+  };
+
+  popErrorFromErrors = (id) => {
+    this.setState((prevState) => ({
+      errors: prevState.errors.filter(e => e.id !== id)
+    }));
+  };
+
+  getErrorPopup = () => {
+    if (this.state.errors.length > 0) {
+      return (
+        <ErrorPopupContainer errors={this.state.errors} removeError={this.popErrorFromErrors} />
+      );
+    }
+
+    return false;
+  };
+
   render() {
+    let errorPopup = this.getErrorPopup();
+
     let currentPage;
 
     switch (this.state.page) {
@@ -73,6 +111,7 @@ class App extends React.Component {
 
     return (
       <div>
+        {errorPopup}
         <MainMenu setPage={this.setPage} />
         {currentPage}
       </div>

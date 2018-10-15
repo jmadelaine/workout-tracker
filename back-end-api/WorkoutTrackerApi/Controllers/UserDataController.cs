@@ -37,7 +37,7 @@ namespace WorkoutTrackerApi.Controllers
 
         [HttpPost]
         [Route("saveuserworkout")]
-        public IActionResult SaveUserWorkout(Workout workout)
+        public IActionResult SaveUserWorkout([FromBody]Workout workout)
         {
             try
             {
