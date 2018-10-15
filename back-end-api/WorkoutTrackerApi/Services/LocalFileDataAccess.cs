@@ -14,8 +14,8 @@ namespace WorkoutTrackerApi.Services
 
         public LocalFileDataAccess()
         {
-            _userWorkoutFilePath = "C:\\GitHome\\WorkoutTracker\\testData\\userWorkouts.json";
-            _exercisesFilePath = "C:\\GitHome\\WorkoutTracker\\testData\\exercises.json";
+            _userWorkoutFilePath = ".\\..\\..\\testData\\userWorkouts.json";
+            _exercisesFilePath = ".\\..\\..\\testData\\exercises.json";
         }
 
         public List<Exercise> GetExercises()
