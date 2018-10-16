@@ -31,7 +31,7 @@ namespace WorkoutTrackerApi.Controllers
             }
             catch (Exception e)
             {
-                return NotFound();
+                return NotFound(e.Message);
             }
         }
 
@@ -47,7 +47,7 @@ namespace WorkoutTrackerApi.Controllers
             }
             catch (Exception e)
             {
-                return NotFound();
+                return NotFound(e.Message);
             }
         }
     }

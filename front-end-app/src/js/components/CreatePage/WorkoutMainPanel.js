@@ -5,21 +5,26 @@ class WorkoutMainPanel extends React.Component {
 
     getWorkoutsJsx = () => {
         return (
-            this.props.workouts.map((w) =>
-                <span key={w.id} className="clickable-text" onClick={() => {this.props.openWorkoutInEditor(w.id)}}>
+            this.props.workouts.map((w) => (
+                <div
+                    key={w.id}
+                    className="clickable-text"
+                    onClick={() => { this.props.openWorkoutInEditor(w.id) }}>
                     {w.name}
-                </span>
-            )
+                </div>
+            ))
         );
     }
 
-    render () {
+    render() {
 
         const workoutItems = this.getWorkoutsJsx();
 
         return (
             <div className="main-panel">
-                <span>Workouts:</span>
+            <div className="panel-heading">
+                <span className="panel-heading-text">Workouts</span>
+            </div>
                 <div>
                     {workoutItems}
                 </div>

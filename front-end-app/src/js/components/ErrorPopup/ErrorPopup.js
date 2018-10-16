@@ -1,8 +1,9 @@
 import React from 'react';
+import Svg from './../../utils/Svg.js';
 
 class ErrorPopup extends React.Component {
     state = {
-        counter: 6,
+        counter: 100,
         timer: null
     };
 
@@ -40,7 +41,10 @@ class ErrorPopup extends React.Component {
         const e = this.props.error;
         return (
             <div className="error-popup">
-                <div className="error-popup-close-button" onClick={this.handleClick}>x</div>
+                <Svg
+                    className="error-popup-close-button-svg"
+                    onClick={this.handleClick}
+                    src="src/img/close1.svg" />
                 <span className="error-popup-message">Error</span>
                 <span className="error-popup-message">Task: {e.action}</span>
                 <span className="error-popup-message">Reason: {e.reason}</span>

@@ -28,7 +28,6 @@ class CreateWorkoutAddExerciseForm extends React.Component {
     }
 
     handleChange = (event) => {
-        console.log(event.target);
         this.setState({ [event.target.id]: event.target.value });
     };
 
@@ -70,7 +69,9 @@ class CreateWorkoutAddExerciseForm extends React.Component {
         }
 
         return (
-            <form className="add-exercise-form" onSubmit={this.handleSubmit}>
+            <form
+                className="add-exercise-form"
+                onSubmit={this.handleSubmit}>
                 <datalist id="Exercises">
                     {exerciseOptions}
                 </datalist>
@@ -96,17 +97,42 @@ class CreateWorkoutAddExerciseForm extends React.Component {
                     <option>19</option>
                     <option>20</option>
                 </datalist>
-                <div className="form-section">
-                    <input className="form-input" list="Exercises" id="name" placeholder="Exercise..." value={this.state.name} onChange={this.handleChange} />
+                <div
+                    className="form-section">
+                    <input
+                        className="form-input"
+                        list="Exercises"
+                        id="name"
+                        placeholder="Exercise..."
+                        value={this.state.name}
+                        onChange={this.handleChange} />
                 </div>
-                <div className="form-section">
-                    <input className="form-input" list="Integers" id="sets" placeholder="Sets..." value={this.state.sets} onChange={this.handleChange} />
+                <div
+                    className="form-section">
+                    <input
+                        className="form-input"
+                        list="Integers"
+                        id="sets"
+                        placeholder="Sets..."
+                        value={this.state.sets}
+                        onChange={this.handleChange} />
                 </div>
-                <div className="form-section">
-                    <input className="form-input" list="Integers" id="reps" placeholder="Reps..." value={this.state.reps} onChange={this.handleChange} />
+                <div
+                    className="form-section">
+                    <input
+                        className="form-input"
+                        list="Integers"
+                        id="reps"
+                        placeholder="Reps..."
+                        value={this.state.reps}
+                        onChange={this.handleChange} />
                 </div>
-                <div className="form-section">
-                    <input className="button-medium" type="submit" value="Add" />
+                <div
+                    className="form-section">
+                    <input
+                        className="button-medium"
+                        type="submit"
+                        value="Add" />
                 </div>
             </form>
         );

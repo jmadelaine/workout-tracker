@@ -62,10 +62,9 @@ class CreatePage extends React.Component {
 
         return (
             <div className="page">
-                <PageHeading pageHeading="Workout Creator" pageSubHeading="Create workouts here" />
+                <PageHeading pageHeading="Workout Creator" />
                 <div className="page-body">
                     {currentPanel}
-
                 </div>
             </div>
         );

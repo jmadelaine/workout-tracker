@@ -1,8 +1,8 @@
 import React from 'react';
 import _ from 'lodash';
 import Util from './../../utils/util.js';
-import AddExerciseToWorkoutForm from './AddExerciseToWorkoutForm.js';
-import WorkoutExercisesDisplay from './WorkoutExercisesDisplay.js';
+import WorkoutExercisesTable from './WorkoutExercisesTable.js';
+import EditWorkoutNameForm from './EditWorkoutNameForm.js';
 
 class WorkoutEditPanel extends React.Component {
     state = {
@@ -19,6 +19,11 @@ class WorkoutEditPanel extends React.Component {
         });
     };
 
+    changeName = (name) => {
+        this.setState({
+            workoutName: name
+        });
+    };
 
     addExercise = (exercise, sets, reps) => {
         this.setState((prevState) => ({
@@ -49,11 +54,22 @@ class WorkoutEditPanel extends React.Component {
 
     render() {
         return (
-            <div className="edit-panel">
-                <h1>{this.state.workoutName}</h1>
-                <AddExerciseToWorkoutForm exercises={this.props.exercises} addExercise={this.addExercise} />
-                <WorkoutExercisesDisplay workoutExercises={this.state.workoutExercises} removeExercise={this.removeExercise} />
-                <button className="button-large" onClick={this.saveWorkout}>Save</button>
+            <div
+                className="edit-panel">
+                <div className="panel-heading">
+                    <span className="panel-heading-text">Edit Workout</span>
+                </div>
+                <EditWorkoutNameForm
+                    name={this.props.workout.name}
+                    changeName={this.changeName} />
+                <WorkoutExercisesTable
+                    exercises={this.props.exercises}
+                    workoutExercises={this.state.workoutExercises}
+                    addExercise={this.addExercise}
+                    removeExercise={this.removeExercise} />
+                <button
+                    className="button-large"
+                    onClick={this.saveWorkout}>Save</button>
             </div>
         );
     }
