@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
-import Util from './../../utils/util';
+import Util from '../../../utils/util';
 
-class CreateWorkoutAddExerciseForm extends React.Component {
+class TableRowAddExerciseForm extends React.Component {
     state = {
         name: '',
         sets: '',
@@ -69,8 +69,8 @@ class CreateWorkoutAddExerciseForm extends React.Component {
         }
 
         return (
-            <form
-                className="add-exercise-form"
+            <div
+                className="table-row-form"
                 onSubmit={this.handleSubmit}>
                 <datalist id="Exercises">
                     {exerciseOptions}
@@ -98,9 +98,9 @@ class CreateWorkoutAddExerciseForm extends React.Component {
                     <option>20</option>
                 </datalist>
                 <div
-                    className="form-section">
+                    className="table-row-form-section-50pc">
                     <input
-                        className="form-input"
+                        className="table-row-form-input"
                         list="Exercises"
                         id="name"
                         placeholder="Exercise..."
@@ -108,9 +108,9 @@ class CreateWorkoutAddExerciseForm extends React.Component {
                         onChange={this.handleChange} />
                 </div>
                 <div
-                    className="form-section">
+                    className="table-row-form-section-20pc">
                     <input
-                        className="form-input"
+                        className="table-row-form-input"
                         list="Integers"
                         id="sets"
                         placeholder="Sets..."
@@ -118,9 +118,9 @@ class CreateWorkoutAddExerciseForm extends React.Component {
                         onChange={this.handleChange} />
                 </div>
                 <div
-                    className="form-section">
+                    className="table-row-form-section-20pc">
                     <input
-                        className="form-input"
+                        className="table-row-form-input"
                         list="Integers"
                         id="reps"
                         placeholder="Reps..."
@@ -128,15 +128,14 @@ class CreateWorkoutAddExerciseForm extends React.Component {
                         onChange={this.handleChange} />
                 </div>
                 <div
-                    className="form-section">
-                    <input
-                        className="button-medium"
-                        type="submit"
-                        value="Add" />
+                    className="table-row-form-section-10pc">
+                    <span
+                        className="clickable-text"
+                        onClick={this.handleSubmit}>Add</span>
                 </div>
-            </form>
+            </div>
         );
     };
 }
 
-export default CreateWorkoutAddExerciseForm;
+export default TableRowAddExerciseForm;

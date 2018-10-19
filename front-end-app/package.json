@@ -1,7 +1,7 @@
 {
   "name": "workout-tracker",
   "version": "1.0.0",
-  "description": "A workout tracker",
+  "description": "a workout tracker",
   "private": true,
   "main": "index.js",
   "scripts": {
@@ -9,7 +9,7 @@
     "build": "webpack"
   },
   "keywords": [],
-  "author": "jonathan",
+  "author": "jonathan madelaine",
   "license": "ISC",
   "devDependencies": {
     "@babel/core": "^7.1.2",
@@ -33,7 +33,6 @@
   },
   "dependencies": {
     "axios": "^0.18.0",
-    "lodash": "^4.17.10",
-    "react-inline-svg": "^1.1.0"
+    "lodash": "^4.17.10"
   }
 }

@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React from "react";
 
 const PageHeading = (props) => {
     return (
@@ -8,4 +8,4 @@ const PageHeading = (props) => {
     );
 };
 
-export default PageHeading; 
+export default PageHeading;

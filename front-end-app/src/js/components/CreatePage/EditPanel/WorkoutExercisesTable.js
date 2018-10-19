@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import TableRowAddButton from './TableRowAddButton.js';
 import TableRowAddExerciseForm from './TableRowNewExerciseForm.js';
 import TableRowExerciseItem from './TableRowExerciseItem.js';
+import UiBlanket from '../../common/UiBlanket';
 
 class WorkoutExercisesTable extends React.Component {
     state = {
@@ -16,9 +17,9 @@ class WorkoutExercisesTable extends React.Component {
             return (
                 this.props.workoutExercises.map((e) => (
                     <TableRowExerciseItem
-                    key={e.id}
-                    exercise={e}
-                    removeExercise={this.props.removeExercise} />
+                        key={e.id}
+                        exercise={e}
+                        removeExercise={this.props.removeExercise} />
                 ))
             );
         }
@@ -48,10 +49,7 @@ class WorkoutExercisesTable extends React.Component {
         const exerciseItems = this.getWorkoutExercisesJsx();
 
         let tableRowAddNew = (this.state.editingNewExercise) ?
-            <TableRowAddExerciseForm
-                exercises={this.props.exercises}
-                onBlur={this.setEditingNewExerciseToFalse}
-                addExercise={this.addExercise} /> :
+            <UiBlanket /> :
             <TableRowAddButton
                 handleClick={this.setEditingNewExerciseToTrue} />;
 

@@ -4,6 +4,11 @@ class WorkoutMainPanel extends React.Component {
     state = {};
 
     getWorkoutsJsx = () => {
+
+        if(!this.props.workouts) {
+            return false;
+        }
+        
         return (
             this.props.workouts.map((w) => (
                 <div

@@ -1,8 +1,7 @@
 import React from 'react';
-import _ from 'lodash';
-import Util from './../../utils/util.js';
+import Util from '../../../utils/util.js';
 import WorkoutExercisesTable from './WorkoutExercisesTable.js';
-import EditWorkoutNameForm from './EditWorkoutNameForm.js';
+import EditableTextField from '../../common/editableFields/EditableTextField';
 
 class WorkoutEditPanel extends React.Component {
     state = {
@@ -15,11 +14,11 @@ class WorkoutEditPanel extends React.Component {
         // and choose to save or discard changes before writing to db
         this.setState({
             workoutName: this.props.workout.name,
-            workoutExercises: _.cloneDeep(this.props.workout.exercises)
+            workoutExercises: Object.assign(this.props.workout.exercises)
         });
     };
 
-    changeName = (name) => {
+    setName = (name) => {
         this.setState({
             workoutName: name
         });
@@ -59,16 +58,16 @@ class WorkoutEditPanel extends React.Component {
                 <div className="panel-heading">
                     <span className="panel-heading-text">Edit Workout</span>
                 </div>
-                <EditWorkoutNameForm
-                    name={this.props.workout.name}
-                    changeName={this.changeName} />
+                <EditableTextField
+                value={this.state.workoutName}
+                onConfirmEdit={this.setName} />
                 <WorkoutExercisesTable
                     exercises={this.props.exercises}
                     workoutExercises={this.state.workoutExercises}
                     addExercise={this.addExercise}
                     removeExercise={this.removeExercise} />
                 <button
-                    className="button-large"
+                    className="button"
                     onClick={this.saveWorkout}>Save</button>
             </div>
         );

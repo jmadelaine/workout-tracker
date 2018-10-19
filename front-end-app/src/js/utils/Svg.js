@@ -5,7 +5,7 @@ import SVG from 'react-inlinesvg';
 class Svg extends React.Component {
   svgWrapper = ({ dangerouslySetInnerHTML, className }) => {
     return (
-      <span
+      <div
         onClick={this.props.onClick}
         dangerouslySetInnerHTML={dangerouslySetInnerHTML}
         className={className}

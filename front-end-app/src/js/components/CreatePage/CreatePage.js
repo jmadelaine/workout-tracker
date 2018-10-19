@@ -1,9 +1,9 @@
-import React, { Component } from 'react';
-import PageHeading from './../GenericPage/PageHeading.js';
-import Panels from './../../enums/pagePanels.js';
-import MainPanel from './WorkoutMainPanel.js';
-import EditPanel from './WorkoutEditPanel.js';
-import Api from './../../dataAccess/api.js';
+import React from 'react';
+import PageHeading from '../common/PageHeading';
+import Panels from './../../enums/pagePanels';
+import MainPanel from './MainPanel/MainPanel';
+import EditPanel from './EditPanel/EditPanel';
+import Api from './../../dataAccess/api';
 
 class CreatePage extends React.Component {
     state = {

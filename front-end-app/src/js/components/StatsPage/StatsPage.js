@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import PageHeading from './../GenericPage/PageHeading.js';
+import PageHeading from '../common/PageHeading.js';
 import Page from '../../enums/pages.js';
 
 class StatsPage extends React.Component {

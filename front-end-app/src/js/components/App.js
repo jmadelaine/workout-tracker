@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React from 'react';
 import MainMenu from './MainMenu/MainMenu.js';
 import Pages from '../enums/pages.js';
 import CreatePage from './CreatePage/CreatePage.js';
