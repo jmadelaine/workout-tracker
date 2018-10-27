@@ -10,7 +10,7 @@ Api.getExercises = () => {
     return axios.get(endpoint);
 }
 
-Api.getUserWorkouts = () => {
+Api.getWorkouts = () => {
     let endpoint = 'http://localhost:56969/userdata/getuserworkouts';
 
     console.log('fetching user\'s workouts from ' + endpoint);
@@ -18,7 +18,7 @@ Api.getUserWorkouts = () => {
     return axios.get(endpoint);
 }
 
-Api.saveUserWorkout = (workout) => {
+Api.saveWorkout = (workout) => {
     let endpoint = 'http://localhost:56969/userdata/saveuserworkout';
 
     console.log('Saving workout to API...');

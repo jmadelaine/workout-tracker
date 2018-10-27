@@ -26,12 +26,13 @@ class WorkoutEditPanel extends React.Component {
 
     addExercise = (exercise, sets, reps) => {
         this.setState((prevState) => ({
-            workoutExercises: prevState.workoutExercises.concat({
+            workoutExercises: [...prevState.workoutExercises,
+            {
                 id: Util.generateId(),
                 exercise: exercise,
                 sets: sets,
                 reps: reps
-            })
+            }]
         }));
     };
 
@@ -59,8 +60,8 @@ class WorkoutEditPanel extends React.Component {
                     <span className="panel-heading-text">Edit Workout</span>
                 </div>
                 <EditableTextField
-                value={this.state.workoutName}
-                onConfirmEdit={this.setName} />
+                    value={this.state.workoutName}
+                    onConfirmEdit={this.setName} />
                 <WorkoutExercisesTable
                     exercises={this.props.exercises}
                     workoutExercises={this.state.workoutExercises}

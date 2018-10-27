@@ -1,33 +1,25 @@
 import React from 'react';
-import MainMenu from './MainMenu/MainMenu.js';
-import Pages from '../enums/pages.js';
-import CreatePage from './CreatePage/CreatePage.js';
-import DiaryPage from './DiaryPage/DiaryPage.js';
-import DashboardPage from './DashboardPage/DashboardPage.js';
-import StatsPage from './StatsPage/StatsPage.js';
-import Api from '../dataAccess/api.js';
-import ErrorPopupContainer from './ErrorPopup/ErrorPopupContainer.js';
-import Util from './../utils/util.js';
+import Api from '../dataAccess/api';
+import Util from '../utils/util';
+import pageTypes from './../enums/pageTypes';
+import ErrorContainer from './errors/ErrorContainer';
+import MainMenu from './common/navigation/MainMenu/MainMenu';
+import Page from './common/Page/Page';
 
 class App extends React.Component {
   state = {
     errors: [],
-    page: Pages.create,
+    breadcrumbs: [],
     exercises: [],
-    userWorkouts: []
+    workouts: []
   };
-
-  componentDidCatch(error, info) {
-    // Display fallback UI
-    // You can also log the error to an error reporting service
-    console.log('App => componentDidCatch => handle errors here!');
-  }
 
   componentDidMount = () => {
     this.getExercises();
-    this.getUserWorkouts();
+    this.getWorkouts();
   }
 
+  // Initialization
   getExercises = () => {
     Api.getExercises()
       .then((response) => {
@@ -36,84 +28,77 @@ class App extends React.Component {
         });
       })
       .catch((error) => {
-        this.pushErrorToErrors('Retrieve exercises', error);
+        this.pushErrorToErrorQueue('Retrieve exercises', error);
       });
   };
 
-  getUserWorkouts = () => {
-    Api.getUserWorkouts()
+  getWorkouts = () => {
+    Api.getWorkouts()
       .then((response) => {
         this.setState({
-          userWorkouts: response.data
+          workouts: response.data
         });
       })
       .catch((error) => {
-        this.pushErrorToErrors('Retrieve user workouts', error);
+        this.pushErrorToErrorQueue('Retrieve user workouts', error);
       });
   };
 
-  setPage = (page) => {
-    this.setState({
-      page: page
-    });
-  };
-
-  pushErrorToErrors = (action, error) => {
+  // Errors
+  pushErrorToErrorQueue = (action, error) => {
     let errorId = Util.generateId();
     this.setState((prevState) => ({
-      errors: prevState.errors.concat({
+      errors: [...prevState.errors,
+      {
         id: errorId,
         action: action,
         reason: error.message
-      })
+      }]
     }));
   };
 
-  popErrorFromErrors = (id) => {
+  popErrorFromErrorQueue = (id) => {
     this.setState((prevState) => ({
       errors: prevState.errors.filter(e => e.id !== id)
     }));
   };
 
-  getErrorPopup = () => {
-    if (this.state.errors.length > 0) {
-      return (
-        <ErrorPopupContainer errors={this.state.errors} removeError={this.popErrorFromErrors} />
-      );
-    }
+  // Breadcrumbs
+  addBreadcrumb = (page) => {
+    this.setState((prevState) => ({
+      breadcrumbs: [...prevState.breadcrumbs, page]
+    }));
+  };
 
-    return false;
+  removeBreadcrumb = () => {
+    if (this.state.breadcrumbs.length > 0) {
+      this.setState((prevState) => ({
+        breadcrumbs: prevState.breadcrumbs.slice(0, prevState.breadcrumbs.length - 1)
+      }));
+    }
+  };
+
+  setFirstBreadcrumb = (page) => {
+    this.setState({
+      breadcrumbs: [page]
+    });
+  };
+
+  getCurrentPageType = () => {
+    let crumbs = this.state.breadcrumbs;
+    return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : pageTypes.dashboard;
   };
 
   render() {
-    let errorPopup = this.getErrorPopup();
-
-    let currentPage;
-
-    switch (this.state.page) {
-      case Pages.diary:
-        currentPage = (<DiaryPage exercises={this.state.exercises} />);
-        break;
-      case Pages.create:
-        currentPage = (<CreatePage
-          exercises={this.state.exercises}
-          workouts={this.state.userWorkouts}
-          updateWorkouts={this.getUserWorkouts} />);
-        break;
-      case Pages.stats:
-        currentPage = (<StatsPage exercises={this.state.exercises} />);
-        break;
-      case Pages.dashboard:
-      default:
-        currentPage = (<DashboardPage exercises={this.state.exercises} />);
-        break;
-    }
+    let currentPageType = this.getCurrentPageType();
 
     return (
       <div>
-        {errorPopup}
-        <MainMenu setPage={this.setPage} />
-        {currentPage}
+        <ErrorContainer
+          errors={this.state.errors}
+          removeError={this.popErrorFromErrorQueue} />
+        <MainMenu setPage={this.setFirstBreadcrumb} />
+        <Page pageType={currentPageType} />
       </div>
     );
   };

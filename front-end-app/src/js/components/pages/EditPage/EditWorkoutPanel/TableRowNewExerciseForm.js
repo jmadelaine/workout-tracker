@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React from 'react';
 import Util from '../../../utils/util';
 
 class TableRowAddExerciseForm extends React.Component {

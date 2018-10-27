@@ -1,6 +1,6 @@
 import React from 'react';
 
-class WorkoutMainPanel extends React.Component {
+class EditorMainPanel extends React.Component {
     state = {};
 
     getWorkoutsJsx = () => {
@@ -38,4 +38,4 @@ class WorkoutMainPanel extends React.Component {
     }
 }
 
-export default WorkoutMainPanel;
+export default EditorMainPanel;

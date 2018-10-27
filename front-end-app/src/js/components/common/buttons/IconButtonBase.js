@@ -1,7 +1,7 @@
 import React from 'react';
 import Svg from '../../../utils/Svg';
 
-const IconButton = (props) => {
+const IconButtonBase = (props) => {
     return (
         <Svg
             className="icon-button"
@@ -10,4 +10,4 @@ const IconButton = (props) => {
     );
 };
 
-export default IconButton;
+export default IconButtonBase;
