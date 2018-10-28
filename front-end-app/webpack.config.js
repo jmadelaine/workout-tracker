@@ -31,9 +31,6 @@ module.exports = {
                 'css-loader', // translates CSS into CommonJS
                 'less-loader' // compiles Less to CSS
             ]
-        }, {
-            test: /\.svg$/,
-            loader: 'svg-inline-loader'
         }]
     },
     plugins: [

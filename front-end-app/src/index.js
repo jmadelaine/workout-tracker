@@ -1,7 +1,15 @@
 import './less/style.less';
 import React from 'react';
 import { render } from 'react-dom';
+import { Provider } from 'react-redux';
+import configureStore from './js/redux/store/configureStore';
 import App from "./js/components/App.js";
 
+const store = configureStore();
 const rootElement = document.getElementById("root");
-rootElement ? render(<App />, rootElement) : false;
+rootElement ? render(
+    <Provider store={store}>
+        <App />
+    </Provider>,
+    rootElement
+) : false;

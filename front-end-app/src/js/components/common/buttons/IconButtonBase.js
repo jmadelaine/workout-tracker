@@ -1,12 +1,12 @@
 import React from 'react';
-import Svg from '../../../utils/Svg';
 
 const IconButtonBase = (props) => {
     return (
-        <Svg
-            className="icon-button"
-            onClick={props.onClick}
-            src={props.src} />
+        <div className={props.className} onClick={props.handleClick}>
+            <svg viewBox="0 0 24 24">
+                <path d={props.icon} />
+            </svg>
+        </div >
     );
 };
 

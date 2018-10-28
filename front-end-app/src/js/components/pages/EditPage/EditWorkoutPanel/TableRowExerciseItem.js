@@ -1,5 +1,6 @@
 import React from 'react';
 import IconButton from '../../common/buttons/IconButtonBase';
+// TODO:
 
 class TableRowExerciseItem extends React.Component {
     state = {};
@@ -17,7 +18,7 @@ class TableRowExerciseItem extends React.Component {
                         </span>
                         <IconButton
                             onClick={() => { this.props.removeExercise(e.id) }}
-                            src="src/img/svg/edit.svg" />
+                            src="src/img/icons/edit.svg" />
                     </div>
                 </div>
                 <div className="table-cell-20">
@@ -27,7 +28,7 @@ class TableRowExerciseItem extends React.Component {
                         </span>
                         <IconButton
                             onClick={() => { this.props.removeExercise(e.id) }}
-                            src="src/img/svg/edit.svg" />
+                            src="src/img/icons/edit.svg" />
                     </div>
                 </div>
                 <div className="table-cell-20">
@@ -37,13 +38,13 @@ class TableRowExerciseItem extends React.Component {
                         </span>
                         <IconButton
                             onClick={() => { this.props.removeExercise(e.id) }}
-                            src="src/img/svg/edit.svg" />
+                            src="src/img/icons/edit.svg" />
                     </div>
                 </div>
                 <div className="table-cell-10">
                     <IconButton
                         onClick={() => { this.props.removeExercise(e.id) }}
-                        src="src/img/svg/edit.svg" />
+                        src="src/img/icons/edit.svg" />
                 </div>
             </div>
         );

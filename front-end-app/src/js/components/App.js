@@ -1,15 +1,17 @@
 import React from 'react';
-import Api from '../dataAccess/api';
-import Util from '../utils/util';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import api from '../dataAccess/api';
+import util from '../utils/util';
 import pageTypes from './../enums/pageTypes';
 import ErrorContainer from './errors/ErrorContainer';
 import MainMenu from './common/navigation/MainMenu/MainMenu';
 import Page from './common/Page/Page';
+import breadcrumbActions from '../redux/actions/breadcrumbActions';
 
 class App extends React.Component {
   state = {
     errors: [],
-    breadcrumbs: [],
     exercises: [],
     workouts: []
   };
@@ -21,7 +23,7 @@ class App extends React.Component {
 
   // Initialization
   getExercises = () => {
-    Api.getExercises()
+    api.getExercises()
       .then((response) => {
         this.setState({
           exercises: response.data
@@ -33,7 +35,7 @@ class App extends React.Component {
   };
 
   getWorkouts = () => {
-    Api.getWorkouts()
+    api.getWorkouts()
       .then((response) => {
         this.setState({
           workouts: response.data
@@ -46,7 +48,7 @@ class App extends React.Component {
 
   // Errors
   pushErrorToErrorQueue = (action, error) => {
-    let errorId = Util.generateId();
+    let errorId = util.generateId();
     this.setState((prevState) => ({
       errors: [...prevState.errors,
       {
@@ -63,29 +65,8 @@ class App extends React.Component {
     }));
   };
 
-  // Breadcrumbs
-  addBreadcrumb = (page) => {
-    this.setState((prevState) => ({
-      breadcrumbs: [...prevState.breadcrumbs, page]
-    }));
-  };
-
-  removeBreadcrumb = () => {
-    if (this.state.breadcrumbs.length > 0) {
-      this.setState((prevState) => ({
-        breadcrumbs: prevState.breadcrumbs.slice(0, prevState.breadcrumbs.length - 1)
-      }));
-    }
-  };
-
-  setFirstBreadcrumb = (page) => {
-    this.setState({
-      breadcrumbs: [page]
-    });
-  };
-
   getCurrentPageType = () => {
-    let crumbs = this.state.breadcrumbs;
+    let crumbs = this.props.breadcrumbs;
     return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : pageTypes.dashboard;
   };
 
@@ -97,11 +78,23 @@ class App extends React.Component {
         <ErrorContainer
           errors={this.state.errors}
           removeError={this.popErrorFromErrorQueue} />
-        <MainMenu setPage={this.setFirstBreadcrumb} />
+        <MainMenu setPage={this.props.breadcrumbActions.setFirstBreadcrumb} />
         <Page pageType={currentPageType} />
       </div>
     );
   };
 }
 
-export default App;
+function mapStateToProps(state, ownProps) {
+  return {
+    breadcrumbs: state.breadcrumbs.breadcrumbs
+  };
+}
+
+function mapDispatchToProps(dispatch) {
+  return {
+    breadcrumbActions: bindActionCreators(breadcrumbActions, dispatch)
+  };
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(App);

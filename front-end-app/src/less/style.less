@@ -1,15 +1,16 @@
 @main-menu-height: 48px;
 @default-font-family: 'roboto', 'helvetica', 'arial', 'sans-serif';
 @white: #FFF;
-@lightest: #F2F5F9;
-@lighter: #E8ECF2;
-@light: #D7E0EA;
-@mid-light: #C9D4E0;
-@mid: #8DABC1;
-@mid-shadow: #2E4051;
-@dark: #465460;
-@error: #993030;
-@success: #309930;
+@lightest: #F2F6F9;
+@lighter: #E1EBF4;
+@light: #CEDFED;
+@mid-light: #BED3E2;
+@mid: #59A6D6;
+@mid-shadow: #59A6D6;
+@dark-light: #515D66;
+@dark: #30383D;
+@error: #B2423A;
+@success: #3AB25A;
 @semi-transparent: #00000080;
 @transparent: #00000000;
 
@@ -90,6 +91,7 @@ body {
     cursor: pointer;
     font-weight: bold;
     display: inline-block;
+    color: @lightest;
 }
 
 // Page
@@ -103,33 +105,19 @@ body {
 
 .page-heading {
     width: 100%;
-    padding: 8px 16px;
+    padding: 0;
     box-sizing: border-box;
     background: @mid;
     display: flex;
-    font-size: 1.375em;
-}
-
-.page-heading-button-base {
-    padding: 8px;
-    width: 40px;
-    box-sizing: border-box;
-}
-
-.page-heading-left-button {
-    .page-heading-button-base;
-}
-
-.page-heading-right-button {
-    .page-heading-button-base;
 }
 
 .page-heading-text {
     flex: 1;
-    padding: 8px;
-    box-sizing: border-box;
+    padding: 10px;
     font-weight: bold;
     text-align: center;
+    font-size: 1.375em;
+    color: @lightest;
 }
 
 .page-body {
@@ -192,26 +180,25 @@ body {
 }
 
 .icon-button svg {
-    width: 0.875em;
-    height: 0.875em;
+    width: 1em;
+    height: 1em;
     fill: @dark;
 }
 
-.menu-icon-button {
+.icon-button-heading {
     display: inline-block;
-    width: 1em; 
-    height: 1em;
-    border: 1px solid @transparent;
-    padding: 0;
+    width: 1.375em;
+    height: 1.375em;
+    padding: 12px 16px;
     margin: 0;
     text-align: center;
     cursor: pointer;
 }
 
-.menu-icon-button svg {
-    width: 0.875em;
-    height: 0.875em;
-    fill: @dark;
+.icon-button-heading svg {
+    width: 1.375em;
+    height: 1.375em;
+    fill: @lightest;
 }
 
 .button {

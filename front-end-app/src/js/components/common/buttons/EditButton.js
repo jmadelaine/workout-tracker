@@ -1,11 +1,13 @@
 import React from 'react';
-import IconButton from './IconButtonBase';
+import IconButtonBase from './IconButtonBase';
+import { ICONS } from '../../../constants';
 
 const EditButton = (props) => {
     return (
-        <IconButton
-            onClick={props.onClick}
-            src="src/img/svg/edit.svg" />
+        <IconButtonBase
+            className="icon-button"
+            handleClick={props.handleClick}
+            icon={ICONS.EDIT} />
     );
 };
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import Svg from './../../utils/Svg.js';
+import CloseButton from '../common/buttons/NotificationCloseButton';
 
 class ErrorPopup extends React.Component {
     state = {
@@ -41,10 +41,7 @@ class ErrorPopup extends React.Component {
         const e = this.props.error;
         return (
             <div className="error-popup">
-                <Svg
-                    className="error-popup-close-button-svg"
-                    onClick={this.handleClick}
-                    src="src/img/close1.svg" />
+                <CloseButton handleClick={this.handleClick} />
                 <span className="error-popup-message">Error</span>
                 <span className="error-popup-message">Task: {e.action}</span>
                 <span className="error-popup-message">Reason: {e.reason}</span>

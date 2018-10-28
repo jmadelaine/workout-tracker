@@ -1,8 +1,8 @@
 import axios from 'axios';
 
-function Api() { }
+function api() { }
 
-Api.getExercises = () => {
+api.getExercises = () => {
     let endpoint = 'http://localhost:56969/exercises/getexercises';
 
     console.log('fetching exercises from ' + endpoint);
@@ -10,7 +10,7 @@ Api.getExercises = () => {
     return axios.get(endpoint);
 }
 
-Api.getWorkouts = () => {
+api.getWorkouts = () => {
     let endpoint = 'http://localhost:56969/userdata/getuserworkouts';
 
     console.log('fetching user\'s workouts from ' + endpoint);
@@ -18,7 +18,7 @@ Api.getWorkouts = () => {
     return axios.get(endpoint);
 }
 
-Api.saveWorkout = (workout) => {
+api.saveWorkout = (workout) => {
     let endpoint = 'http://localhost:56969/userdata/saveuserworkout';
 
     console.log('Saving workout to API...');
@@ -26,4 +26,4 @@ Api.saveWorkout = (workout) => {
    return axios.post(endpoint, workout);
 }
 
-export default Api;
+export default api;

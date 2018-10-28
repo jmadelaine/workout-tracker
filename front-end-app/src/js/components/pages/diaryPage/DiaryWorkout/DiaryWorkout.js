@@ -24,7 +24,7 @@ class DiaryWorkout extends React.Component {
             <div className="diary-workout">
                 <DiaryWorkoutHeading
                     text={this.props.workout.name}
-                    handleClickOptions="TODO" />
+                    handleClickMore="TODO" />
                 {exercisesJsx}
             </div>
         );

@@ -9,8 +9,8 @@ const DiaryWorkoutHeading = (props) => {
                 {props.text}
             </div>
             <div
-                className="diary-workout-options-button"
-                onClick={props.handleClickOptions} />
+                className="diary-workout-more-button"
+                onClick={props.handleClickMore} />
         </div>
     );
 };

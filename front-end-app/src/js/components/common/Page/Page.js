@@ -2,9 +2,9 @@ import React from 'react';
 import pageTypes from '../../../enums/pageTypes';
 import Pages from '../../pages/Pages';
 import PageHeading from './PageHeading';
-import MenuButton from './PageHeadingMenuButton';
-import BackButton from './PageHeadingBackButton';
-import OptionsButton from './PageHeadingOptionsButton';
+import MenuButton from '../buttons/HeadingMenuButton';
+import BackButton from '../buttons/HeadingBackButton';
+import MoreButton from '../buttons/HeadingMoreButton';
 
 class Page extends React.Component {
     getPageHeading = () => {
@@ -15,7 +15,7 @@ class Page extends React.Component {
                 <MenuButton /> :
                 <BackButton />;
 
-        let rightButton = <OptionsButton />;
+        let rightButton = <MoreButton />;
 
         return (
             <PageHeading
