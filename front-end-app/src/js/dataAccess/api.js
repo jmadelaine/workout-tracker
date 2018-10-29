@@ -8,9 +8,15 @@ api.getExercises = () => {
     return axios.get(endpoint);
 }
 
-api.getWorkouts = () => {
-    let endpoint = 'http://localhost:56969/userdata/getuserworkouts';
-    console.log('fetching user workouts from ' + endpoint);
+api.saveExercise = (exercise) => {
+    let endpoint = 'http://localhost:56969/exercises/saveexercise';
+    console.log('saving exercise...');
+    return axios.post(endpoint, exercise);
+}
+
+api.getWorkoutTemplates = () => {
+    let endpoint = 'http://localhost:56969/workouttemplates/getworkouttemplates';
+    console.log('fetching user workout templates from ' + endpoint);
     return axios.get(endpoint);
 }
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.AspNetCore.Mvc;
+using WorkoutTrackerApi.Models;
 using WorkoutTrackerApi.Services.Interfaces;
 
 namespace WorkoutTrackerApi.Controllers
@@ -18,7 +19,7 @@ namespace WorkoutTrackerApi.Controllers
 
         [HttpGet]
         [Route("getexercises")]
-        public IActionResult GetUserWorkouts()
+        public IActionResult GetExercises()
         {
             try
             {
@@ -28,7 +29,23 @@ namespace WorkoutTrackerApi.Controllers
             }
             catch (Exception e)
             {
-                return NotFound();
+                return NotFound(e.Message);
+            }
+        }
+
+        [HttpPost]
+        [Route("saveexercise")]
+        public IActionResult SaveExercise([FromBody]Exercise exercise)
+        {
+            try
+            {
+                _exerciseService.SaveExercise(exercise);
+
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                return NotFound(e.Message);
             }
         }
     }

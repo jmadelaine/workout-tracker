@@ -5,8 +5,9 @@ namespace WorkoutTrackerApi.Services.Interfaces
 {
     public interface IDataAccess
     {
-        List<Workout> GetUserWorkouts();
-        void SaveUserWorkout(Workout workout);
+        List<WorkoutTemplate> GetWorkoutTemplates();
+        void SaveWorkoutTemplate(WorkoutTemplate workout);
         List<Exercise> GetExercises();
+        void SaveExercise(Exercise exercise);
     }
 }

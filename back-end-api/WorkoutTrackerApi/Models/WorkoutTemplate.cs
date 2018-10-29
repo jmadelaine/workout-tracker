@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace WorkoutTrackerApi.Models
 {
-    public class Workout
+    public class WorkoutTemplate
     {
         [JsonProperty(PropertyName = "id")]
         public string Id { get; set; }

@@ -22,7 +22,7 @@ namespace WorkoutTrackerApi
             services.AddMvc();
 
             services.AddSingleton<IDataAccess, LocalFileDataAccess>();
-            services.AddTransient<IUserDataService, UserDataService>();
+            services.AddTransient<IWorkoutTemplateService, WorkoutTemplateService>();
             services.AddTransient<IExerciseService, ExerciseService>();
         }
 

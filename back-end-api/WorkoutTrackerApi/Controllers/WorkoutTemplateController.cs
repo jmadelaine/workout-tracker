@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using WorkoutTrackerApi.Models;
 using WorkoutTrackerApi.Services.Interfaces;
@@ -9,18 +7,18 @@ namespace WorkoutTrackerApi.Controllers
 {
     [Consumes("application/json")]
     [Produces("application/json")]
-    [Route("userdata")]
-    public class UserDataController : Controller
+    [Route("workouttemplates")]
+    public class WorkoutTemplateController : Controller
     {
-        private readonly IUserDataService _userDataService;
+        private readonly IWorkoutTemplateService _userDataService;
 
-        public UserDataController(IUserDataService userDataService)
+        public WorkoutTemplateController(IWorkoutTemplateService userDataService)
         {
             _userDataService = userDataService;
         }
 
         [HttpGet]
-        [Route("getuserworkouts")]
+        [Route("getworkouttemplates")]
         public IActionResult GetUserWorkouts()
         {
             try
@@ -36,8 +34,8 @@ namespace WorkoutTrackerApi.Controllers
         }
 
         [HttpPost]
-        [Route("saveuserworkout")]
-        public IActionResult SaveUserWorkout([FromBody]Workout workout)
+        [Route("saveworkouttemplate")]
+        public IActionResult SaveUserWorkout([FromBody]WorkoutTemplate workout)
         {
             try
             {

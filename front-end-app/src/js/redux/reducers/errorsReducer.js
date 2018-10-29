@@ -5,7 +5,8 @@ const initialState = {
 };
 
 function errorsReducer(state = initialState, action) {
-        switch (action.type) {
+    switch (action.type) {
+
         case ERRORS.ADD:
             return {
                 ...state,

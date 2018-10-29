@@ -10,12 +10,12 @@ namespace WorkoutTrackerApi.Services
 {
     public class LocalFileDataAccess : IDataAccess
     {
-        private readonly string _userWorkoutFilePath;
+        private readonly string _workoutTemplatesFilePath;
         private readonly string _exercisesFilePath;
 
         public LocalFileDataAccess()
         {
-            _userWorkoutFilePath = ".\\..\\..\\testData\\userWorkouts.json";
+            _workoutTemplatesFilePath = ".\\..\\..\\testData\\workoutTemplates.json";
             _exercisesFilePath = ".\\..\\..\\testData\\exercises.json";
         }
 
@@ -25,16 +25,37 @@ namespace WorkoutTrackerApi.Services
             return JsonConvert.DeserializeObject<List<Exercise>>(dataString);
         }
 
-        public List<Workout> GetUserWorkouts()
+        public void SaveExercise(Exercise exercise)
         {
-            var dataString = File.ReadAllText(_userWorkoutFilePath);
-            return JsonConvert.DeserializeObject<List<Workout>>(dataString);
+            var dataString = File.ReadAllText(_exercisesFilePath);
+            var exercises = JsonConvert.DeserializeObject<List<Exercise>>(dataString);
+
+            var existingExercise = exercises.Where(w => w.Id == exercise.Id).FirstOrDefault();
+
+            if (existingExercise != null)
+            {
+                exercises.Remove(existingExercise);
+            }
+
+            exercises.Add(exercise);
+
+            exercises = exercises.OrderBy(e => e.Name).ToList();
+
+            var newDataString = JsonConvert.SerializeObject(exercises);
+
+            File.WriteAllText(_exercisesFilePath, newDataString);
         }
 
-        public void SaveUserWorkout(Workout workout)
+        public List<WorkoutTemplate> GetWorkoutTemplates()
         {
-            var dataString = File.ReadAllText(_userWorkoutFilePath);
-            var workouts = JsonConvert.DeserializeObject<List<Workout>>(dataString);
+            var dataString = File.ReadAllText(_workoutTemplatesFilePath);
+            return JsonConvert.DeserializeObject<List<WorkoutTemplate>>(dataString);
+        }
+
+        public void SaveWorkoutTemplate(WorkoutTemplate workout)
+        {
+            var dataString = File.ReadAllText(_workoutTemplatesFilePath);
+            var workouts = JsonConvert.DeserializeObject<List<WorkoutTemplate>>(dataString);
 
             var existingWorkout = workouts.Where(w => w.Id == workout.Id).FirstOrDefault();
 
@@ -49,9 +70,7 @@ namespace WorkoutTrackerApi.Services
 
             var newDataString = JsonConvert.SerializeObject(workouts);
 
-            // write to file
-
-            File.WriteAllText(_userWorkoutFilePath, newDataString);
+            File.WriteAllText(_workoutTemplatesFilePath, newDataString);
         }
     }
 }

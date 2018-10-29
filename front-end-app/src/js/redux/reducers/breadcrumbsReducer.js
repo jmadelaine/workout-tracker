@@ -5,7 +5,8 @@ const initialState = {
 };
 
 function breadcrumbsReducer(state = initialState, action) {
-        switch (action.type) {
+    switch (action.type) {
+
         case BREADCRUMBS.ADD:
             return {
                 ...state,

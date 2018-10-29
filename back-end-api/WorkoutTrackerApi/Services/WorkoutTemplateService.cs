@@ -5,21 +5,21 @@ using WorkoutTrackerApi.Services.Interfaces;
 
 namespace WorkoutTrackerApi.Services
 {
-    public class UserDataService : IUserDataService
+    public class WorkoutTemplateService : IWorkoutTemplateService
     {
         private readonly IDataAccess _dataAccess;
 
-        public UserDataService(IDataAccess dataAccess)
+        public WorkoutTemplateService(IDataAccess dataAccess)
         {
             _dataAccess = dataAccess;
         }
 
-        public List<Workout> GetUserWorkouts()
+        public List<WorkoutTemplate> GetUserWorkouts()
         {
-            return _dataAccess.GetUserWorkouts();
+            return _dataAccess.GetWorkoutTemplates();
         }
 
-        public void SaveUserWorkout(Workout workout)
+        public void SaveUserWorkout(WorkoutTemplate workout)
         {
             if (workout == null
                 || string.IsNullOrEmpty(workout.Id)
@@ -44,7 +44,7 @@ namespace WorkoutTrackerApi.Services
                 // Also need to check that the stated exercise id is a valid exercise in the exercises db
             }
 
-            _dataAccess.SaveUserWorkout(workout);
+            _dataAccess.SaveWorkoutTemplate(workout);
         }
     }
 }

@@ -1,7 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import api from '../dataAccess/api';
 import { generateId } from '../utils/util';
 import pageTypes from './../enums/pageTypes';
 import ErrorContainer from './errors/ErrorContainer';
@@ -9,43 +8,14 @@ import MainMenu from './common/navigation/MainMenu/MainMenu';
 import Page from './common/Page/Page';
 import * as breadcrumbActions from '../redux/actions/breadcrumbActions';
 import * as errorActions from '../redux/actions/errorActions';
+import * as exerciseActions from '../redux/actions/exerciseActions';
+import * as workoutTemplateActions from '../redux/actions/workoutTemplateActions';
 
 class App extends React.Component {
-  state = {
-    errors: [],
-    exercises: [],
-    workouts: []
-  };
-
   componentDidMount = () => {
-    this.getExercises();
-    this.getWorkouts();
+    this.props.actions.loadExercises();
+    this.props.actions.loadWorkoutTemplates();
   }
-
-  // Initialization
-  getExercises = () => {
-    api.getExercises()
-      .then((response) => {
-        this.setState({
-          exercises: response.data
-        });
-      })
-      .catch((error) => {
-        this.pushErrorToErrorQueue('Retrieve exercises', error);
-      });
-  };
-
-  getWorkouts = () => {
-    api.getWorkouts()
-      .then((response) => {
-        this.setState({
-          workouts: response.data
-        });
-      })
-      .catch((error) => {
-        this.pushErrorToErrorQueue('Retrieve user workouts', error);
-      });
-  };
 
   // Errors
   pushErrorToErrorQueue = (action, error) => {
@@ -89,6 +59,8 @@ function mapStateToProps(state, ownProps) {
 function mapDispatchToProps(dispatch) {
   return {
     actions: bindActionCreators({
+      ...exerciseActions,
+      ...workoutTemplateActions,
       ...breadcrumbActions,
       ...errorActions
     }, dispatch)
