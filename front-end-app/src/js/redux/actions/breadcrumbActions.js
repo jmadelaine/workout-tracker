@@ -1,24 +1,21 @@
-function breadcrumbActions() { }
+import { BREADCRUMBS } from '../actionTypes';
 
-breadcrumbActions.addBreadcrumb = (breadcrumb) => {
+export function addBreadcrumb(breadcrumb) {
     return {
-        type: 'ADD_BREADCRUMB',
+        type: BREADCRUMBS.ADD,
         breadcrumb: breadcrumb
     };
 };
 
-breadcrumbActions.removeBreadcrumb = () => {
+export function removeBreadcrumb() {
     return {
-        type: 'REMOVE_BREADCRUMB'
+        type: BREADCRUMBS.REMOVE
     };
 };
 
-breadcrumbActions.setFirstBreadcrumb = (breadcrumb) => {
+export function setFirstBreadcrumb(breadcrumb) {
     return {
-        type: 'SET_FIRST_BREADCRUMB',
+        type: BREADCRUMBS.SET_FIRST,
         breadcrumb: breadcrumb
     };
-};
-
-export default breadcrumbActions;
-
+}

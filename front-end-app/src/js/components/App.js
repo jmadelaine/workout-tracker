@@ -2,12 +2,13 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import api from '../dataAccess/api';
-import util from '../utils/util';
+import { generateId } from '../utils/util';
 import pageTypes from './../enums/pageTypes';
 import ErrorContainer from './errors/ErrorContainer';
 import MainMenu from './common/navigation/MainMenu/MainMenu';
 import Page from './common/Page/Page';
-import breadcrumbActions from '../redux/actions/breadcrumbActions';
+import * as breadcrumbActions from '../redux/actions/breadcrumbActions';
+import * as errorActions from '../redux/actions/errorActions';
 
 class App extends React.Component {
   state = {
@@ -48,21 +49,14 @@ class App extends React.Component {
 
   // Errors
   pushErrorToErrorQueue = (action, error) => {
-    let errorId = util.generateId();
-    this.setState((prevState) => ({
-      errors: [...prevState.errors,
-      {
-        id: errorId,
-        action: action,
-        reason: error.message
-      }]
-    }));
-  };
+    let errorId = generateId();
+    let newError = {
+      id: errorId,
+      action: action,
+      reason: error.message
+    };
 
-  popErrorFromErrorQueue = (id) => {
-    this.setState((prevState) => ({
-      errors: prevState.errors.filter(e => e.id !== id)
-    }));
+    this.props.actions.addError(newError);
   };
 
   getCurrentPageType = () => {
@@ -76,9 +70,9 @@ class App extends React.Component {
     return (
       <div>
         <ErrorContainer
-          errors={this.state.errors}
-          removeError={this.popErrorFromErrorQueue} />
-        <MainMenu setPage={this.props.breadcrumbActions.setFirstBreadcrumb} />
+          errors={this.props.errors}
+          removeError={this.props.actions.removeError} />
+        <MainMenu setPage={this.props.actions.setFirstBreadcrumb} />
         <Page pageType={currentPageType} />
       </div>
     );
@@ -87,13 +81,17 @@ class App extends React.Component {
 
 function mapStateToProps(state, ownProps) {
   return {
-    breadcrumbs: state.breadcrumbs.breadcrumbs
+    breadcrumbs: state.breadcrumbs.breadcrumbs,
+    errors: state.errors.errors
   };
 }
 
 function mapDispatchToProps(dispatch) {
   return {
-    breadcrumbActions: bindActionCreators(breadcrumbActions, dispatch)
+    actions: bindActionCreators({
+      ...breadcrumbActions,
+      ...errorActions
+    }, dispatch)
   };
 };
 

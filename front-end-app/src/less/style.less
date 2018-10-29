@@ -3,12 +3,12 @@
 @white: #FFF;
 @lightest: #F2F6F9;
 @lighter: #E1EBF4;
-@light: #CEDFED;
+@light: #D5E3EF;
 @mid-light: #BED3E2;
-@mid: #59A6D6;
-@mid-shadow: #59A6D6;
+@mid: #3EA2E0;
+@mid-shadow: #4FA2D6;
 @dark-light: #515D66;
-@dark: #30383D;
+@dark: #282F33;
 @error: #B2423A;
 @success: #3AB25A;
 @semi-transparent: #00000080;
@@ -80,7 +80,6 @@ body {
     left: 0;
     z-index: 1000;
     background: @mid;
-    padding: 8px 16px;
     box-sizing: border-box;
     text-align: center;
 }
@@ -91,7 +90,6 @@ body {
     cursor: pointer;
     font-weight: bold;
     display: inline-block;
-    color: @lightest;
 }
 
 // Page
@@ -113,10 +111,10 @@ body {
 
 .page-heading-text {
     flex: 1;
-    padding: 10px;
+    padding: 8px;
     font-weight: bold;
     text-align: center;
-    font-size: 1.375em;
+    font-size: 24px;
     color: @lightest;
 }
 
@@ -187,17 +185,41 @@ body {
 
 .icon-button-heading {
     display: inline-block;
-    width: 1.375em;
-    height: 1.375em;
-    padding: 12px 16px;
+    width: 24px;
+    height: 24px;
+    padding: 11px 16px 10px 16px;
     margin: 0;
     text-align: center;
     cursor: pointer;
 }
 
+.icon-button-heading:hover svg {
+    fill: @light;
+}
+
 .icon-button-heading svg {
-    width: 1.375em;
-    height: 1.375em;
+    width: 1.5em;
+    height: 1.5em;
+    fill: @lightest;
+}
+
+.icon-button-menu {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    padding: 11px 16px 10px 16px;
+    margin: 0;
+    text-align: center;
+    cursor: pointer;
+}
+
+.icon-button-menu:hover svg {
+    fill: @light;
+}
+
+.icon-button-menu svg {
+    width: 1.5em;
+    height: 1.5em;
     fill: @lightest;
 }
 

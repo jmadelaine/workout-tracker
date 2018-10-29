@@ -1,5 +1,5 @@
 import React from 'react';
-import Util from '../../../utils/util.js';
+import { generateId } from '../../../utils/util.js';
 import WorkoutExercisesTable from './WorkoutExercisesTable.js';
 import EditableTextField from '../../common/editableFields/EditableTextField';
 
@@ -28,7 +28,7 @@ class WorkoutEditPanel extends React.Component {
         this.setState((prevState) => ({
             workoutExercises: [...prevState.workoutExercises,
             {
-                id: Util.generateId(),
+                id: generateId(),
                 exercise: exercise,
                 sets: sets,
                 reps: reps

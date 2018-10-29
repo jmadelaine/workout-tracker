@@ -1,0 +1,11 @@
+export const ERRORS = {
+    ADD: 'ERRORS_ADD',
+    REMOVE: 'ERRORS_REMOVE'
+};
+
+export const BREADCRUMBS = {
+    ADD: 'BREADCRUMBS_ADD',
+    REMOVE: 'BREADCRUMBS_REMOVE',
+    SET_FIRST: 'BREADCRUMBS_SET_FIRST'
+};
+

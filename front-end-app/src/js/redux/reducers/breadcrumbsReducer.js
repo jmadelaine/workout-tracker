@@ -1,22 +1,24 @@
+import { BREADCRUMBS } from '../actionTypes';
+
 const initialState = {
     breadcrumbs: []
 };
 
-function breadcrumbReducer(state = initialState, action) {
+function breadcrumbsReducer(state = initialState, action) {
         switch (action.type) {
-        case 'ADD_BREADCRUMB':
+        case BREADCRUMBS.ADD:
             return {
                 ...state,
                 breadcrumbs: [...state.breadcrumbs, action.breadcrumb]
             };
 
-        case 'REMOVE_BREADCRUMB':
+        case BREADCRUMBS.REMOVE:
             return (state.breadcrumbs.length > 0) ? {
                 ...state,
                 breadcrumbs: [...state.breadcrumbs.slice(0, state.breadcrumbs.length - 1)]
             } : state;
 
-        case 'SET_FIRST_BREADCRUMB':
+        case BREADCRUMBS.SET_FIRST:
             return {
                 ...state,
                 breadcrumbs: [action.breadcrumb]
@@ -27,4 +29,4 @@ function breadcrumbReducer(state = initialState, action) {
     }
 }
 
-export default breadcrumbReducer;
+export default breadcrumbsReducer;

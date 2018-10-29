@@ -1,5 +1,5 @@
 import React from 'react';
-import Util from '../../../utils/util';
+import { isPositiveInteger } from '../../../utils/util';
 
 class TableRowAddExerciseForm extends React.Component {
     state = {
@@ -11,11 +11,11 @@ class TableRowAddExerciseForm extends React.Component {
     validateStateValues = () => {
         let valid = true;
 
-        if (!Util.isPositiveInteger(this.state.sets)) {
+        if (!isPositiveInteger(this.state.sets)) {
             console.log("Sets not a valid number");
             valid = false;
         }
-        if (!Util.isPositiveInteger(this.state.reps)) {
+        if (!isPositiveInteger(this.state.reps)) {
             console.log("Reps not a valid number");
             valid = false;
         }
