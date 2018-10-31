@@ -1,0 +1,6 @@
+export default {
+    error: 'Error',
+    info: 'Info',
+    success: 'Success',
+    warning: 'Warning'
+};

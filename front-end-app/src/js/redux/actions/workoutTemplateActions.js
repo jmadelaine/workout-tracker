@@ -1,5 +1,7 @@
 import { WORKOUT_TEMPLATES } from '../actionTypes';
 import api from '../../dataAccess/api';
+import { addNotification } from './notificationActions';
+import notificationTypes from '../../enums/notificationTypes';
 
 export function loadWorkoutTemplatesSuccess(workoutTemplates) {
     return {
@@ -14,10 +16,7 @@ export function loadWorkoutTemplates() {
             dispatch(loadWorkoutTemplatesSuccess(response.data));
         })
         .catch((error) => {
-            console.log(error);
+           dispatch(addNotification(notificationTypes.error, 'Failed to load workout templates'));
         });
-        // .catch((error) => {
-        //     this.pushErrorToErrorQueue('Retrieve workout templates', error);
-        // });
     };
 }

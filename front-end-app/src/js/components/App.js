@@ -1,13 +1,13 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { generateId } from '../utils/util';
-import pageTypes from './../enums/pageTypes';
-import ErrorContainer from './errors/ErrorContainer';
+import pageTypes from '../enums/pageTypes';
+
+import NotificationContainer from './notifications/NotificationContainer';
 import MainMenu from './common/navigation/MainMenu/MainMenu';
 import Page from './common/Page/Page';
 import * as breadcrumbActions from '../redux/actions/breadcrumbActions';
-import * as errorActions from '../redux/actions/errorActions';
+import * as notificationActions from '../redux/actions/notificationActions';
 import * as exerciseActions from '../redux/actions/exerciseActions';
 import * as workoutTemplateActions from '../redux/actions/workoutTemplateActions';
 
@@ -16,18 +16,6 @@ class App extends React.Component {
     this.props.actions.loadExercises();
     this.props.actions.loadWorkoutTemplates();
   }
-
-  // Errors
-  pushErrorToErrorQueue = (action, error) => {
-    let errorId = generateId();
-    let newError = {
-      id: errorId,
-      action: action,
-      reason: error.message
-    };
-
-    this.props.actions.addError(newError);
-  };
 
   getCurrentPageType = () => {
     let crumbs = this.props.breadcrumbs;
@@ -39,9 +27,9 @@ class App extends React.Component {
 
     return (
       <div>
-        <ErrorContainer
-          errors={this.props.errors}
-          removeError={this.props.actions.removeError} />
+        <NotificationContainer
+          notifications={this.props.notifications}
+          removeNotification={this.props.actions.removeNotification} />
         <MainMenu setPage={this.props.actions.setFirstBreadcrumb} />
         <Page pageType={currentPageType} />
       </div>
@@ -52,17 +40,17 @@ class App extends React.Component {
 function mapStateToProps(state, ownProps) {
   return {
     breadcrumbs: state.breadcrumbs.breadcrumbs,
-    errors: state.errors.errors
+    notifications: state.notifications.notifications
   };
 }
 
 function mapDispatchToProps(dispatch) {
   return {
     actions: bindActionCreators({
-      ...exerciseActions,
-      ...workoutTemplateActions,
+      ...notificationActions,
       ...breadcrumbActions,
-      ...errorActions
+      ...exerciseActions,
+      ...workoutTemplateActions
     }, dispatch)
   };
 };

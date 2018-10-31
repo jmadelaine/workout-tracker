@@ -1,0 +1,34 @@
+[
+    {
+        "userId": "9492fa81-8b0e-400d-8ca3-d0a0f11810bb",
+        "date": "2018-10-30",
+        "workouts": [
+            {
+                "id": "3a9d99c4-bcda-4cb2-b993-946029845f10",
+                "exercises": [
+                    {
+                        "id": "7966e72b-8580-4ddd-b58f-7470ef28b703",
+                        "exerciseId": "6b90bcb7-7ab5-4e83-92fd-374ea609e685",
+                        "sets": 5,
+                        "reps": 5,
+                        "weightInKg": 100.00
+                    },
+                    {
+                        "id": "7966e72b-8580-4ddd-b58f-7470ef28b703",
+                        "exerciseId": "dabf8967-5f91-4810-b0f4-d0a665b9be7d",
+                        "sets": 5,
+                        "reps": 5,
+                        "weightInKg": 87.50
+                    },
+                    {
+                        "id": "7966e72b-8580-4ddd-b58f-7470ef28b703",
+                        "exerciseId": "8d88ca9e-e97e-4078-b705-458d984d4667",
+                        "sets": 5,
+                        "reps": 5,
+                        "weightInKg": 142.50
+                    }
+                ]
+            }
+        ]
+    }
+]

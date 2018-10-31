@@ -1,17 +1,17 @@
 @main-menu-height: 48px;
 @default-font-family: 'roboto', 'helvetica', 'arial', 'sans-serif';
-@white: #FFF;
 @lightest: #F2F6F9;
 @lighter: #E1EBF4;
 @light: #D5E3EF;
 @mid-light: #BED3E2;
-@mid: #3EA2E0;
-@mid-shadow: #4FA2D6;
+@mid: #47A1D8;
 @dark-light: #515D66;
 @dark: #282F33;
-@error: #B2423A;
-@success: #3AB25A;
-@semi-transparent: #00000080;
+@error: #C94430;
+@success: #2AAF39;
+@warning: #EDBA38;
+@semi-transparent-white: #ffffff5f;
+@semi-transparent-black: #0000007f;
 @transparent: #00000000;
 
 h1, h2, h3, h4, h5, h6, p, a, span, label, div, button, input {
@@ -31,44 +31,75 @@ body {
     background: @lightest;
 }
 
-// Error Popup
-.error-popup-container {
-    min-width: 300px;
+// Notifications
+.notification-container {
     box-sizing: border-box;
     position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 2;
+    top: 61px;
+    right: 0;
+    z-index: 3000;
     display: inline-block;
 }
 
-.error-popup {
+.notification-base {
     padding: 16px;
-    margin: 0 0 8px 0;
-    border-radius: 4px;
+    margin: 0 0 16px 0;
     background: @error;
-    display: block;
-    clear: both;
     min-width: 300px;
-    position: relative;
-}
-
-.error-popup-message {
-    color: @lighter;
     display: block;
+    position: relative;
+    border-radius: 3px 0 0 3px;
 }
 
-.error-popup-close-button-svg {
-    position: absolute;
-    top: 1em;
-    right: 1em;
+.notification-icon {
+    width: 32px;
+    height: 32px;
+    display: inline-block;
+    height: 100%;
 }
 
-.error-popup-close-button-svg svg {
-    fill: @lighter;
-    width: 0.875em;
-    height: 0.875em;
-    cursor: pointer;
+.notification-icon svg {
+    display: block;
+    margin: auto;
+    width: 28px;
+    height: 28px;
+    fill: @lightest;
+}
+
+.notification-text-container {
+    display: inline-block;
+    margin: 0 0 0 16px;
+}
+
+.notification-heading {
+    padding: 0 16px 0 0;
+    font-size: 0.875em;
+    color: @lightest;
+}
+
+.notification-message {
+    font-size: 0.875em;
+    color: @lightest;
+}
+
+.error-notification {
+    .notification-base;
+    background: @error;
+}
+
+.success-notification {
+    .notification-base;
+    background: @success;
+}
+
+.warning-notification {
+    .notification-base;
+    background: @warning;
+}
+
+.info-notification {
+    .notification-base;
+    background: @dark;
 }
 
 // MENU
@@ -124,6 +155,11 @@ body {
     border-radius: 4px;
 }
 
+.loading {
+    width: 100%;
+    text-align: center;
+}
+
 // Panels
 .panel {
     padding: 0;
@@ -147,7 +183,7 @@ body {
     left: 0;
     z-index: 2000;
     position: fixed;
-    background: @semi-transparent;
+    background: @semi-transparent-black;
 }
 
 .popup-dialog {
@@ -166,15 +202,18 @@ body {
     text-decoration: underline; 
 }
 
-.icon-button {
+.icon-button-base {
     display: inline-block;
-    width: 1em; 
-    height: 1em;
-    border: 1px solid @transparent;
-    padding: 0;
-    margin: 0;
     text-align: center;
     cursor: pointer;
+    margin: 0;
+}
+
+.icon-button {
+    .icon-button-base;
+    width: 1em; 
+    height: 1em;
+    padding: 0;
 }
 
 .icon-button svg {
@@ -183,18 +222,29 @@ body {
     fill: @dark;
 }
 
-.icon-button-heading {
-    display: inline-block;
+.icon-button-menu {
+    .icon-button-base;
     width: 24px;
     height: 24px;
     padding: 11px 16px 10px 16px;
     margin: 0;
-    text-align: center;
-    cursor: pointer;
 }
 
-.icon-button-heading:hover svg {
+.icon-button-menu svg {
+    width: 1.5em;
+    height: 1.5em;
+    fill: @lightest;
+}
+
+.icon-button-menu:hover svg {
     fill: @light;
+}
+
+.icon-button-heading {
+    .icon-button-base;
+    width: 24px;
+    height: 24px;
+    padding: 11px 16px 10px 16px;
 }
 
 .icon-button-heading svg {
@@ -203,24 +253,24 @@ body {
     fill: @lightest;
 }
 
-.icon-button-menu {
-    display: inline-block;
-    width: 24px;
-    height: 24px;
-    padding: 11px 16px 10px 16px;
-    margin: 0;
-    text-align: center;
-    cursor: pointer;
-}
-
-.icon-button-menu:hover svg {
+.icon-button-heading:hover svg {
     fill: @light;
 }
 
-.icon-button-menu svg {
-    width: 1.5em;
-    height: 1.5em;
-    fill: @lightest;
+.icon-button-notification {
+    .icon-button-base;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 1em; 
+    height: 1em;
+    padding: 0;
+}
+
+.icon-button-notification svg {
+    width: 1em;
+    height: 1em;
+    fill: @semi-transparent-white;
 }
 
 .button {
@@ -251,7 +301,6 @@ body {
     padding: 8px;
     font-size: 1.625em;
     outline-width: 0;    
-    background: @white;
 }
 
 .editable-text-field:hover .icon-button {

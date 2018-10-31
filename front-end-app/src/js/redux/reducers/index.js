@@ -1,14 +1,14 @@
 import {combineReducers} from 'redux';
 import breadcrumbs from './breadcrumbsReducer';
-import errors from './errorsReducer';
+import notifications from './notificationsReducer';
 import exercises from './exercisesReducer';
 import workoutTemplates from './workoutTemplatesReducer';
 
 const rootReducer = combineReducers({
-    exercises: exercises,
-    workoutTemplates: workoutTemplates,
+    notifications: notifications,
     breadcrumbs: breadcrumbs,
-    errors: errors
+    exercises: exercises,
+    workoutTemplates: workoutTemplates
 });
 
 export default rootReducer;

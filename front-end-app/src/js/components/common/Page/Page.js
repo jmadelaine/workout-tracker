@@ -36,7 +36,7 @@ class Page extends React.Component {
         return (
             <div className="page">
                 {pageHeading}
-                {/* {pageBody} */}
+                {pageBody}
             </div>
         );
     }

@@ -12,11 +12,29 @@ namespace WorkoutTrackerApi.Services
     {
         private readonly string _workoutTemplatesFilePath;
         private readonly string _exercisesFilePath;
+        private readonly string _diaryEntriesPath;
 
         public LocalFileDataAccess()
         {
             _workoutTemplatesFilePath = ".\\..\\..\\testData\\workoutTemplates.json";
             _exercisesFilePath = ".\\..\\..\\testData\\exercises.json";
+            _diaryEntriesPath = ".\\..\\..\\testData\\diaryEntries.json";
+        }
+
+        public DiaryEntry GetDiaryEntry(DateTime date)
+        {
+            var dataString = File.ReadAllText(_diaryEntriesPath);
+
+            var entries = JsonConvert.DeserializeObject<List<DiaryEntry>>(dataString);
+
+            var entry = entries.Where(e => e.Date == date).FirstOrDefault();
+
+            if(entry == null) // not saved data for current date
+            {
+                // create and return new diary entry?
+            }
+
+            return entry;
         }
 
         public List<Exercise> GetExercises()
