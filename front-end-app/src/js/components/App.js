@@ -6,10 +6,10 @@ import pageTypes from '../enums/pageTypes';
 import NotificationContainer from './notifications/NotificationContainer';
 import MainMenu from './common/navigation/MainMenu/MainMenu';
 import Page from './common/Page/Page';
-import * as breadcrumbActions from '../redux/actions/breadcrumbActions';
-import * as notificationActions from '../redux/actions/notificationActions';
-import * as exerciseActions from '../redux/actions/exerciseActions';
-import * as workoutTemplateActions from '../redux/actions/workoutTemplateActions';
+import * as breadcrumbsActions from '../redux/actions/breadcrumbsActions';
+import * as notificationsActions from '../redux/actions/notificationsActions';
+import * as exercisesActions from '../redux/actions/exercisesActions';
+import * as workoutTemplatesActions from '../redux/actions/workoutTemplatesActions';
 
 class App extends React.Component {
   componentDidMount = () => {
@@ -24,7 +24,7 @@ class App extends React.Component {
 
   render() {
     let currentPageType = this.getCurrentPageType();
-
+    
     return (
       <div>
         <NotificationContainer
@@ -47,10 +47,10 @@ function mapStateToProps(state, ownProps) {
 function mapDispatchToProps(dispatch) {
   return {
     actions: bindActionCreators({
-      ...notificationActions,
-      ...breadcrumbActions,
-      ...exerciseActions,
-      ...workoutTemplateActions
+      ...notificationsActions,
+      ...breadcrumbsActions,
+      ...exercisesActions,
+      ...workoutTemplatesActions
     }, dispatch)
   };
 };

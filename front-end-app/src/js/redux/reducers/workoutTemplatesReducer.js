@@ -7,8 +7,11 @@ const initialState = {
 function workoutTemplatesReducer(state = initialState, action) {
     switch (action.type) {
 
-        case WORKOUT_TEMPLATES.LOAD_SUCCESS:
-            return action.workoutTemplates;
+        case WORKOUT_TEMPLATES.LOAD_ALL:
+            return {
+                ...state,
+                workoutTemplates: action.workoutTemplates
+            };
 
         default:
             return state;

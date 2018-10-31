@@ -7,10 +7,13 @@ const initialState = {
 function exercisesReducer(state = initialState, action) {
     switch (action.type) {
 
-        case EXERCISES.LOAD_SUCCESS:
-            return action.exercises;
+        case EXERCISES.LOAD_ALL:
+            return {
+                ...state,
+                exercises: action.exercises
+            };
 
-        case EXERCISES.SAVE_SUCCESS:
+        case EXERCISES.SAVE_EXERCISE:
             return {
                 ...state,
                 exercises: [...state.exercises.filter((e) => e.id !== action.exercise.id), action.exercise]
