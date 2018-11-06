@@ -10,9 +10,11 @@ import * as breadcrumbsActions from '../redux/actions/breadcrumbsActions';
 import * as notificationsActions from '../redux/actions/notificationsActions';
 import * as exercisesActions from '../redux/actions/exercisesActions';
 import * as workoutTemplatesActions from '../redux/actions/workoutTemplatesActions';
+import * as dateTimeActions from '../redux/actions/dateTimeActions';
 
 class App extends React.Component {
   componentDidMount = () => {
+    this.props.actions.setCurrentDate();
     this.props.actions.loadAllExercises();
     this.props.actions.loadAllWorkoutTemplates();
   }
@@ -47,6 +49,7 @@ function mapStateToProps(state, ownProps) {
 function mapDispatchToProps(dispatch) {
   return {
     actions: bindActionCreators({
+      ...dateTimeActions,
       ...notificationsActions,
       ...breadcrumbsActions,
       ...exercisesActions,
