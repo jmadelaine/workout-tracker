@@ -1,3 +1,4 @@
+import _ from 'lodash';
 import { DIARY_ENTRIES } from '../actionTypes';
 
 const initialState = {
@@ -7,14 +8,14 @@ const initialState = {
 function diaryEntriesReducer(state = initialState, action) {
     switch (action.type) {
 
-        case DIARY_ENTRIES.LOAD_ENTRY:
+        case DIARY_ENTRIES.LOAD_ENTRIES_SUCCESS:
             // TODO: if we keep loading entries, eventually we'll need
             // to clear this array
             return {
                 ...state,
-                diaryEntries: [...state.diaryEntries, action.diaryEntry]
+                diaryEntries: _.unionBy(action.diaryEntries, state.diaryEntries, 'date')
             };
-            
+
         default:
             return state;
     }

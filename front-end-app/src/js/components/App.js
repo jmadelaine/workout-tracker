@@ -13,8 +13,8 @@ import * as workoutTemplatesActions from '../redux/actions/workoutTemplatesActio
 
 class App extends React.Component {
   componentDidMount = () => {
-    this.props.actions.loadExercises();
-    this.props.actions.loadWorkoutTemplates();
+    this.props.actions.loadAllExercises();
+    this.props.actions.loadAllWorkoutTemplates();
   }
 
   getCurrentPageType = () => {

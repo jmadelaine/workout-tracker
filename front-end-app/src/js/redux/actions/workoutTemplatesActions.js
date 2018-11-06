@@ -3,15 +3,23 @@ import api from '../../dataAccess/api';
 import { addNotification } from './notificationsActions';
 import notificationTypes from '../../enums/notificationTypes';
 
-export function loadWorkoutTemplates() {
-    return function (dispatch) {
-        return api.getWorkoutTemplates().then((response) => {
+export const loadAllWorkoutTemplates = () => {
+    return async (dispatch) => {
+        try {
             dispatch({
-                type: WORKOUT_TEMPLATES.LOAD_ALL,
+                type: WORKOUT_TEMPLATES.LOAD_ALL_REQUEST
+            });
+            const response = await api.getWorkoutTemplates();
+            dispatch({
+                type: WORKOUT_TEMPLATES.LOAD_ALL_SUCCESS,
                 workoutTemplates: response.data
             });
-        }).catch((error) => {
+        }
+        catch (error) {
+            dispatch({
+                type: WORKOUT_TEMPLATES.LOAD_ALL_FAILURE
+            });
             dispatch(addNotification(notificationTypes.error, 'Failed to load workout templates'));
-        });
+        }
     };
 }

@@ -3,15 +3,23 @@ import api from '../../dataAccess/api';
 import { addNotification } from './notificationsActions';
 import notificationTypes from '../../enums/notificationTypes';
 
-export function loadDiaryEntry(date) {
-    return function (dispatch) {
-        return api.getDiaryEntry(date).then((response) => {
+export const loadDiaryEntries = (dateFrom, dateTo) => {
+    return async (dispatch) => {
+        try {
             dispatch({
-                type: DIARY_ENTRIES.LOAD_ENTRY,
-                diaryEntry: response.data
+                type: DIARY_ENTRIES.LOAD_ENTRIES_REQUEST
             });
-        }).catch((error) => {
-            dispatch(addNotification(notificationTypes.error, 'Failed to load diary entry'));
-        });
+            const response = await api.getDiaryEntries(dateFrom, dateTo);
+            dispatch({
+                type: DIARY_ENTRIES.LOAD_ENTRIES_SUCCESS,
+                diaryEntries: response.data
+            });
+        }
+        catch (error) {
+            dispatch({
+                type: DIARY_ENTRIES.LOAD_ENTRIES_FAILURE
+            });
+            dispatch(addNotification(notificationTypes.error, 'Failed to load diary entries'));
+        }
     };
 }

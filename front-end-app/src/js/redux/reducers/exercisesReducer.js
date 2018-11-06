@@ -7,7 +7,7 @@ const initialState = {
 function exercisesReducer(state = initialState, action) {
     switch (action.type) {
 
-        case EXERCISES.LOAD_ALL:
+        case EXERCISES.LOAD_ALL_SUCCESS:
             return {
                 ...state,
                 exercises: action.exercises

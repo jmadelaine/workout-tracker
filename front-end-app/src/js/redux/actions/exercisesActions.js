@@ -3,16 +3,24 @@ import api from '../../dataAccess/api';
 import { addNotification } from './notificationsActions';
 import notificationTypes from '../../enums/notificationTypes';
 
-export function loadExercises() {
-    return function (dispatch) {
-        return api.getExercises().then((response) => {
+export const loadAllExercises = () => {
+    return async (dispatch) => {
+        try {
             dispatch({
-                type: EXERCISES.LOAD_ALL,
+                type: EXERCISES.LOAD_ALL_REQUEST
+            });
+            const response = await api.getExercises();
+            dispatch({
+                type: EXERCISES.LOAD_ALL_SUCCESS,
                 exercises: response.data
             });
-        }).catch((error) => {
-            dispatch(addNotification(notificationTypes.success, 'Failed to load exercises'));
-        });
+        }
+        catch (error) {
+            dispatch({
+                type: EXERCISES.LOAD_ALL_FAILURE
+            });
+            dispatch(addNotification(notificationTypes.error, 'Failed to load exercises'));
+        }
     };
 }
 
