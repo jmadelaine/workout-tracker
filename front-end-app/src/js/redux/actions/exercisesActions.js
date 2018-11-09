@@ -1,27 +1,27 @@
-import { EXERCISES } from '../actionTypes';
-import api from '../../dataAccess/api';
-import { addNotification } from './notificationsActions';
-import notificationTypes from '../../enums/notificationTypes';
+import { EXERCISES } from '../actionTypes'
+import api from '../../dataAccess/api'
+import { addNotification } from './notificationsActions'
+import notificationTypes from '../../enums/notificationTypes'
 
 export const loadAllExercises = () => {
     return async (dispatch) => {
         try {
             dispatch({
                 type: EXERCISES.LOAD_ALL_REQUEST
-            });
-            const response = await api.getExercises();
+            })
+            const response = await api.getExercises()
             dispatch({
                 type: EXERCISES.LOAD_ALL_SUCCESS,
                 exercises: response.data
-            });
+            })
         }
         catch (error) {
             dispatch({
                 type: EXERCISES.LOAD_ALL_FAILURE
-            });
-            dispatch(addNotification(notificationTypes.error, 'Failed to load exercises'));
+            })
+            dispatch(addNotification(notificationTypes.error, 'Failed to load exercises'))
         }
-    };
+    }
 }
 
 export function saveExercise(exercise) {
@@ -30,9 +30,9 @@ export function saveExercise(exercise) {
             dispatch({
                 type: EXERCISES.SAVE_EXERCISE,
                 exercise: response.data
-            });
+            })
         }).catch((error) => {
-            dispatch(addNotification(notificationTypes.error, 'Failed to save exercise'));
-        });
-    };
+            dispatch(addNotification(notificationTypes.error, 'Failed to save exercise'))
+        })
+    }
 }

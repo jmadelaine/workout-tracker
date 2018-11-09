@@ -1,6 +1,6 @@
-import React from 'react';
-import IconButtonBase from './IconButtonBase';
-import { ICONS } from '../../../constants';
+import React from 'react'
+import IconButtonBase from './IconButtonBase'
+import { ICONS } from '../../../constants'
 
 const EditButton = (props) => {
     return (
@@ -8,7 +8,7 @@ const EditButton = (props) => {
             className="icon-button"
             handleClick={props.handleClick}
             icon={ICONS.EDIT} />
-    );
-};
+    )
+}
 
-export default EditButton;
+export default EditButton

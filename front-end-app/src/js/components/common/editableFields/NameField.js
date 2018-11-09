@@ -1,6 +1,6 @@
-import React from 'react';
-import NameFieldInput from './EditableTextFieldEditing'; 
-import NameFieldLabel from './EditableTextFieldNotEditing'; 
+import React from 'react'
+import NameFieldInput from './EditabconstextFieldEditing' 
+import NameFieldLabel from './EditabconstextFieldNotEditing' 
 
 const NameFieldLabel = (props) => {
     return (
@@ -9,7 +9,7 @@ const NameFieldLabel = (props) => {
             onClick={props.onClick}>
             {props.name}
         </span>
-    );
+    )
 }
 
-export default NameFieldLabel;
+export default NameFieldLabel

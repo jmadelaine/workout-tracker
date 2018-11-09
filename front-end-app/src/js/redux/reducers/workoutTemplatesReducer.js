@@ -1,8 +1,8 @@
-import { WORKOUT_TEMPLATES } from '../actionTypes';
+import { WORKOUT_TEMPLATES } from '../actionTypes'
 
 const initialState = {
     workoutTemplates: []
-};
+}
 
 function workoutTemplatesReducer(state = initialState, action) {
     switch (action.type) {
@@ -11,11 +11,11 @@ function workoutTemplatesReducer(state = initialState, action) {
             return {
                 ...state,
                 workoutTemplates: action.workoutTemplates
-            };
+            }
 
         default:
-            return state;
+            return state
     }
 }
 
-export default workoutTemplatesReducer;
+export default workoutTemplatesReducer

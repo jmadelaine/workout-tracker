@@ -1,6 +1,6 @@
-import React from 'react';
-import IconButtonBase from './IconButtonBase';
-import { ICONS } from '../../../constants';
+import React from 'react'
+import IconButtonBase from './IconButtonBase'
+import { ICONS } from '../../../constants'
 
 const MenuDiaryButton = (props) => {
     return (
@@ -8,7 +8,7 @@ const MenuDiaryButton = (props) => {
             className="icon-button-menu"
             handleClick={props.handleClick}
             icon={ICONS.BOOK} />
-    );
-};
+    )
+}
 
-export default MenuDiaryButton;
+export default MenuDiaryButton

@@ -1,8 +1,8 @@
-import { EXERCISES } from '../actionTypes';
+import { EXERCISES } from '../actionTypes'
 
 const initialState = {
     exercises: []
-};
+}
 
 function exercisesReducer(state = initialState, action) {
     switch (action.type) {
@@ -11,17 +11,17 @@ function exercisesReducer(state = initialState, action) {
             return {
                 ...state,
                 exercises: action.exercises
-            };
+            }
 
         case EXERCISES.SAVE_EXERCISE:
             return {
                 ...state,
                 exercises: [...state.exercises.filter((e) => e.id !== action.exercise.id), action.exercise]
-            };
+            }
 
         default:
-            return state;
+            return state
     }
 }
 
-export default exercisesReducer;
+export default exercisesReducer

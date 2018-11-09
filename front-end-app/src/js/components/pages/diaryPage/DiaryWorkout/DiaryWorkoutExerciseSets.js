@@ -1,4 +1,4 @@
-import React from "react";
+import React from "react"
 
 const DiaryWorkoutExerciseSets = (props) => {
     return (
@@ -17,7 +17,7 @@ const DiaryWorkoutExerciseSets = (props) => {
                 {props.weight}
             </div>
         </div>
-    );
-};
+    )
+}
 
-export default DiaryWorkoutExerciseSets;
+export default DiaryWorkoutExerciseSets

@@ -1,12 +1,12 @@
-import React from 'react';
+import React from 'react'
 
 class EditorMainPanel extends React.Component {
-    state = {};
+    state = {}
 
     getWorkoutsJsx = () => {
 
         if(!this.props.workouts) {
-            return false;
+            return false
         }
         
         return (
@@ -18,12 +18,12 @@ class EditorMainPanel extends React.Component {
                     {w.name}
                 </div>
             ))
-        );
+        )
     }
 
-    render() {
+    render = () => {
 
-        const workoutItems = this.getWorkoutsJsx();
+        const workoutItems = this.getWorkoutsJsx()
 
         return (
             <div className="main-panel">
@@ -34,8 +34,8 @@ class EditorMainPanel extends React.Component {
                     {workoutItems}
                 </div>
             </div>
-        );
+        )
     }
 }
 
-export default EditorMainPanel;
+export default EditorMainPanel

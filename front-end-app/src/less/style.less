@@ -10,8 +10,8 @@
 @error: #C94430;
 @success: #2AAF39;
 @warning: #EDBA38;
-@semi-transparent-white: #ffffff5f;
-@semi-transparent-black: #0000007f;
+@semi-transparent-white: #ffffff4f;
+@semi-transparent-black: #0000004f;
 @transparent: #00000000;
 
 h1, h2, h3, h4, h5, h6, p, a, span, label, div, button, input {
@@ -42,23 +42,36 @@ body {
 }
 
 .notification-base {
-    padding: 16px;
+    background: @dark;
+    padding: 0;
     margin: 0 0 16px 0;
-    background: @error;
-    min-width: 300px;
-    display: block;
+    display: flex;
     position: relative;
     border-radius: 3px 0 0 3px;
+}
+
+.notification-icon-container {
+    display: inline-block;
+    padding: 16px;
+    align-content: stretch;
+    border-radius: 3px 0 0 3px;
+    box-sizing: border-box;
+    border-bottom: 2px solid @semi-transparent-black;
+    border-right: 2px solid @semi-transparent-black;
+    border-top: 2px solid @semi-transparent-white;
+    border-left: 2px solid @semi-transparent-white;
 }
 
 .notification-icon {
     width: 32px;
     height: 32px;
-    display: inline-block;
     height: 100%;
+    display: flex;
+    margin: auto;
 }
 
 .notification-icon svg {
+    align-items: center;
     display: block;
     margin: auto;
     width: 28px;
@@ -68,39 +81,55 @@ body {
 
 .notification-text-container {
     display: inline-block;
-    margin: 0 0 0 16px;
+    padding: 16px 16px 16px 8px;
+    align-content: stretch;
+    width: 256px;
 }
 
 .notification-heading {
     padding: 0 16px 0 0;
-    font-size: 0.875em;
+    font-size: 1em;
     color: @lightest;
 }
 
 .notification-message {
     font-size: 0.875em;
     color: @lightest;
+    word-wrap: break-word;
 }
 
 .error-notification {
     .notification-base;
+}
+
+.error-notification .notification-icon-container {
     background: @error;
 }
 
 .success-notification {
     .notification-base;
+}
+
+.success-notification .notification-icon-container {
     background: @success;
 }
 
 .warning-notification {
     .notification-base;
+}
+
+.warning-notification .notification-icon-container {
     background: @warning;
 }
 
 .info-notification {
     .notification-base;
-    background: @dark;
 }
+
+.info-notification .notification-icon-container {
+    background: @mid;
+}
+
 
 // MENU
 .main-menu {
@@ -199,7 +228,7 @@ body {
 }
 
 .clickable-text:hover {
-    text-decoration: underline; 
+    text-decoration: underline;
 }
 
 .icon-button-base {
@@ -211,7 +240,7 @@ body {
 
 .icon-button {
     .icon-button-base;
-    width: 1em; 
+    width: 1em;
     height: 1em;
     padding: 0;
 }
@@ -262,7 +291,7 @@ body {
     position: absolute;
     top: 8px;
     right: 8px;
-    width: 1em; 
+    width: 1em;
     height: 1em;
     padding: 0;
 }
@@ -271,20 +300,6 @@ body {
     width: 1em;
     height: 1em;
     fill: @semi-transparent-white;
-}
-
-.button {
-    background: linear-gradient(@mid-light, @mid);
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    display: inline-block;
-    margin: 8px;
-    padding: 8px;
-}
-
-.button:hover {
-    background: linear-gradient(@mid, @mid-light);
 }
 
 // Editable Fields
@@ -300,7 +315,7 @@ body {
     margin: 0;
     padding: 8px;
     font-size: 1.625em;
-    outline-width: 0;    
+    outline-width: 0; 
 }
 
 .editable-text-field:hover .icon-button {
@@ -408,7 +423,7 @@ body {
     padding: 0;
     font-size: 1em;
     background: @lighter;
-    outline-width: 0;    
+    outline-width: 0;
 }
 
 .table-cell-button-text {

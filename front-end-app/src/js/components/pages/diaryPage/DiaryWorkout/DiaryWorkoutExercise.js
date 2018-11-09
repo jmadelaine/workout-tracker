@@ -1,10 +1,10 @@
-import React from "react";
-import ExerciseSummary from './DiaryWorkoutExerciseSummary';
-import DiaryWorkoutExerciseSets from './DiaryWorkoutExerciseSets';
+import React from "react"
+import ExerciseSummary from './DiaryWorkoutExerciseSummary'
+import DiaryWorkoutExerciseSets from './DiaryWorkoutExerciseSets'
 
 class DiaryWorkoutExercise extends React.Component {
     getSetsJsx = () => {
-        let setsJsx = (this.props.exercise.sets.length > 0)
+        const setsJsx = (this.props.exercise.sets.length > 0)
             ?
             this.props.exercise.sets.map((s) =>
                 <DiaryWorkoutExerciseSets
@@ -13,13 +13,13 @@ class DiaryWorkoutExercise extends React.Component {
                     reps={s.reps}
                     weight={s.weight} />)
             :
-            false;
+            false
 
-        return setsJsx;
-    };
+        return setsJsx
+    }
 
-    render() {
-        let setsJsx = this.getSetsJsx();
+    render = () => {
+        const setsJsx = this.getSetsJsx()
         
         return (
             <div className="diary-workout-exercise" >
@@ -28,8 +28,8 @@ class DiaryWorkoutExercise extends React.Component {
                     sets={this.props.exercise.sets.length} />
                 {setsJsx}
             </div>
-        );
+        )
     }
-};
+}
 
-export default DiaryWorkoutExercise;
+export default DiaryWorkoutExercise

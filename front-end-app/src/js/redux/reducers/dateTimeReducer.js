@@ -1,8 +1,8 @@
-import { DATE_TIME } from '../actionTypes';
+import { DATE_TIME } from '../actionTypes'
 
 const initialState = {
     currentDate: ''
-};
+}
 
 function dateTimeReducer(state = initialState, action) {
     switch (action.type) {
@@ -11,11 +11,11 @@ function dateTimeReducer(state = initialState, action) {
             return {
                 ...state,
                 currentDate: action.currentDate
-            };
+            }
 
         default:
-            return state;
+            return state
     }
 }
 
-export default dateTimeReducer;
+export default dateTimeReducer

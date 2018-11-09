@@ -1,12 +1,12 @@
-import React from "react";
+import React from "react"
 
 class DiaryAddWorkoutPage extends React.Component {
-    render() {
+    render = () => {
         return (
             <div className="page-body">
             </div>
-        );
-    };
+        )
+    }
 }
 
-export default DiaryAddWorkoutPage;
+export default DiaryAddWorkoutPage

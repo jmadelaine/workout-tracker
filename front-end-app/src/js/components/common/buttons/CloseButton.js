@@ -1,6 +1,6 @@
-import React from 'react';
-import IconButtonBase from './IconButtonBase';
-import { ICONS } from '../../../constants';
+import React from 'react'
+import IconButtonBase from './IconButtonBase'
+import { ICONS } from '../../../constants'
 
 const CloseButton = (props) => {
     return (
@@ -8,7 +8,7 @@ const CloseButton = (props) => {
             className="icon-button"
             handleClick={props.handleClick}
             icon={ICONS.CLOSE} />
-    );
-};
+    )
+}
 
-export default CloseButton;
+export default CloseButton

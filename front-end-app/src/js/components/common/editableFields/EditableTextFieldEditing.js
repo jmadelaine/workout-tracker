@@ -1,29 +1,29 @@
-import React from 'react';
-import ConfirmButton from '../buttons/ConfirmButton';
-import CancelButton from '../buttons/CancelButton';
+import React from 'react'
+import ConfirmButton from '../buttons/ConfirmButton'
+import CancelButton from '../buttons/CancelButton'
 
-class EditableTextFieldEditing extends React.Component {
+class EditabconstextFieldEditing extends React.Component {
     state = {
         value: ''
-    };
+    }
 
     componentDidMount = () => {
         this.setState({
             value: this.props.value
-        });
+        })
     }
 
     onChange = (event) => {
         this.setState({
             value: event.target.value
-        });
-    };
+        })
+    }
 
     onConfirmEdit = () => {
-        this.props.onConfirmEdit(this.state.value);
-    };
+        this.props.onConfirmEdit(this.state.value)
+    }
 
-    render() {
+    render = () => {
         return (
             <div>
                 <input
@@ -34,8 +34,8 @@ class EditableTextFieldEditing extends React.Component {
                 <ConfirmButton onClick={this.onConfirmEdit} />
                 <CancelButton onClick={this.props.onEndEdit} />
             </div>
-        );
+        )
     }
 }
 
-export default EditableTextFieldEditing;
+export default EditabconstextFieldEditing

@@ -1,4 +1,4 @@
-import React from "react";
+import React from "react"
 
 const DiaryWorkoutHeading = (props) => {
     return (
@@ -12,7 +12,7 @@ const DiaryWorkoutHeading = (props) => {
                 className="diary-workout-more-button"
                 onClick={props.handleClickMore} />
         </div>
-    );
-};
+    )
+}
 
-export default DiaryWorkoutHeading;
+export default DiaryWorkoutHeading

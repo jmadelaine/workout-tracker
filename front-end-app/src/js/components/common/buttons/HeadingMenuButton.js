@@ -1,6 +1,6 @@
-import React from 'react';
-import IconButtonBase from './IconButtonBase';
-import { ICONS } from '../../../constants';
+import React from 'react'
+import IconButtonBase from './IconButtonBase'
+import { ICONS } from '../../../constants'
 
 const HeadingMenuButton = (props) => {
     return (
@@ -8,7 +8,7 @@ const HeadingMenuButton = (props) => {
             className="icon-button-heading"
             handleClick={props.handleClick}
             icon={ICONS.MENU} />
-    );
-};
+    )
+}
 
-export default HeadingMenuButton;
+export default HeadingMenuButton

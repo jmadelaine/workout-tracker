@@ -1,83 +1,87 @@
-import React from 'react';
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import pageTypes from '../../../enums/pageTypes';
-import DiaryPage from '../../pages/diaryPage/DiaryPage';
-import DashboardPage from '../../pages/dashboardPage/DashboardPage';
-import DiaryAddWorkoutPage from '../../pages/diaryAddWorkoutPage/DiaryAddWorkoutPage';
-import DiaryEditWorkoutPage from '../../pages/diaryEditWorkoutPage/DiaryEditWorkoutPage';
-import PageHeading from './PageHeading';
-import MenuButton from '../buttons/HeadingMenuButton';
-import BackButton from '../buttons/HeadingBackButton';
-import MoreButton from '../buttons/HeadingMoreButton';
-import * as diaryEntriesActions from '../../../redux/actions/diaryEntriesActions';
+import React from 'react'
+import { connect } from 'react-redux'
+import { bindActionCreators } from 'redux'
+import pageTypes from '../../../enums/pageTypes'
+import DiaryPage from '../../pages/diaryPage/DiaryPage'
+import DashboardPage from '../../pages/dashboardPage/DashboardPage'
+import DiaryAddWorkoutPage from '../../pages/diaryAddWorkoutPage/DiaryAddWorkoutPage'
+import DiaryEditWorkoutPage from '../../pages/diaryEditWorkoutPage/DiaryEditWorkoutPage'
+import PageHeading from './PageHeading'
+import MenuButton from '../buttons/HeadingMenuButton'
+import BackButton from '../buttons/HeadingBackButton'
+import MoreButton from '../buttons/HeadingMoreButton'
+import * as dateTimeActions from '../../../redux/actions/dateTimeActions'
 
 class Page extends React.Component {
-    getPageHeading = () => {
-        let pageType = this.props.pageType;
+    componentDidMount = () => {
+        this.props.actions.setCurrentDate()
+    }
 
-        let leftButton =
+    getPageHeading = () => {
+        const pageType = this.props.pageType
+
+        const leftButton =
             (pageType === pageTypes.dashboard) ?
                 <MenuButton /> :
-                <BackButton />;
+                <BackButton />
 
-        let rightButton = <MoreButton />;
+        const rightButton = <MoreButton />
 
         return (
             <PageHeading
                 text={pageType}
                 leftButton={leftButton}
                 rightButton={rightButton} />
-        );
-    };
+        )
+    }
 
     getPageBody = () => {
         switch (this.props.pageType) {
             case pageTypes.diary:
                 return (
-                    <DiaryPage entries={this.props.diaryEntries} />
-                );
+                    <DiaryPage />
+                )
             case pageTypes.diaryAddWorkout:
                 return (
                     <DiaryAddWorkoutPage />
-                );
+                )
             case pageTypes.diaryEditWorkout:
                 return (
                     <DiaryEditWorkoutPage />
-                );
+                )
             case pageTypes.dashboard:
             default:
                 return (
                     <DashboardPage />
-                );
+                )
         }
-    };
+    }
 
-    render() {
-        let pageHeading = this.getPageHeading();
-        let pageBody = this.getPageBody();
+    render = () => {
+        const pageHeading = this.getPageHeading()
+        const pageBody = this.getPageBody()
 
         return (
             <div className="page">
                 {pageHeading}
                 {pageBody}
             </div>
-        );
+        )
     }
-};
-
-function mapStateToProps(state, ownProps) {
-    return {
-        diaryEntries: state.diaryEntries.diaryEntries
-    };
 }
 
-function mapDispatchToProps(dispatch) {
+const mapStateToProps = (state, ownProps) => {
+    return {
+        dateTime: state.dateTime.dateTime
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
     return {
         actions: bindActionCreators({
-            ...diaryEntriesActions
+            ...dateTimeActions
         }, dispatch)
-    };
-};
+    }
+}
 
-export default connect(mapStateToProps, mapDispatchToProps)(Page);
+export default connect(mapStateToProps, mapDispatchToProps)(Page)

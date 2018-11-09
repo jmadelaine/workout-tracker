@@ -1,5 +1,5 @@
-import { NOTIFICATIONS } from '../actionTypes';
-import { generateId } from '../../utils/util';
+import { NOTIFICATIONS } from '../actionTypes'
+import { generateId } from '../../utils/util'
 
 export function addNotification(notificationType, message) {
     return {
@@ -9,7 +9,7 @@ export function addNotification(notificationType, message) {
             message: message,
             notificationType: notificationType
         }
-    };
+    }
 }
 
 export function removeNotification(id) {
@@ -17,5 +17,5 @@ export function removeNotification(id) {
     return {
         type: NOTIFICATIONS.REMOVE,
         id: id
-    };
+    }
 }

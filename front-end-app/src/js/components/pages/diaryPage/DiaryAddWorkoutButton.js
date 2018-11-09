@@ -1,4 +1,4 @@
-import React from "react";
+import React from "react"
 
 const DiaryAddWorkoutButton = (props) => {
     return (
@@ -7,7 +7,7 @@ const DiaryAddWorkoutButton = (props) => {
             onClick={props.handleClick}>
             Add workout...
         </div>
-    );
-};
+    )
+}
 
-export default DiaryAddWorkoutButton;
+export default DiaryAddWorkoutButton

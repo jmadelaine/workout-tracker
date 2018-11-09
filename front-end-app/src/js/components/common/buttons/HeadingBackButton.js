@@ -1,6 +1,6 @@
-import React from 'react';
-import IconButtonBase from './IconButtonBase';
-import { ICONS } from '../../../constants';
+import React from 'react'
+import IconButtonBase from './IconButtonBase'
+import { ICONS } from '../../../constants'
 
 const HeadingBackButton = (props) => {
     return (
@@ -8,7 +8,7 @@ const HeadingBackButton = (props) => {
             className="icon-button-heading"
             handleClick={props.handleClick}
             icon={ICONS.BACK} />
-    );
-};
+    )
+}
 
-export default HeadingBackButton;
+export default HeadingBackButton

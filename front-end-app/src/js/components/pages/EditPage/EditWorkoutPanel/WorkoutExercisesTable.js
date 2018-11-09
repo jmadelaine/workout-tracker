@@ -1,17 +1,17 @@
-import React, { Component } from 'react';
-import TableRowAddButton from './TableRowAddButton.js';
-import TableRowAddExerciseForm from './TableRowNewExerciseForm.js';
-import TableRowExerciseItem from './TableRowExerciseItem.js';
-import UiBlanket from '../../common/UiBlanket';
+import React, { Component } from 'react'
+import TableRowAddButton from './TableRowAddButton.js'
+import TableRowAddExerciseForm from './TableRowNewExerciseForm.js'
+import TableRowExerciseItem from './TableRowExerciseItem.js'
+import UiBlanket from '../../common/UiBlanket'
 
 class WorkoutExercisesTable extends React.Component {
     state = {
         editingNewExercise: false
-    };
+    }
 
     getWorkoutExercisesJsx = () => {
 
-        let we = this.props.workoutExercises;
+        const we = this.props.workoutExercises
 
         if (we && we.length > 0) {
             return (
@@ -21,37 +21,37 @@ class WorkoutExercisesTable extends React.Component {
                         exercise={e}
                         removeExercise={this.props.removeExercise} />
                 ))
-            );
+            )
         }
-        return false;
+        return false
     }
 
     setEditingNewExerciseToTrue = () => {
         this.setState({
             editingNewExercise: true
-        });
-    };
+        })
+    }
 
     setEditingNewExerciseToFalse = () => {
         this.setState({
             editingNewExercise: false
-        });
-    };
-
-    addExercise = (exercise, sets, reps) => {
-        this.props.addExercise(exercise, sets, reps);
-        this.setState({
-            editingNewExercise: false
-        });
+        })
     }
 
-    render() {
-        const exerciseItems = this.getWorkoutExercisesJsx();
+    addExercise = (exercise, sets, reps) => {
+        this.props.addExercise(exercise, sets, reps)
+        this.setState({
+            editingNewExercise: false
+        })
+    }
 
-        let tableRowAddNew = (this.state.editingNewExercise) ?
+    render = () => {
+        const exerciseItems = this.getWorkoutExercisesJsx()
+
+        const tableRowAddNew = (this.state.editingNewExercise) ?
             <UiBlanket /> :
             <TableRowAddButton
-                handleClick={this.setEditingNewExerciseToTrue} />;
+                handleClick={this.setEditingNewExerciseToTrue} />
 
         return (
             <div className="workout-table">
@@ -70,8 +70,8 @@ class WorkoutExercisesTable extends React.Component {
                 {exerciseItems}
                 {tableRowAddNew}
             </div>
-        );
+        )
     }
 }
 
-export default WorkoutExercisesTable;
+export default WorkoutExercisesTable

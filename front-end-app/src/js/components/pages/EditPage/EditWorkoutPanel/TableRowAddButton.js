@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 // TODO
 
 const TableRowAddButton = (props) => {
@@ -8,7 +8,7 @@ const TableRowAddButton = (props) => {
                 className="table-row-add-button-svg"
                 src="src/img/icons/add.svg" />
         </div>
-    );
-};
+    )
+}
 
-export default TableRowAddButton;
+export default TableRowAddButton

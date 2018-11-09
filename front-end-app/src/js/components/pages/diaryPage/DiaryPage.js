@@ -1,45 +1,62 @@
-import React from "react";
-import DiaryWorkout from './DiaryWorkout/DiaryWorkout';
-import Pages from '../../../enums/pageTypes';
+import React from "react"
+import { connect } from 'react-redux'
+import { bindActionCreators } from 'redux'
+import DiaryWorkout from './DiaryWorkout/DiaryWorkout'
+import Pages from '../../../enums/pageTypes'
+import * as diaryEntriesActions from '../../../redux/actions/diaryEntriesActions'
 
 class DiaryPage extends React.Component {
     state = {
-        currentDateUtc: '',
-        dayOffset: ''
-    };
+        currentlyViewedDate: ''
+    }
+
+    componentDidMount = () => {
+        if (currentlyViewedDate === '') {
+            currentlyViewedDate = this.props.dateTime
+        }
+    }
 
     handleAddWorkoutClick = () => {
-        this.props.handleAddWorkoutClick(Pages.diaryAdd);
-    };
+        this.props.handleAddWorkoutClick(Pages.diaryAdd)
+    }
 
-    getCurrentDiaryEntry = () => {
-        let matchingEntries = this.props.entries.filter(
-            e => e.date === this.state.currentDateUtc);
+    getCurrentlyViewedDiaryEntry = () => {
+        // check diary entries in store to see if we already have entry
+        const currDate = this.state.currentlyViewedDate
+        let matchingEntries = this.props.diaryEntries.filter(d => d.date === currDate)
 
-        let entry = {};
-        if(matchingEntries.length > 0) {
-            entry = matchingEntries[0];
+        // if not, request from back end
+        if (matchingEntries.length < 1) {
+            this.props.actions.loadDiaryEntries(currDate, currDate)
         }
 
-        return entry;
-    };
+        matchingEntries = this.props.diaryEntries.filter(d => d.date === currDate)
+
+        // if still not found, throw error!
+        if (matchingEntries.length < 1) {
+            // throw error here
+        }
+
+        return matchingEntries[0]
+    }
 
     // getWorkoutsJsx = () => {
-    //     let workouts = this.diaryEntries.workouts;
-    //     let workoutsJsx = (workouts.length > 0) ?
+    //     const workouts = this.diaryEntries.workouts
+    //     const workoutsJsx = (workouts.length > 0) ?
     //         workouts.map((w) =>
     //             <DiaryWorkout
     //                 key={w.id}
     //                 workout={w} />)
     //         :
-    //         false;
+    //         false
 
-    //     return workoutsJsx;
-    // };
+    //     return workoutsJsx
+    // }
 
-    render() {
-        let currentEntry = this.getCurrentDiaryEntry();
-        // let workoutsJsx = this.getWorkoutsJsx();
+    render = () => {
+        const currentEntry = this.getCurrentDiaryEntry()
+
+        console.log(currentEntry);
 
         return (
             <div className="page-body">
@@ -50,8 +67,23 @@ class DiaryPage extends React.Component {
                 {/* <DiaryAddWorkoutButton
                     handleClick={this.handleAddWorkoutClick} /> */}
             </div>
-        );
-    };
+        )
+    }
 }
 
-export default DiaryPage;
+const mapStateToProps = (state, ownProps) => {
+    return {
+        diaryEntries: state.diaryEntries.diaryEntries,
+        dateTime: state.dateTime.dateTime
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        actions: bindActionCreators({
+            ...diaryEntriesActions
+        }, dispatch)
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(DiaryPage)

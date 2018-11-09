@@ -1,13 +1,13 @@
-import React from 'react';
-import { generateId } from '../../../utils/util.js';
-import WorkoutExercisesTable from './WorkoutExercisesTable.js';
-import EditableTextField from '../../common/editableFields/EditableTextField';
+import React from 'react'
+import { generateId } from '../../../utils/util.js'
+import WorkoutExercisesTable from './WorkoutExercisesTable.js'
+import EditabconstextField from '../../common/editableFields/EditabconstextField'
 
 class WorkoutEditPanel extends React.Component {
     state = {
         workoutName: '',
         workoutExercises: []
-    };
+    }
 
     componentDidMount = () => {
         // Create local copy of workout on state so we can edit
@@ -15,14 +15,14 @@ class WorkoutEditPanel extends React.Component {
         this.setState({
             workoutName: this.props.workout.name,
             workoutExercises: Object.assign(this.props.workout.exercises)
-        });
-    };
+        })
+    }
 
     setName = (name) => {
         this.setState({
             workoutName: name
-        });
-    };
+        })
+    }
 
     addExercise = (exercise, sets, reps) => {
         this.setState((prevState) => ({
@@ -33,33 +33,33 @@ class WorkoutEditPanel extends React.Component {
                 sets: sets,
                 reps: reps
             }]
-        }));
-    };
+        }))
+    }
 
     removeExercise = (id) => {
         this.setState((prevState) => ({
             workoutExercises: prevState.workoutExercises.filter(e => e.id !== id)
-        }));
-    };
+        }))
+    }
 
     saveWorkout = () => {
-        let editedWorkout = {
+        const editedWorkout = {
             id: this.props.workout.id,
             name: this.state.workoutName,
             exercises: this.state.workoutExercises
-        };
+        }
 
-        this.props.saveWorkout(editedWorkout);
+        this.props.saveWorkout(editedWorkout)
     }
 
-    render() {
+    render = () => {
         return (
             <div
                 className="edit-panel">
                 <div className="panel-heading">
                     <span className="panel-heading-text">Edit Workout</span>
                 </div>
-                <EditableTextField
+                <EditabconstextField
                     value={this.state.workoutName}
                     onConfirmEdit={this.setName} />
                 <WorkoutExercisesTable
@@ -71,8 +71,8 @@ class WorkoutEditPanel extends React.Component {
                     className="button"
                     onClick={this.saveWorkout}>Save</button>
             </div>
-        );
+        )
     }
 }
 
-export default WorkoutEditPanel;
+export default WorkoutEditPanel

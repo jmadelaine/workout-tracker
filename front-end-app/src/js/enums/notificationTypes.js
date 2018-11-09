@@ -3,4 +3,4 @@ export default {
     info: 'Info',
     success: 'Success',
     warning: 'Warning'
-};
+}

@@ -1,16 +1,18 @@
-import {combineReducers} from 'redux';
-import breadcrumbs from './breadcrumbsReducer';
-import notifications from './notificationsReducer';
-import exercises from './exercisesReducer';
-import workoutTemplates from './workoutTemplatesReducer';
-import diaryEntries from './diaryEntriesReducer';
+import {combineReducers} from 'redux'
+import breadcrumbs from './breadcrumbsReducer'
+import notifications from './notificationsReducer'
+import exercises from './exercisesReducer'
+import workoutTemplates from './workoutTemplatesReducer'
+import diaryEntries from './diaryEntriesReducer'
+import dateTime from './dateTimeReducer'
 
 const rootReducer = combineReducers({
-    notifications: notifications,
-    breadcrumbs: breadcrumbs,
-    exercises: exercises,
-    workoutTemplates: workoutTemplates,
-    diaryEntries: diaryEntries
-});
+    notifications,
+    breadcrumbs,
+    exercises,
+    workoutTemplates,
+    diaryEntries,
+    dateTime
+})
 
-export default rootReducer;
+export default rootReducer

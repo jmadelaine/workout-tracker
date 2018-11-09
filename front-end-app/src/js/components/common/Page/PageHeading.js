@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 
 const PageHeading = (props) => {
     return (
@@ -7,7 +7,7 @@ const PageHeading = (props) => {
             <div className="page-heading-text">{props.text}</div>
             {props.rightButton}
         </div>
-    );
-};
+    )
+}
 
-export default PageHeading;
+export default PageHeading

@@ -1,6 +1,6 @@
-import React from 'react';
-import IconButtonBase from './IconButtonBase';
-import { ICONS } from '../../../constants';
+import React from 'react'
+import IconButtonBase from './IconButtonBase'
+import { ICONS } from '../../../constants'
 
 const NotificationCloseButton = (props) => {
     return (
@@ -8,7 +8,7 @@ const NotificationCloseButton = (props) => {
             className="icon-button-notification"
             handleClick={props.handleClick}
             icon={ICONS.CLOSE} />
-    );
-};
+    )
+}
 
-export default NotificationCloseButton;
+export default NotificationCloseButton

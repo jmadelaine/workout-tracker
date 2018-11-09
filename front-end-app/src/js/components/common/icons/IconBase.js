@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 
 const IconBase = (props) => {
     return (
@@ -7,7 +7,7 @@ const IconBase = (props) => {
                 <path d={props.icon} />
             </svg>
         </div >
-    );
-};
+    )
+}
 
-export default IconBase;
+export default IconBase

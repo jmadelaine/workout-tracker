@@ -1,13 +1,13 @@
-import React from 'react';
-import IconButton from '../../common/buttons/IconButtonBase';
+import React from 'react'
+import IconButton from '../../common/buttons/IconButtonBase'
 // TODO:
 
 class TableRowExerciseItem extends React.Component {
-    state = {};
+    state = {}
 
-    render() {
+    render = () => {
 
-        const e = this.props.exercise;
+        const e = this.props.exercise
 
         return (
             <div className="table-row-item">
@@ -47,8 +47,8 @@ class TableRowExerciseItem extends React.Component {
                         src="src/img/icons/edit.svg" />
                 </div>
             </div>
-        );
+        )
     }
 }
 
-export default TableRowExerciseItem;
+export default TableRowExerciseItem

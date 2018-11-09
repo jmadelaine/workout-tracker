@@ -1,6 +1,6 @@
-import React from 'react';
-import IconButtonBase from './IconButtonBase';
-import { ICONS } from '../../../constants';
+import React from 'react'
+import IconButtonBase from './IconButtonBase'
+import { ICONS } from '../../../constants'
 
 const AddToFormButton = (props) => {
     return (
@@ -8,7 +8,7 @@ const AddToFormButton = (props) => {
             className="icon-button-add-to-form"
             handleClick={props.handleClick}
             icon={ICONS.ADD} />
-    );
-};
+    )
+}
 
-export default AddToFormButton;
+export default AddToFormButton

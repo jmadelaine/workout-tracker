@@ -1,7 +1,7 @@
-import React from 'react';
-import EditButton from '../buttons/EditButton';
+import React from 'react'
+import EditButton from '../buttons/EditButton'
 
-const EditableTextFieldNotEditing = (props) => {
+const EditabconstextFieldNotEditing = (props) => {
     return (
         <div>
             <div
@@ -11,7 +11,7 @@ const EditableTextFieldNotEditing = (props) => {
             </div>
             <EditButton onClick={props.onClick} />
         </div>
-    );
+    )
 }
 
-export default EditableTextFieldNotEditing;
+export default EditabconstextFieldNotEditing

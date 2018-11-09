@@ -1,46 +1,46 @@
-import React from 'react';
-import EditableTextFieldEditing from './EditableTextFieldEditing';
-import EditableTextFieldNotEditing from './EditableTextFieldNotEditing';
+import React from 'react'
+import EditabconstextFieldEditing from './EditabconstextFieldEditing'
+import EditabconstextFieldNotEditing from './EditabconstextFieldNotEditing'
 
-class EditableTextField extends React.Component {
+class EditabconstextField extends React.Component {
     state = {
         editing: false
-    };
+    }
 
     onBeginEdit = () => {
         this.setState({
             editing: true
-        });
-    };
+        })
+    }
 
     onConfirmEdit = (value) => {
-        this.props.onConfirmEdit(value);
-        this.onEndEdit();
-    };
+        this.props.onConfirmEdit(value)
+        this.onEndEdit()
+    }
 
     onEndEdit = () => {
         this.setState({
             editing: false
-        });
+        })
     }
 
-    render() {
+    render = () => {
 
-        let field = (this.state.editing) ?
-            (<EditableTextFieldEditing
+        const field = (this.state.editing) ?
+            (<EditabconstextFieldEditing
                 value={this.props.value}
                 onConfirmEdit={this.onConfirmEdit}
                 onEndEdit={this.onEndEdit} />) :
-            (<EditableTextFieldNotEditing
+            (<EditabconstextFieldNotEditing
                 value={this.props.value}
-                onClick={this.onBeginEdit} />);
+                onClick={this.onBeginEdit} />)
 
         return (
             <div className="editable-text-field">
                 {field}
             </div>
-        );
+        )
     }
 }
 
-export default EditableTextField;
+export default EditabconstextField
