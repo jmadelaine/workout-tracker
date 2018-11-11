@@ -1,7 +1,7 @@
 import { DIARY_ENTRIES } from '../actionTypes'
 import api from '../../dataAccess/api'
 import { addNotification } from './notificationsActions'
-import notificationTypes from '../../enums/notificationTypes'
+import { NOTIFICATION_TYPES } from '../../constants'
 
 export const loadDiaryEntries = (dateFrom, dateTo) => {
     return async (dispatch) => {
@@ -19,7 +19,7 @@ export const loadDiaryEntries = (dateFrom, dateTo) => {
             dispatch({
                 type: DIARY_ENTRIES.LOAD_ENTRIES_FAILURE
             })
-            dispatch(addNotification(notificationTypes.error, 'Failed to load diary entries'))
+            dispatch(addNotification(NOTIFICATION_TYPES.ERROR, 'Failed to load diary entries'))
         }
     }
 }

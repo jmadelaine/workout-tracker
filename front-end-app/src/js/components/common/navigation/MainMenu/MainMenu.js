@@ -1,17 +1,16 @@
 import React from 'react'
-import pageTypes from '../../../../enums/pageTypes'
-import MainMenuItem from './MainMenuItem.js'
 import DashboardButton from '../../buttons/MenuDashboardButton'
 import DiaryButton from '../../buttons/MenuDiaryButton'
+import { PAGE_TYPES } from '../../../../constants'
 
 class MainMenu extends React.Component {
 
     setPageToDashboard = () => {
-        this.props.setPage(pageTypes.dashboard)
+        this.props.setPage(PAGE_TYPES.DASHBOARD)
     }
 
     setPageToDiary = () => {
-        this.props.setPage(pageTypes.diary)
+        this.props.setPage(PAGE_TYPES.DIARY)
     }
 
     render = () => {

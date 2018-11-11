@@ -24,6 +24,7 @@ namespace WorkoutTrackerApi
             services.AddSingleton<IDataAccess, LocalFileDataAccess>();
             services.AddTransient<IWorkoutTemplateService, WorkoutTemplateService>();
             services.AddTransient<IExerciseService, ExerciseService>();
+            services.AddTransient<IDiaryService, DiaryService>();
         }
 
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)

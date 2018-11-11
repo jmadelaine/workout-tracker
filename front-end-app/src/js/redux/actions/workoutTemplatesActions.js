@@ -1,7 +1,7 @@
 import { WORKOUT_TEMPLATES } from '../actionTypes'
 import api from '../../dataAccess/api'
 import { addNotification } from './notificationsActions'
-import notificationTypes from '../../enums/notificationTypes'
+import { NOTIFICATION_TYPES } from '../../constants'
 
 export const loadAllWorkoutTemplates = () => {
     return async (dispatch) => {
@@ -19,7 +19,7 @@ export const loadAllWorkoutTemplates = () => {
             dispatch({
                 type: WORKOUT_TEMPLATES.LOAD_ALL_FAILURE
             })
-            dispatch(addNotification(notificationTypes.error, 'Failed to load workout templates'))
+            dispatch(addNotification(NOTIFICATION_TYPES.ERROR, 'Failed to load workout templates'))
         }
     }
 }

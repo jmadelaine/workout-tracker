@@ -23,13 +23,18 @@ api.getWorkoutTemplates = () => {
 api.saveWorkout = (workout) => {
     const endpoint = 'http://localhost:56969/workouttemplates/saveworkouttemplate'
     console.log('Saving workout to API...')
-   return axios.post(endpoint, workout)
+    return axios.post(endpoint, workout)
 }
 
-api.getDiaryEntry = (date) => {
-    const endpoint = 'http://localhost:56969/diary/getentry'
-    console.log('Getting diary entry for ' + date)
-    return axios.get(endpoint, date)
+api.getDiaryEntries = (dateFrom, dateTo) => {
+    const endpoint = 'http://localhost:56969/diary/getentries'
+    console.log(`Getting diary entries from ${dateFrom} to ${dateTo}`)
+    return axios.get(endpoint, {
+        params: {
+            dateFrom,
+            dateTo
+        }
+    })
 }
 
 export default api

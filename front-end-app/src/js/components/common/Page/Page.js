@@ -1,7 +1,7 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
-import pageTypes from '../../../enums/pageTypes'
+import { PAGE_TYPES } from '../../../constants'
 import DiaryPage from '../../pages/diaryPage/DiaryPage'
 import DashboardPage from '../../pages/dashboardPage/DashboardPage'
 import DiaryAddWorkoutPage from '../../pages/diaryAddWorkoutPage/DiaryAddWorkoutPage'
@@ -21,7 +21,7 @@ class Page extends React.Component {
         const pageType = this.props.pageType
 
         const leftButton =
-            (pageType === pageTypes.dashboard) ?
+            (pageType === PAGE_TYPES.DASHBOARD) ?
                 <MenuButton /> :
                 <BackButton />
 
@@ -37,19 +37,19 @@ class Page extends React.Component {
 
     getPageBody = () => {
         switch (this.props.pageType) {
-            case pageTypes.diary:
+            case PAGE_TYPES.DIARY:
                 return (
                     <DiaryPage />
                 )
-            case pageTypes.diaryAddWorkout:
+            case PAGE_TYPES.DIARY_ADD_WORKOUT:
                 return (
                     <DiaryAddWorkoutPage />
                 )
-            case pageTypes.diaryEditWorkout:
+            case PAGE_TYPES.DIARY_EDIT_WORKOUT:
                 return (
                     <DiaryEditWorkoutPage />
                 )
-            case pageTypes.dashboard:
+            case PAGE_TYPES.DASHBOARD:
             default:
                 return (
                     <DashboardPage />

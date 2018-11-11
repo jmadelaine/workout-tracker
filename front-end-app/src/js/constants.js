@@ -21,3 +21,17 @@ export const ICONS = {
     RIGHT: 'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
     WARNING: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'
 }
+
+export const PAGE_TYPES = {
+    DASHBOARD: 'Dashboard',
+    DIARY: 'Diary',
+    DIARY_ADD_WORKOUT: 'Diary - Add Workout',
+    DIARY_EDIT_WORKOUT: 'Diary - Edit Workout'
+}
+
+export const NOTIFICATION_TYPES = {
+    ERROR: 'Error',
+    INFO: 'Info',
+    SUCCESS: 'Success',
+    WARNING: 'Warning'
+}

@@ -21,20 +21,15 @@ namespace WorkoutTrackerApi.Services
             _diaryEntriesPath = ".\\..\\..\\testData\\diaryEntries.json";
         }
 
-        public DiaryEntry GetDiaryEntry(DateTime date)
+        public List<DiaryEntry> GetDiaryEntries(DateTime dateFrom, DateTime dateTo)
         {
             var dataString = File.ReadAllText(_diaryEntriesPath);
 
             var entries = JsonConvert.DeserializeObject<List<DiaryEntry>>(dataString);
 
-            var entry = entries.Where(e => e.Date == date).FirstOrDefault();
+            var selectedEntries = entries.Where(e => DateTime.Parse(e.Date) >= dateFrom.Date && DateTime.Parse(e.Date) <= dateTo.Date).ToList();
 
-            if(entry == null) // not saved data for current date
-            {
-                // create and return new diary entry?
-            }
-
-            return entry;
+            return selectedEntries;
         }
 
         public List<Exercise> GetExercises()

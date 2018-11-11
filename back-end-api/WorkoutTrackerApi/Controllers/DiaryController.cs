@@ -18,12 +18,12 @@ namespace WorkoutTrackerApi.Controllers
         }
 
         [HttpGet]
-        [Route("getentry")]
-        public IActionResult GetEntry([FromQuery]DateTime date)
+        [Route("getentries")]
+        public IActionResult GetEntries([FromQuery(Name = "dateFrom")] string dateFromString, [FromQuery(Name = "dateTo")] string dateToString)
         {
             try
             {
-                var response = _diaryService.GetEntry(date);
+                var response = _diaryService.GetEntries(dateFromString, dateToString);
 
                 return Ok(response);
             }

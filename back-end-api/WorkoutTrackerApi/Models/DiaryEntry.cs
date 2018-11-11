@@ -7,7 +7,7 @@ namespace WorkoutTrackerApi.Models
 {
     public class DiaryEntry
     {
-        public DateTime Date { get; set; }
+        public string Date { get; set; }
         public List<Workout> Workouts { get; set; }
     }
 }

@@ -1,8 +1,7 @@
 import React from 'react'
 import IconBase from '../common/icons/IconBase'
 import NotificationCloseButton from '../common/buttons/NotificationCloseButton'
-import notificationTypes from './../../enums/notificationTypes'
-import { ICONS } from '../../constants'
+import { ICONS, NOTIFICATION_TYPES } from '../../constants'
 
 class Notification extends React.Component {
     state = {
@@ -38,13 +37,13 @@ class Notification extends React.Component {
 
     getClassName = (notificationType) => {
         switch (notificationType) {
-            case notificationTypes.error:
+            case NOTIFICATION_TYPES.ERROR:
                 return 'error-notification'
-            case notificationTypes.success:
+            case NOTIFICATION_TYPES.SUCCESS:
                 return 'success-notification'
-            case notificationTypes.warning:
+            case NOTIFICATION_TYPES.WARNING:
                 return 'warning-notification'
-            case notificationTypes.info:
+            case NOTIFICATION_TYPES.INFO:
             default:
                 return 'info-notification'
         }
@@ -52,13 +51,13 @@ class Notification extends React.Component {
 
     getIcon = (notificationType) => {
         switch (notificationType) {
-            case notificationTypes.error:
+            case NOTIFICATION_TYPES.ERROR:
                 return ICONS.ERROR
-            case notificationTypes.success:
+            case NOTIFICATION_TYPES.SUCCESS:
                 return ICONS.CHECK_CIRCLE
-            case notificationTypes.warning:
+            case NOTIFICATION_TYPES.WARNING:
                 return ICONS.WARNING
-            case notificationTypes.info:
+            case NOTIFICATION_TYPES.INFO:
             default:
                 return ICONS.INFO
         }

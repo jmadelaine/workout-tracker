@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using WorkoutTrackerApi.Models;
 using WorkoutTrackerApi.Services.Interfaces;
 
@@ -13,9 +14,44 @@ namespace WorkoutTrackerApi.Services
             _dataAccess = dataAccess;
         }
 
-        public DiaryEntry GetEntry(DateTime date)
+        public List<DiaryEntry> GetEntries(string dateFromString, string dateToString)
         {
-            return _dataAccess.GetDiaryEntry(date);
+            var dateFrom = DateTime.Parse(dateFromString);
+            var dateTo = DateTime.Parse(dateToString);
+
+            var existingEntries = _dataAccess.GetDiaryEntries(dateFrom, dateTo);
+
+            // order entries, make sure there are no duplicates,
+            // calculate how many entries there should be (dateTo.Date - dateFrom.Date)
+            // add new entry for each missing item in correct place
+            // return complete list
+
+            // Mock response for now
+            return new List<DiaryEntry>()
+            {
+                new DiaryEntry
+                {
+                    Date = "2018-11-11",
+                    Workouts = new List<Workout>
+                    {
+                        new Workout
+                        {
+                            Exercises = new List<WorkoutExercise>
+                            {
+                                new WorkoutExercise
+                                {
+                                    ExerciseId = "1",
+                                    Id = "2",
+                                    Reps = 5,
+                                    Sets = 3,
+                                    WeightInKilograms = 100
+                                }
+                            },
+                            Id = "1"
+                        }
+                    }
+                }
+            };
         }
     }
 }

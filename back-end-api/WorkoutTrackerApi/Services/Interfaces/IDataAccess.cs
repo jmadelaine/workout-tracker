@@ -6,7 +6,7 @@ namespace WorkoutTrackerApi.Services.Interfaces
 {
     public interface IDataAccess
     {
-        DiaryEntry GetDiaryEntry(DateTime date);
+        List<DiaryEntry> GetDiaryEntries(DateTime dateFrom, DateTime dateTo);
         List<WorkoutTemplate> GetWorkoutTemplates();
         void SaveWorkoutTemplate(WorkoutTemplate workout);
         List<Exercise> GetExercises();

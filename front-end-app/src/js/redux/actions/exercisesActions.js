@@ -1,7 +1,7 @@
 import { EXERCISES } from '../actionTypes'
 import api from '../../dataAccess/api'
 import { addNotification } from './notificationsActions'
-import notificationTypes from '../../enums/notificationTypes'
+import { NOTIFICATION_TYPES } from '../../constants'
 
 export const loadAllExercises = () => {
     return async (dispatch) => {
@@ -19,7 +19,7 @@ export const loadAllExercises = () => {
             dispatch({
                 type: EXERCISES.LOAD_ALL_FAILURE
             })
-            dispatch(addNotification(notificationTypes.error, 'Failed to load exercises'))
+            dispatch(addNotification(NOTIFICATION_TYPES.ERROR, 'Failed to load exercises'))
         }
     }
 }
@@ -32,7 +32,7 @@ export function saveExercise(exercise) {
                 exercise: response.data
             })
         }).catch((error) => {
-            dispatch(addNotification(notificationTypes.error, 'Failed to save exercise'))
+            dispatch(addNotification(NOTIFICATION_TYPES.ERROR, 'Failed to save exercise'))
         })
     }
 }

@@ -1,7 +1,7 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
-import pageTypes from '../enums/pageTypes'
+import { PAGE_TYPES } from '../constants'
 
 import NotificationContainer from './notifications/NotificationContainer'
 import MainMenu from './common/navigation/MainMenu/MainMenu'
@@ -19,7 +19,7 @@ class App extends React.Component {
 
   getCurrentPageType = () => {
     const crumbs = this.props.breadcrumbs
-    return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : pageTypes.dashboard
+    return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : PAGE_TYPES.DASHBOARD
   }
 
   render = () => {
