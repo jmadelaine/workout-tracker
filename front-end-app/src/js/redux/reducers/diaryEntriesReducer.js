@@ -8,9 +8,7 @@ const initialState = {
 function diaryEntriesReducer(state = initialState, action) {
     switch (action.type) {
 
-        case DIARY_ENTRIES.LOAD_ENTRIES_SUCCESS:
-            // TODO: if we keep loading entries, eventually we'll need
-            // to clear this array
+        case DIARY_ENTRIES.ADD:
             return {
                 ...state,
                 diaryEntries: _.unionBy(action.diaryEntries, state.diaryEntries, 'date')

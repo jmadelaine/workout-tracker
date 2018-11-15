@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using Microsoft.AspNetCore.Mvc;
 using WorkoutTrackerApi.Models;
 using WorkoutTrackerApi.Services.Interfaces;
@@ -18,11 +19,14 @@ namespace WorkoutTrackerApi.Controllers
         }
 
         [HttpGet]
-        [Route("getexercises")]
-        public IActionResult GetExercises()
+        [Route("getAllExercises")]
+        public IActionResult GetAllExercises()
         {
             try
             {
+                // Wait 4 seconds to emulate real response time
+                Thread.Sleep(4000);
+
                 var response = _exerciseService.GetExercises();
 
                 return Ok(response);
@@ -34,7 +38,7 @@ namespace WorkoutTrackerApi.Controllers
         }
 
         [HttpPost]
-        [Route("saveexercise")]
+        [Route("saveExercise")]
         public IActionResult SaveExercise([FromBody]Exercise exercise)
         {
             try

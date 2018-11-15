@@ -1,59 +1,80 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
-import DayNavigator from './dayNavigator/dayNavigator'
-import DiaryWorkout from './DiaryWorkout/DiaryWorkout'
 import * as diaryEntriesActions from '../../../redux/actions/diaryEntriesActions'
 import { getRelativeDate } from '../../../utils/util'
+import { API_REQUESTS, apiHelper } from '../../../dataAccess/api'
+import DayNavigator from './dayNavigator/dayNavigator'
+import DiaryWorkout from './DiaryWorkout/DiaryWorkout'
 
 class DiaryPage extends React.Component {
     state = {
-        dateShown: this.props.currentDate
+        dateShown: this.props.currentDate,
+        getDiaryEntriesRequest: undefined
     }
 
-    getDiaryEntryShown = () => {
-        // check diary entries in store to see if we already have entry
+    componentDidMount = () => {
+        const dateShown = this.state.dateShown
+        if (!this.isDiaryEntryLoadedForDate(dateShown)) {
+            this.requestDiaryEntryFromApi(dateShown)
+        }
+    }
+
+    isDiaryEntryLoadedForDate(dateShown) {
+        return this.props.diaryEntries.filter(d => d.date === dateShown).length > 0
+    }
+
+    requestDiaryEntryFromApi = (date) => {
+        this.cancelPreviousGetDiaryEntriesRequest()
+        const request = apiHelper.buildRequest(API_REQUESTS.GET_DIARY_ENTRIES)
+        
+        this.setState({
+            getDiaryEntriesRequest: request
+        })
+
+        request.execute(date, date)
+            .then(response => this.props.actions.addDiaryEntries(response.data))
+            .catch(error => apiHelper.handleError(error, 'Failed to load exercises'))
+    }
+
+    cancelPreviousGetDiaryEntriesRequest = () => {
+        let currentRequest = this.state.getDiaryEntriesRequest
+        if (currentRequest !== undefined) {
+            currentRequest.cancel()
+        }
+    }
+
+    getCurrentDiaryEntry = () => {
         const dateShown = this.state.dateShown
         let matchingEntries = this.props.diaryEntries.filter(d => d.date === dateShown)
 
-        // if not, request from back end
-        if (matchingEntries.length < 1) {
-            this.props.actions.loadDiaryEntries(dateShown, dateShown)
-            console.log('had to load from api')
+        if (matchingEntries.length > 0) {
+            return <div>{matchingEntries[0].toString()}</div>
         }
 
-        matchingEntries = this.props.diaryEntries.filter(d => d.date === dateShown)
-
-        // if still not found, throw error!
-        if (matchingEntries.length < 1) {
-            // throw error here
-            // if we do not throw an error, the process will keep sending requests
-            // to try and get the date object!
-            // or, should we just create the new empty ones here so that
-            // there is only one request ??
-            // no, because if back end errors, then we will have a blank new entry
-            // here, which is different than the back end existing entry.
-            // all data comes from the back end.
-            // if we can't display this page, unmount this page and display error page instead. 
-        }
-
-        return matchingEntries[0]
+        return <div>LOADING...</div>
     }
 
     decrementDateShown = () => {
-        this.setState((prevState) => ({
-            dateShown: getRelativeDate(prevState.dateShown, -1)
-        }))
+        this.changeDateShown(-1)
     }
 
     incrementDateShown = () => {
-        this.setState((prevState) => ({
-            dateShown: getRelativeDate(prevState.dateShown, 1)
-        }))
+        this.changeDateShown(1)
+    }
+
+    changeDateShown = (increment) => {
+        const nextDateShown = getRelativeDate(this.state.dateShown, increment)
+        this.setState({
+            dateShown: nextDateShown
+        })
+        if (!this.isDiaryEntryLoadedForDate(nextDateShown)) {
+            this.requestDiaryEntryFromApi(nextDateShown)
+        }
     }
 
     render = () => {
-        const entryShown = this.getDiaryEntryShown()
+        const entryShown = this.getCurrentDiaryEntry()
 
         return (
             <div className="page-body">
@@ -61,6 +82,8 @@ class DiaryPage extends React.Component {
                     text={this.state.dateShown}
                     decrementDay={this.decrementDateShown}
                     incrementDay={this.incrementDateShown} />
+                <button onClick={() => console.log('clicked cancel')}>CANCEL</button>
+                {entryShown}
             </div>
         )
     }

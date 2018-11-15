@@ -10,49 +10,66 @@ import * as breadcrumbsActions from '../redux/actions/breadcrumbsActions'
 import * as notificationsActions from '../redux/actions/notificationsActions'
 import * as exercisesActions from '../redux/actions/exercisesActions'
 import * as workoutTemplatesActions from '../redux/actions/workoutTemplatesActions'
+import { API_REQUESTS, apiHelper } from '../dataAccess/api'
 
 class App extends React.Component {
-  componentDidMount = () => {
-    this.props.actions.loadAllExercises()
-    this.props.actions.loadAllWorkoutTemplates()
-  }
+    componentDidMount = () => {
+        this.loadAllExercises()
+        this.loadAllWorkoutTemplates()
+    }
 
-  getCurrentPageType = () => {
-    const crumbs = this.props.breadcrumbs
-    return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : PAGE_TYPES.DASHBOARD
-  }
+    loadAllExercises = () => {
+        apiHelper
+            .buildRequest(API_REQUESTS.GET_ALL_EXERCISES)
+            .execute()
+            .then(response => this.props.actions.setExercises(response.data))
+            .catch(error => apiHelper.handleError(error, 'Failed to load exercises'))
+    }
 
-  render = () => {
-    const currentPageType = this.getCurrentPageType()
-    
-    return (
-      <div>
-        <NotificationContainer
-          notifications={this.props.notifications}
-          removeNotification={this.props.actions.removeNotification} />
-        <MainMenu setPage={this.props.actions.setFirstBreadcrumb} />
-        <Page pageType={currentPageType} />
-      </div>
-    )
-  }
+    loadAllWorkoutTemplates = () => {
+        apiHelper
+            .buildRequest(API_REQUESTS.GET_ALL_WORKOUT_TEMPLATES)
+            .execute()
+            .then(response => this.props.actions.setWorkoutTemplates(response.data))
+            .catch(error => apiHelper.handleError(error, 'Failed to load workout templates'))
+    }
+
+    getCurrentPageType = () => {
+        const crumbs = this.props.breadcrumbs
+        return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : PAGE_TYPES.DASHBOARD
+    }
+
+    render = () => {
+        const currentPageType = this.getCurrentPageType()
+
+        return (
+            <div>
+                <NotificationContainer
+                    notifications={this.props.notifications}
+                    removeNotification={this.props.actions.removeNotification} />
+                <MainMenu setPage={this.props.actions.setFirstBreadcrumb} />
+                <Page pageType={currentPageType} />
+            </div>
+        )
+    }
 }
 
 const mapStateToProps = (state, ownProps) => {
-  return {
-    breadcrumbs: state.breadcrumbs.breadcrumbs,
-    notifications: state.notifications.notifications
-  }
+    return {
+        breadcrumbs: state.breadcrumbs.breadcrumbs,
+        notifications: state.notifications.notifications
+    }
 }
 
 const mapDispatchToProps = (dispatch) => {
-  return {
-    actions: bindActionCreators({
-      ...notificationsActions,
-      ...breadcrumbsActions,
-      ...exercisesActions,
-      ...workoutTemplatesActions
-    }, dispatch)
-  }
+    return {
+        actions: bindActionCreators({
+            ...notificationsActions,
+            ...breadcrumbsActions,
+            ...exercisesActions,
+            ...workoutTemplatesActions
+        }, dispatch)
+    }
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(App)

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using Microsoft.AspNetCore.Mvc;
 using WorkoutTrackerApi.Models;
 using WorkoutTrackerApi.Services.Interfaces;
@@ -24,6 +25,9 @@ namespace WorkoutTrackerApi.Controllers
             try
             {
                 var response = _diaryService.GetEntries(dateFromString, dateToString);
+
+                // Wait 2 seconds to emulate real response time
+                Thread.Sleep(2000);
 
                 return Ok(response);
             }

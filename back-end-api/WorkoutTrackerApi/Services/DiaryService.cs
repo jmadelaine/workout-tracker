@@ -31,7 +31,7 @@ namespace WorkoutTrackerApi.Services
             {
                 new DiaryEntry
                 {
-                    Date = "2018-11-11",
+                    Date = dateFromString,
                     Workouts = new List<Workout>
                     {
                         new Workout
