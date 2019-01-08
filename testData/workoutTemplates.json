@@ -1,1 +1,189 @@
-[{"id":"ba2c9d89-6c23-4b68-b41d-98d59abf3a73","name":"Workout A","exercises":[{"id":"2446dcfd-dd55-4a81-85b3-067a1c86a774","exercise":{"id":"6b90bcb7-7ab5-4e83-92fd-374ea609e685","name":"Squat (Low Bar)"},"sets":5,"reps":5},{"id":"7507f094-2f4c-4cd6-84ad-c19bf3e124e2","exercise":{"id":"dabf8967-5f91-4810-b0f4-d0a665b9be7d","name":"Bench Press"},"sets":5,"reps":5},{"id":"f6144a43-bc92-4d68-8639-f5721495b82e","exercise":{"id":"8d88ca9e-e97e-4078-b705-458d984d4667","name":"Deadlift"},"sets":1,"reps":5},{"id":"ff4fb5b3-5bda-43b0-9c2f-a96d6d3efabe","exercise":{"id":"23054364-1085-4ea0-a0da-f9689974b995","name":"Hang Power Clean"},"sets":5,"reps":3}]},{"id":"dcb10a2f-b3b8-4686-9e81-71c27829ccf9","name":"Workout B","exercises":[{"id":"c358301b-60bb-4b91-abb1-4b5242871c66","exercise":{"id":"6b90bcb7-7ab5-4e83-92fd-374ea609e685","name":"Squat (Low Bar)"},"sets":5,"reps":5},{"id":"84518009-833b-4307-a610-adbebf460977","exercise":{"id":"fdefaf05-cce2-47c0-abcf-c7b388ad1e4d","name":"Press"},"sets":5,"reps":5},{"id":"eb22fa91-5531-4be7-a08c-688508a86b38","exercise":{"id":"2455ca0d-ee6d-4bd8-976c-36744638074b","name":"Pull-Up"},"sets":5,"reps":5}]}]
+[
+    {
+        "id": "fa5b53aa-7bcc-43d8-bb0e-507dc075a660",
+        "name": "Upper",
+        "exercises": [
+            {
+                "exerciseId": "dabf8967-5f91-4810-b0f4-d0a665b9be7d",
+                "sets": [
+                    {
+                        "reps": 5,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 80.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 90.00
+                    },
+                    {
+                        "reps": 8,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 7,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 6,
+                        "weightInKg": 70.00
+                    }
+                ]
+            },
+            {
+                "exerciseId": "c165f92f-40ab-4998-bc65-02caa899a08a",
+                "sets": [
+                    {
+                        "reps": 5,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 80.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 90.00
+                    },
+                    {
+                        "reps": 8,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 7,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 6,
+                        "weightInKg": 70.00
+                    }
+                ]
+            },
+            {
+                "exerciseId": "fdefaf05-cce2-47c0-abcf-c7b388ad1e4d",
+                "sets": [
+                    {
+                        "reps": 5,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 80.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 90.00
+                    },
+                    {
+                        "reps": 8,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 7,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 6,
+                        "weightInKg": 70.00
+                    }
+                ]
+            },
+            {
+                "exerciseId": "2455ca0d-ee6d-4bd8-976c-36744638074b",
+                "sets": [
+                    {
+                        "reps": 5,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 80.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 90.00
+                    },
+                    {
+                        "reps": 8,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 7,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 6,
+                        "weightInKg": 70.00
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ba2c9d89-6c23-4b68-b41d-98d59abf3a73",
+        "name": "Lower",
+        "exercises": [
+            {
+                "exerciseId": "2ff616f6-bcbf-4289-9fe4-fb35d65e4992",
+                "sets": [
+                    {
+                        "reps": 5,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 80.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 90.00
+                    },
+                    {
+                        "reps": 8,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 7,
+                        "weightInKg": 70.00
+                    },
+                    {
+                        "reps": 6,
+                        "weightInKg": 70.00
+                    }
+                ]
+            },
+            {
+                "exerciseId": "8d88ca9e-e97e-4078-b705-458d984d4667",
+                "sets": [
+                    {
+                        "reps": 5,
+                        "weightInKg": 100.00
+                    },
+                    {
+                        "reps": 5,
+                        "weightInKg": 140.00
+                    }
+                ]
+            },
+            {
+                "exerciseId": "7aaaa11a-a73c-4d43-bc3c-223b5e8309bb",
+                "sets": [
+                    {
+                        "reps": 8,
+                        "weightInKg": 100.00
+                    },
+                    {
+                        "reps": 7,
+                        "weightInKg": 100.00
+                    },
+                    {
+                        "reps": 6,
+                        "weightInKg": 100.00
+                    }
+                ]
+            }
+        ]
+    }
+]

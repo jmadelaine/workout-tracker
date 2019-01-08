@@ -39,7 +39,7 @@ apiHelper.buildRequest = (apiRequest) => {
             return getAllWorkoutTemplates()        
         
         case API_REQUESTS.GET_DIARY_ENTRIES:
-            return getDiaryEntriesRequest()
+            return getDiaryEntries()
 
         // TODO: make default more robust
         default:
@@ -90,7 +90,7 @@ const saveWorkout = (workout) => {
     return axios.post(endpoint, workout)
 }
 
-const getDiaryEntriesRequest = () => {
+const getDiaryEntries = () => {
     const endpoint = 'http://localhost:56969/diary/getentries'
     const cancelTokenSource = axios.CancelToken.source()
     return {

@@ -41,10 +41,14 @@ namespace WorkoutTrackerApi.Services
                                 new WorkoutExercise
                                 {
                                     ExerciseId = "1",
-                                    Id = "2",
-                                    Reps = 5,
-                                    Sets = 3,
-                                    WeightInKilograms = 100
+                                    Sets = new List<Set>
+                                    {
+                                        new Set
+                                        {
+                                            Reps = 5,
+                                            WeightInKilograms = 100
+                                        }
+                                    },
                                 }
                             },
                             Id = "1"

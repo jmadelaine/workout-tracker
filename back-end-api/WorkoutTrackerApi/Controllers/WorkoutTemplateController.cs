@@ -24,8 +24,8 @@ namespace WorkoutTrackerApi.Controllers
         {
             try
             {
-                // Wait 3 seconds to emulate real response time
-                Thread.Sleep(3000);
+                // Wait 2 seconds to emulate real response time
+                Thread.Sleep(2000);
 
                 var response = _userDataService.GetUserWorkouts();
 

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import { PAGE_TYPES } from '../constants'
@@ -36,20 +36,22 @@ class App extends React.Component {
 
     getCurrentPageType = () => {
         const crumbs = this.props.breadcrumbs
-        return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : PAGE_TYPES.DASHBOARD
+        return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : PAGE_TYPES.DIARY_ADD_WORKOUT
     }
+
+
 
     render = () => {
         const currentPageType = this.getCurrentPageType()
 
         return (
-            <div>
-                <NotificationContainer
-                    notifications={this.props.notifications}
-                    removeNotification={this.props.actions.removeNotification} />
-                <MainMenu setPage={this.props.actions.setFirstBreadcrumb} />
-                <Page pageType={currentPageType} />
-            </div>
+            <Fragment>
+                    <NotificationContainer
+                        notifications={this.props.notifications}
+                        removeNotification={this.props.actions.removeNotification} />
+                    <MainMenu setPage={this.props.actions.setFirstBreadcrumb} />
+                    <Page pageType={currentPageType} />
+            </Fragment>
         )
     }
 }
