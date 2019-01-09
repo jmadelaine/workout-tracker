@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import { PAGE_TYPES } from '../../../constants'
@@ -6,10 +6,6 @@ import DiaryPage from '../../pages/diaryPage/DiaryPage'
 import DashboardPage from '../../pages/dashboardPage/DashboardPage'
 import DiaryAddWorkoutPage from '../../pages/diaryAddWorkoutPage/DiaryAddWorkoutPage'
 import DiaryEditWorkoutPage from '../../pages/diaryEditWorkoutPage/DiaryEditWorkoutPage'
-import PageHeading from './PageHeading'
-import MenuButton from '../buttons/HeadingMenuButton'
-import BackButton from '../buttons/HeadingBackButton'
-import MoreButton from '../buttons/HeadingMoreButton'
 import * as dateTimeActions from '../../../redux/actions/dateTimeActions'
 
 class Page extends React.Component {
@@ -17,25 +13,7 @@ class Page extends React.Component {
         this.props.actions.setCurrentDate()
     }
 
-    getPageHeading = () => {
-        const pageType = this.props.pageType
-
-        const leftButton =
-            (pageType === PAGE_TYPES.DASHBOARD) ?
-                <MenuButton /> :
-                <BackButton />
-
-        const rightButton = <MoreButton />
-
-        return (
-            <PageHeading
-                text={pageType}
-                leftButton={leftButton}
-                rightButton={rightButton} />
-        )
-    }
-
-    getPageBody = () => {
+    getPage = () => {
         switch (this.props.pageType) {
             case PAGE_TYPES.DIARY:
                 return (
@@ -58,14 +36,11 @@ class Page extends React.Component {
     }
 
     render = () => {
-        const pageHeading = this.getPageHeading()
-        const pageBody = this.getPageBody()
-
+        const page = this.getPage()
         return (
-            <div className="page">
-                {pageHeading}
-                {pageBody}
-            </div>
+            <Fragment>
+                {page}
+            </Fragment>
         )
     }
 }

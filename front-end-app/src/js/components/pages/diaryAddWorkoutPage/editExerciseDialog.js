@@ -4,10 +4,12 @@ import { bindActionCreators } from 'redux'
 import * as exercisesActions from '../../../redux/actions/exercisesActions'
 
 import { FormLabel, Table, TableHead, TableBody, TableRow, TableCell, TextField, IconButton, Select, Dialog, DialogTitle, Button, MenuItem } from '@material-ui/core';
+import AddIcon from '@material-ui/icons/Add';
+import DeleteIcon from '@material-ui/icons/Delete';
 
 class EditExerciseDialog extends React.Component {
     state = {
-        exercise: '0',
+        exerciseId: '0',
         sets: [
             {
                 reps: 1,
@@ -18,6 +20,12 @@ class EditExerciseDialog extends React.Component {
 
     componentDidMount = () => {
         // TODO: If editing rather than adding new, set state to exercise and sets of current exercise row
+        this.setState({
+            exerciseId: this.props.exerciseId,
+            sets: this.props.sets
+        })
+
+        console.log(this.props.exerciseId)
     }
 
     getExerciseMenuItems = () => {
@@ -26,11 +34,11 @@ class EditExerciseDialog extends React.Component {
 
     onExerciseChange = event => {
         this.setState({
-            exercise: event.target.value,
+            exerciseId: event.target.value,
         })
     }
 
-    onChangeSetreps = (event) => {
+    onChangeSetReps = (event) => {
         // TODO
         // Find which set is being chanegd and set its reps to the new value
     }
@@ -38,7 +46,11 @@ class EditExerciseDialog extends React.Component {
     onChangeSetWeight = (event) => {
         // TODO
         // Find which set is being chanegd and set its weight to the new value
-        
+
+    }
+
+    onDeleteSet = (event) => {
+
     }
 
     render = () => {
@@ -46,13 +58,12 @@ class EditExerciseDialog extends React.Component {
 
         return (
             <Dialog open={this.props.open}>
-                <DialogTitle id="simple-dialog-title">Edit Exercise</DialogTitle>
+                <DialogTitle id="edit-workout-exercise-dialog">Edit Exercise</DialogTitle>
                 <FormLabel>Exercise</FormLabel>
                 <Select
-                    value={this.state.exercise}
+                    value={this.state.exerciseId}
                     onChange={this.onExerciseChange}
                 >
-                    <MenuItem key={0} value={0}><em>exercise...</em></MenuItem>,
                 {exerciseMenuItems}
                 </Select>
                 <Table>
@@ -61,6 +72,7 @@ class EditExerciseDialog extends React.Component {
                             <TableCell>Set</TableCell>
                             <TableCell>Reps</TableCell>
                             <TableCell>Weight (kg)</TableCell>
+                            <TableCell></TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -69,14 +81,22 @@ class EditExerciseDialog extends React.Component {
                                 <TableRow key={i}>
                                     <TableCell>{i + 1}</TableCell>
                                     <TableCell>
-                                        <TextField value={s.reps} onChange={this.onChangeSetReps}/>
+                                        <TextField value={s.reps} onChange={this.onChangeSetReps} />
                                     </TableCell>
                                     <TableCell>
                                         <TextField value={s.weightInKg} onChange={this.onChangeSetWeight} />
                                     </TableCell>
+                                    <TableCell>
+                                        <IconButton onClick={this.onDeleteSet} aria-label="Delete">
+                                            <DeleteIcon />
+                                        </IconButton>
+                                    </TableCell>
                                 </TableRow>
                             )
                         })}
+                        <IconButton onClick={this.addExercise} aria-label="Add" aria-haspopup="true">
+                            <AddIcon />
+                        </IconButton>
                     </TableBody>
                 </Table>
                 <Button onClick={this.props.onClose}>Cancel</Button>

@@ -49,7 +49,7 @@ class App extends React.Component {
                     <NotificationContainer
                         notifications={this.props.notifications}
                         removeNotification={this.props.actions.removeNotification} />
-                    <MainMenu setPage={this.props.actions.setFirstBreadcrumb} />
+                    {/* <MainMenu setPage={this.props.actions.setFirstBreadcrumb} /> */}
                     <Page pageType={currentPageType} />
             </Fragment>
         )

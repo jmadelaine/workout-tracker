@@ -47,10 +47,10 @@ export default class ExerciseRow extends React.Component {
 
     render = () => {
         return (
-            <ExpansionPanel expanded={this.state.expanded} style={{ width: '576px' }}>
+            <ExpansionPanel expanded={this.state.expanded}>
                 <ExpansionPanelSummary onClick={e => e.stopPropagation()}>
-                    <Typography variant="body1" style={{ display: 'inline-block' }}>{this.props.name}</Typography>
-                    <Typography variant="body1" style={{ display: 'inline-block' }}>{this.props.sets.length} sets</Typography>
+                    <Typography variant="body1" style={{ display: 'inline-block' }}>{this.props.workoutExercise.name}</Typography>
+                    <Typography variant="body1" style={{ display: 'inline-block' }}>{this.props.workoutExercise.sets.length} sets</Typography>
                     <IconButton onClick={this.showMenu} aria-label="More" aria-owns={this.state.menuAnchorEl} aria-haspopup="true">
                         <MoreVertIcon />
                     </IconButton>
@@ -65,7 +65,11 @@ export default class ExerciseRow extends React.Component {
                     <IconButton onClick={this.toggleExpandPanel} aria-label="Expand" style={{ paddingRight: '12px' }}>
                         {this.state.expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                     </IconButton>
-                    <EditExerciseDialog onClose={this.closeEditExerciseDialog} open={this.state.isEditExerciseDialogVisible} />
+                    <EditExerciseDialog
+                        exerciseId={this.props.workoutExercise.exerciseId}
+                        sets={this.props.workoutExercise.sets}
+                        onClose={this.closeEditExerciseDialog}
+                        open={this.state.isEditExerciseDialogVisible} />
                 </ExpansionPanelSummary>
                 <ExpansionPanelDetails>
                     <Table>
@@ -77,7 +81,7 @@ export default class ExerciseRow extends React.Component {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {this.props.sets.map((s, i) => {
+                            {this.props.workoutExercise.sets.map((s, i) => {
                                 return (
                                     <TableRow key={i}>
                                         <TableCell>{i + 1}</TableCell>
