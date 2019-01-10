@@ -11,7 +11,6 @@ export default class ExerciseRow extends React.Component {
     state = {
         expanded: false,
         menuAnchorEl: null,
-        isEditExerciseDialogVisible: false
     }
 
     toggleExpandPanel = () => {
@@ -34,15 +33,7 @@ export default class ExerciseRow extends React.Component {
 
     menuEditClick = () => {
         this.hideMenu()
-        this.setState({
-            isEditExerciseDialogVisible: true
-        })
-    }
-
-    closeEditExerciseDialog = () => {
-        this.setState({
-            isEditExerciseDialogVisible: false
-        })
+        this.props.onEditExercise(this.props.workoutExercise)
     }
 
     render = () => {
@@ -65,11 +56,6 @@ export default class ExerciseRow extends React.Component {
                     <IconButton onClick={this.toggleExpandPanel} aria-label="Expand" style={{ paddingRight: '12px' }}>
                         {this.state.expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                     </IconButton>
-                    <EditExerciseDialog
-                        exerciseId={this.props.workoutExercise.exerciseId}
-                        sets={this.props.workoutExercise.sets}
-                        onClose={this.closeEditExerciseDialog}
-                        open={this.state.isEditExerciseDialogVisible} />
                 </ExpansionPanelSummary>
                 <ExpansionPanelDetails>
                     <Table>
