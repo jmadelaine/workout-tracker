@@ -3,64 +3,77 @@ import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import * as exercisesActions from '../../../redux/actions/exercisesActions'
 
-import { FormLabel, Table, TableHead, TableBody, TableRow, TableCell, TextField, IconButton, Dialog, DialogTitle, Button } from '@material-ui/core';
-import AddIcon from '@material-ui/icons/Add';
-import DeleteIcon from '@material-ui/icons/Delete';
-import Select from 'react-select'
+import { Typography, Table, TableHead, TableBody, TableRow, TableCell, TextField, IconButton, Dialog, DialogTitle, Button } from '@material-ui/core'
+import AddIcon from '@material-ui/icons/Add'
+import DeleteIcon from '@material-ui/icons/Delete'
+import InfoIcon from '@material-ui/icons/Info'
+import AutoSuggest from 'react-autosuggest'
 
 class EditExerciseDialog extends React.Component {
-    // TODO: I like that we're storing the complete workoutExercise object,
-    // but I don't like that due to the exercise selector, we have to
-    // store the selectedExercise object which duplicates state
-    // Sort this out
     state = {
-        workoutExercise: {
-            exerciseId: '0',
-            sets: [
-                {
-                    reps: 1,
-                    weightInKg: 0
-                }
-            ]
-        },
+        exerciseName: '',
+        sets: [
+            {
+                reps: 1,
+                weightInKg: 0
+            }
+        ],
+        exerciseSuggestions: [],
+        showNewExerciseHint: false,
         dialogTitle: 'Add Exercise',
-        dialogSubmitText: 'Add',
-        selectedExercise: { value: 0, label: '' }
+        dialogSubmitText: 'Add'
     }
 
     componentDidMount = () => {
         // If editing rather than adding new exercise
         if (this.props.workoutExercise) {
+            const { exerciseId, sets } = this.props.workoutExercise
+            const exercise = this.props.exercises.find(e => e.id === exerciseId)
+            const exerciseName = exercise ? exercise.name : ''
             this.setState({
-                workoutExercise: this.props.workoutExercise,
-                selectedExercise: getSelectedExerciseFromId(this.props.workoutExercise.exerciseId),
+                exerciseName,
+                sets,
                 dialogTitle: 'Edit Exercise',
                 dialogSubmitText: 'Save'
             })
         }
     }
 
-    getExerciseMenuItems = () => {
-        return [{ value: 0, label: '' },
-        ...this.props.exercises.map(e => {
-            return ({ value: e.id, label: e.name })
-        })]
+    getValueFromSuggestion = suggestion => {
+        return suggestion.name
     }
 
-    getSelectedExerciseFromId = (exerciseId) => {
-        const selectedExercise = this.getExerciseMenuItems().find(e => e.value === exerciseId)
-        return selectedExercise ? selectedExercise : { value: 0, label: '' }
+    getSuggestionsForValue = value => {
+        const inputValue = value.trim().toLowerCase();
+        const inputLength = inputValue.length;
+        return inputLength === 0 ? this.props.exercises : this.props.exercises.filter(e =>
+            e.name.toLowerCase().includes(inputValue)
+        )
     }
 
-    onSelectedExerciseChange = selectedExercise => {
-        const exerciseId = selectedExercise ? selectedExercise.value : 0
-        this.setState(prevState => ({
-            workoutExercise: {
-                exerciseId,
-                sets: prevState.workoutExercise.sets
-            },
-            selectedExercise: this.getExerciseMenuItems().find(e => e.value === exerciseId)
-        }))
+    // TODO: Figure out how to show all suggestions when field is focused and empty
+    onSuggestionsFetchRequested = ({ value }) => {
+        this.setState({
+            exerciseSuggestions: this.getSuggestionsForValue(value)
+        })
+    }
+
+    onSuggestionsClearRequested = () => {
+        this.setState({
+            exerciseSuggestions: []
+        })
+    }
+
+    renderSuggestion = suggestion => (
+        <div>
+            {suggestion.name}
+        </div>
+    )
+
+    onSelectedExerciseChange = event => {
+        this.setState({
+            exerciseName: event.target.value
+        })
     }
 
     onChangeSetReps = (event) => {
@@ -83,19 +96,42 @@ class EditExerciseDialog extends React.Component {
         // Find which set is being deleted and remove it from sets array
     }
 
-    render = () => {
-        const exerciseMenuItems = this.getExerciseMenuItems()
+    onSaveExercise = () => {
+        // TODO: check all fields are valid, i.e. this.state.workoutExercise
+        // call callback function to add this.state.workoutExercise to workout
+        // call callback this.props.onClose
+    }
 
+    render = () => {
         return (
             <Dialog open={this.props.open}>
                 <DialogTitle>{this.state.dialogTitle}</DialogTitle>
-                <FormLabel>Exercise</FormLabel>
-                <Select
-                    options={exerciseMenuItems}
-                    value={this.state.selectedExercise}
+                {/* <Select
+                    options={exerciseOptions}
+                    value={exerciseOptions.find(
+                        o => o.value === this.state.workoutExercise.exerciseId
+                    )}
                     onChange={this.onSelectedExerciseChange}
+                    placeholder="Select exercise..."
                     isClearable
+                    filterOption={exerciseSelectFilterOption}
+                /> */}
+                <AutoSuggest
+                    suggestions={this.state.exerciseSuggestions}
+                    onSuggestionsFetchRequested={this.onSuggestionsFetchRequested}
+                    onSuggestionsClearRequested={this.onSuggestionsClearRequested}
+                    getSuggestionValue={this.getValueFromSuggestion}
+                    renderSuggestion={this.renderSuggestion}
+                    inputProps={{
+                        placeholder: 'Exercise...',
+                        value: this.state.exerciseName,
+                        onChange: this.onSelectedExerciseChange,
+                    }}
                 />
+                <div style={{ display: this.state.showNewExerciseHint ? 'block' : 'none' }}>
+                    <InfoIcon />
+                    <Typography variant="caption">You haven't done this exercise before. A new exercise entry will be created so you can track your progress. You can manage exercises in the Exercises section.</Typography>
+                </div>
                 <Table>
                     <TableHead>
                         <TableRow>
@@ -106,7 +142,7 @@ class EditExerciseDialog extends React.Component {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {this.state.workoutExercise.sets.map((s, i) => {
+                        {this.state.sets.map((s, i) => {
                             return (
                                 <TableRow key={i}>
                                     <TableCell>{i + 1}</TableCell>
@@ -130,7 +166,7 @@ class EditExerciseDialog extends React.Component {
                     <AddIcon />
                 </IconButton>
                 <Button onClick={this.props.onClose}>Cancel</Button>
-                <Button variant="contained">{this.state.dialogSubmitText}</Button>
+                <Button variant="contained" onClick={this.onSaveExercise}>{this.state.dialogSubmitText}</Button>
             </Dialog>
         )
     }
