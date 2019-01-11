@@ -3,9 +3,8 @@ import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import { PAGE_TYPES } from '../constants'
 
-import NotificationContainer from './notifications/NotificationContainer'
-import MainMenu from './common/navigation/MainMenu/MainMenu'
-import Page from './common/Page/Page'
+import NotificationContainer from './notifications/notificationContainer'
+import Page from './pages/Page'
 import * as breadcrumbsActions from '../redux/actions/breadcrumbsActions'
 import * as notificationsActions from '../redux/actions/notificationsActions'
 import * as exercisesActions from '../redux/actions/exercisesActions'
@@ -19,7 +18,7 @@ class App extends React.Component {
     }
 
     loadAllExercises = () => {
-        apiHelper
+        new apiHelper()
             .buildRequest(API_REQUESTS.GET_ALL_EXERCISES)
             .execute()
             .then(response => this.props.actions.setExercises(response.data))
@@ -27,7 +26,7 @@ class App extends React.Component {
     }
 
     loadAllWorkoutTemplates = () => {
-        apiHelper
+        new apiHelper()
             .buildRequest(API_REQUESTS.GET_ALL_WORKOUT_TEMPLATES)
             .execute()
             .then(response => this.props.actions.setWorkoutTemplates(response.data))
@@ -36,7 +35,7 @@ class App extends React.Component {
 
     getCurrentPageType = () => {
         const crumbs = this.props.breadcrumbs
-        return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : PAGE_TYPES.DIARY_ADD_WORKOUT
+        return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : PAGE_TYPES.DIARY
     }
 
 

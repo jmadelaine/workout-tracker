@@ -1,9 +1,9 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
-import * as diaryEntriesActions from '../../../redux/actions/diaryEntriesActions'
-import { getRelativeDate } from '../../../utils/util'
-import { API_REQUESTS, apiHelper } from '../../../dataAccess/api'
+import * as diaryEntriesActions from '../../../../redux/actions/diaryEntriesActions'
+import { getRelativeDate } from '../../../../utils/util'
+import { API_REQUESTS, apiHelper } from '../../../../dataAccess/api'
 import DayNavigator from './dayNavigator/dayNavigator'
 import DiaryWorkout from './DiaryWorkout/DiaryWorkout'
 
@@ -26,7 +26,8 @@ class DiaryPage extends React.Component {
 
     requestDiaryEntryFromApi = (date) => {
         this.cancelPreviousGetDiaryEntriesRequest()
-        const request = apiHelper.buildRequest(API_REQUESTS.GET_DIARY_ENTRIES)
+        const helper = new apiHelper()
+        const request = helper.buildRequest(API_REQUESTS.GET_DIARY_ENTRIES)
         
         this.setState({
             getDiaryEntriesRequest: request
@@ -34,7 +35,7 @@ class DiaryPage extends React.Component {
 
         request.execute(date, date)
             .then(response => this.props.actions.addDiaryEntries(response.data))
-            .catch(error => apiHelper.handleError(error, 'Failed to load exercises'))
+            .catch(error => helper.handleError(error, 'Failed to load exercises'))
     }
 
     cancelPreviousGetDiaryEntriesRequest = () => {

@@ -21,32 +21,32 @@ export const API_REQUESTS = {
     GET_DIARY_ENTRIES: 'GET_DIARY_ENTRIES'
 }
 
-export const apiHelper = {}
-
-apiHelper.handleError = (error, message) => {
-    if (error.message !== 'cancelled') {
-        console.log(`${message} - ${error.message}`)
+export class apiHelper {
+    handleError = (error, message) => {
+        if (error.message !== 'cancelled') {
+            console.log(`${message} - ${error.message}`)
+        }
     }
-}
 
-apiHelper.buildRequest = (apiRequest) => {
-    switch (apiRequest) {
+    buildRequest = (apiRequest) => {
+        switch (apiRequest) {
 
-        case API_REQUESTS.GET_ALL_EXERCISES:
-            return getAllExercises()
-        
-        case API_REQUESTS.GET_ALL_WORKOUT_TEMPLATES:
-            return getAllWorkoutTemplates()        
-        
-        case API_REQUESTS.GET_DIARY_ENTRIES:
-            return getDiaryEntries()
+            case API_REQUESTS.GET_ALL_EXERCISES:
+                return getAllExercises()
 
-        // TODO: make default more robust
-        default:
-            return {
-                execute: async () => { console.log('There is no matching request') },
-                cancel: async () => { console.log('There is no matching request') }
-            }
+            case API_REQUESTS.GET_ALL_WORKOUT_TEMPLATES:
+                return getAllWorkoutTemplates()
+
+            case API_REQUESTS.GET_DIARY_ENTRIES:
+                return getDiaryEntries()
+
+            // TODO: make default more robust
+            default:
+                return {
+                    execute: async () => { console.log('There is no matching request') },
+                    cancel: async () => { console.log('There is no matching request') }
+                }
+        }
     }
 }
 

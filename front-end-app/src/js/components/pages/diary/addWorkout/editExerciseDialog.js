@@ -3,11 +3,41 @@ import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import * as exercisesActions from '../../../redux/actions/exercisesActions'
 
-import { Typography, Table, TableHead, TableBody, TableRow, TableCell, TextField, IconButton, Dialog, DialogTitle, Button } from '@material-ui/core'
+import { withStyles } from '@material-ui/core/styles'
+
+import { Paper, MenuItem, Typography, Table, TableHead, TableBody, TableRow, TableCell, TextField, IconButton, Dialog, DialogTitle, Button } from '@material-ui/core'
 import AddIcon from '@material-ui/icons/Add'
 import DeleteIcon from '@material-ui/icons/Delete'
 import InfoIcon from '@material-ui/icons/Info'
 import AutoSuggest from 'react-autosuggest'
+
+const styles = theme => ({
+    root: {
+        height: 250,
+        flexGrow: 1,
+    },
+    container: {
+        position: 'relative',
+    },
+    suggestionsContainerOpen: {
+        position: 'absolute',
+        zIndex: 1,
+        marginTop: theme.spacing.unit,
+        left: 0,
+        right: 0,
+    },
+    suggestion: {
+        display: 'block',
+    },
+    suggestionsList: {
+        margin: 0,
+        padding: 0,
+        listStyleType: 'none',
+    },
+    divider: {
+        height: theme.spacing.unit * 2,
+    },
+})
 
 class EditExerciseDialog extends React.Component {
     state = {
@@ -39,13 +69,43 @@ class EditExerciseDialog extends React.Component {
         }
     }
 
+    renderInputComponent = (inputProps) => {
+        const { classes, inputRef = () => { }, ref, ...other } = inputProps
+        return (
+            <TextField
+                fullWidth
+                InputProps={{
+                    inputRef: node => {
+                        ref(node)
+                        inputRef(node)
+                    },
+                    classes: {
+                        input: classes.input,
+                    },
+                }}
+                {...other}
+            />
+        )
+    }
+
+    renderSuggestion = (suggestion, { query, isHighlighted }) => {
+        const suggestionText = suggestion.name
+        return (
+            <MenuItem component="div">
+                <div>
+                    {suggestionText}
+                </div>
+            </MenuItem>
+        )
+    }
+
     getValueFromSuggestion = suggestion => {
         return suggestion.name
     }
 
     getSuggestionsForValue = value => {
-        const inputValue = value.trim().toLowerCase();
-        const inputLength = inputValue.length;
+        const inputValue = value.trim().toLowerCase()
+        const inputLength = inputValue.length
         return inputLength === 0 ? this.props.exercises : this.props.exercises.filter(e =>
             e.name.toLowerCase().includes(inputValue)
         )
@@ -63,12 +123,6 @@ class EditExerciseDialog extends React.Component {
             exerciseSuggestions: []
         })
     }
-
-    renderSuggestion = suggestion => (
-        <div>
-            {suggestion.name}
-        </div>
-    )
 
     onSelectedExerciseChange = event => {
         this.setState({
@@ -103,30 +157,34 @@ class EditExerciseDialog extends React.Component {
     }
 
     render = () => {
+        const { classes } = this.props
         return (
             <Dialog open={this.props.open}>
                 <DialogTitle>{this.state.dialogTitle}</DialogTitle>
-                {/* <Select
-                    options={exerciseOptions}
-                    value={exerciseOptions.find(
-                        o => o.value === this.state.workoutExercise.exerciseId
-                    )}
-                    onChange={this.onSelectedExerciseChange}
-                    placeholder="Select exercise..."
-                    isClearable
-                    filterOption={exerciseSelectFilterOption}
-                /> */}
                 <AutoSuggest
+                    renderInputComponent={this.renderInputComponent}
                     suggestions={this.state.exerciseSuggestions}
                     onSuggestionsFetchRequested={this.onSuggestionsFetchRequested}
                     onSuggestionsClearRequested={this.onSuggestionsClearRequested}
                     getSuggestionValue={this.getValueFromSuggestion}
                     renderSuggestion={this.renderSuggestion}
                     inputProps={{
+                        classes,
                         placeholder: 'Exercise...',
                         value: this.state.exerciseName,
-                        onChange: this.onSelectedExerciseChange,
+                        onChange: this.onSelectedExerciseChange
                     }}
+                    theme={{
+                        container: classes.container,
+                        suggestionsContainerOpen: classes.suggestionsContainerOpen,
+                        suggestionsList: classes.suggestionsList,
+                        suggestion: classes.suggestion,
+                    }}
+                    renderSuggestionsContainer={o => (
+                        <Paper {...o.containerProps} square>
+                            {o.children}
+                        </Paper>
+                    )}
                 />
                 <div style={{ display: this.state.showNewExerciseHint ? 'block' : 'none' }}>
                     <InfoIcon />
@@ -186,4 +244,4 @@ const mapDispatchToProps = (dispatch) => {
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(EditExerciseDialog)
+export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(EditExerciseDialog))

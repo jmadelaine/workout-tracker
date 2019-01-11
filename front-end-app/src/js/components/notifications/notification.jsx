@@ -1,7 +1,5 @@
 import React from 'react'
-import IconBase from '../common/icons/IconBase'
-import NotificationCloseButton from '../common/buttons/NotificationCloseButton'
-import { ICONS, NOTIFICATION_TYPES } from '../../constants'
+import { NOTIFICATION_TYPES } from '../../constants'
 
 class Notification extends React.Component {
     state = {
@@ -41,8 +39,6 @@ class Notification extends React.Component {
                 return 'error-notification'
             case NOTIFICATION_TYPES.SUCCESS:
                 return 'success-notification'
-            case NOTIFICATION_TYPES.WARNING:
-                return 'warning-notification'
             case NOTIFICATION_TYPES.INFO:
             default:
                 return 'info-notification'
@@ -50,30 +46,28 @@ class Notification extends React.Component {
     }
 
     getIcon = (notificationType) => {
-        switch (notificationType) {
-            case NOTIFICATION_TYPES.ERROR:
-                return ICONS.ERROR
-            case NOTIFICATION_TYPES.SUCCESS:
-                return ICONS.CHECK_CIRCLE
-            case NOTIFICATION_TYPES.WARNING:
-                return ICONS.WARNING
-            case NOTIFICATION_TYPES.INFO:
-            default:
-                return ICONS.INFO
-        }
+        // switch (notificationType) {
+        //     case NOTIFICATION_TYPES.ERROR:
+        //         return ICONS.ERROR
+        //     case NOTIFICATION_TYPES.SUCCESS:
+        //         return ICONS.CHECK_CIRCLE
+        //     case NOTIFICATION_TYPES.INFO:
+        //     default:
+        //         return ICONS.INFO
+        // }
+
+        // TODO: use material ui
+        
     }
 
     render = () => {
         const n = this.props.notification
         const className = this.getClassName(n.notificationType)
-        const icon = this.getIcon(n.notificationType)
 
         return (
             <div className={className}>
-                <NotificationCloseButton handleClick={this.handleCloseClick} />
-                <div className="notification-icon-container">
-                    <IconBase className="notification-icon" icon={icon} />
-                </div>
+                {/* put close button here */}
+                {/* put icon here */}
                 <div className="notification-text-container">
                     <div className="notification-heading">{n.notificationType}</div>
                     <div className="notification-message">{n.message}</div>

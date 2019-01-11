@@ -1,6 +1,6 @@
 import React from "react"
 
-class DiaryEditWorkoutPage extends React.Component {
+class DashboardPage extends React.Component {
     render = () => {
         return (
             <div className="page-body">
@@ -9,4 +9,4 @@ class DiaryEditWorkoutPage extends React.Component {
     }
 }
 
-export default DiaryEditWorkoutPage
+export default DashboardPage

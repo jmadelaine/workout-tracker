@@ -6,7 +6,7 @@ module.exports = {
     mode: 'development',
     devtool: 'cheap-source-map',
     entry: {
-        javascript: path.resolve(__dirname, 'src', 'index.js')
+        javascript: path.resolve(__dirname, 'src', 'index.jsx')
     },
     output: {
         path: path.resolve(__dirname, 'dist'),
@@ -14,7 +14,7 @@ module.exports = {
     },
     module: {
         rules: [{
-            test: /\.js$/,
+            test: /\.jsx?$/,
             exclude: /node_modules/,
             use: [
                 'babel-loader' // ES6 and JSX
@@ -44,5 +44,8 @@ module.exports = {
     ],
     devServer: {
         port: 6969
+    },
+    resolve: {
+        extensions: ['.js', '.jsx'],
     }
 }
