@@ -2,14 +2,11 @@ import React, { Fragment } from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import { PAGE_TYPES } from '../../constants'
-import DiaryPage from './diary/main/page'
+import DiaryPage from './diary/main/diaryPage'
 import DashboardPage from './dashboard/main'
 import * as dateTimeActions from '../../redux/actions/dateTimeActions'
 
 class Page extends React.Component {
-    componentDidMount = () => {
-        this.props.actions.setCurrentDate()
-    }
 
     getPage = () => {
         switch (this.props.pageType) {

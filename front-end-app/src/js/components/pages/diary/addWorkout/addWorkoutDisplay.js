@@ -5,7 +5,7 @@ import MoreVertIcon from '@material-ui/icons/MoreVert';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import ExpandLessIcon from '@material-ui/icons/ExpandLess';
 
-import EditExerciseDialog from './editExerciseDialog'
+import EditExerciseDialog from './addWorkout/editExerciseDialog'
 
 export default class ExerciseRow extends React.Component {
     state = {
@@ -47,7 +47,7 @@ export default class ExerciseRow extends React.Component {
                     </IconButton>
                     <ClickAwayListener onClickAway={this.hideMenu}>
                         <div>
-                            <Menu id="more-menu" open={Boolean(this.state.menuAnchorEl)} anchorEl={this.state.menuAnchorEl}>
+                            <Menu id="more-menu" open={Boolean(this.state.menuAnchorEl)} anchorEl={this.state.menuAnchorEl} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
                                 <MenuItem onClick={this.menuEditClick}>Edit</MenuItem>
                                 <MenuItem onClick={this.hideMenu}>Delete</MenuItem>
                             </Menu>
@@ -83,13 +83,3 @@ export default class ExerciseRow extends React.Component {
         )
     }
 }
-
-// ExerciseRow.defaultProps = {
-//     name: '',
-//     sets: [
-//         {
-//             reps: 1,
-//             weightInKg: 1
-//         }
-//     ]
-// }

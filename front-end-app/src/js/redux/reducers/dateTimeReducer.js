@@ -1,7 +1,8 @@
 import { DATE_TIME } from '../actionTypes'
+import { getCurrentDateString } from '../../utils/util'
 
 const initialState = {
-    currentDate: ''
+    currentDate: getCurrentDateString()
 }
 
 function dateTimeReducer(state = initialState, action) {

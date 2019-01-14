@@ -1,7 +1,7 @@
 import { EXERCISES } from '../actionTypes'
 
 const initialState = {
-    exercises: []
+    exercises: undefined
 }
 
 function exercisesReducer(state = initialState, action) {

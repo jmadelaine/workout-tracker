@@ -91,7 +91,7 @@ const saveWorkout = (workout) => {
 }
 
 const getDiaryEntries = () => {
-    const endpoint = 'http://localhost:56969/diary/getentries'
+    const endpoint = 'http://localhost:56969/diary/getEntries'
     const cancelTokenSource = axios.CancelToken.source()
     return {
         cancel: () => cancelTokenSource.cancel('cancelled'),

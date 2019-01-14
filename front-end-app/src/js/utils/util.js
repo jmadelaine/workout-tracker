@@ -21,6 +21,10 @@ export const getRelativeDate = (date, deviationInDays) => {
     return getDateStringFromDateTimeMs(dateTimeMs)
 }
 
+export const getCurrentDateString = () => {
+    return getDateStringFromDateTimeMs(getLocalDateTimeMsFromDateTimeUtcMs(Date.now()))
+}
+
 export const getDateStringFromDateTimeMs = (dateTimeMs) => {
     const dateTime = new Date(dateTimeMs)
     const day = padStringWithLeadingZeros(dateTime.getDate().toString(), 2)
