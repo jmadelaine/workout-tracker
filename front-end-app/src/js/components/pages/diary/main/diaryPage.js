@@ -1,11 +1,11 @@
 import React, { Fragment } from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
-import update from 'immutability-helper'
 
 import * as diaryEntriesActions from '../../../../redux/actions/diaryEntriesActions'
 import { getRelativeDate } from '../../../../utils/util'
 import { API_REQUESTS, apiHelper } from '../../../../dataAccess/api'
+import Loading from '../../loading'
 import DayNavigator from './dayNavigator/dayNavigator'
 import DiaryWorkout from '../diaryWorkout'
 
@@ -15,9 +15,9 @@ import CalendarIcon from '@material-ui/icons/CalendarToday'
 
 class DiaryPage extends React.Component {
     state = {
-        dateShown: undefined, // the current diary date shown
-        entry: undefined, // the diary entry for the above date
-        getDiaryEntriesRequest: undefined, // the request to get diary entry
+        dateShown: undefined,
+        entry: undefined,
+        getDiaryEntriesRequest: undefined
     }
 
     componentDidMount = () => {
@@ -25,10 +25,19 @@ class DiaryPage extends React.Component {
         this.setState({
             dateShown
         })
-        this.sendApiRequest(dateShown)
+
+        const diaryEntry = this.props.diaryEntries.find(e => e.date === dateShown)
+        if (diaryEntry === undefined) {
+            this.requestDairyEntriesFromApi(dateShown)
+        } else {
+            const entry = this.getVerboseDiaryEntry(diaryEntry)
+            this.setState({
+                entry
+            })
+        }
     }
 
-    sendApiRequest = (dateShown) => {
+    requestDairyEntriesFromApi = (dateShown) => {
         console.log('sending api request...')
         this.cancelPreviousGetDiaryEntriesRequest()
         const helper = new apiHelper()
@@ -36,7 +45,9 @@ class DiaryPage extends React.Component {
         getDiaryEntriesRequest.execute(dateShown, dateShown)
             .then(response => {
                 this.props.actions.addDiaryEntries(response.data)
-                this.setVerboseDiaryEntry()
+                this.setState({
+                    entry: this.getVerboseDiaryEntry(response.data)
+                })
             })
             .catch(error => helper.handleError(error, 'Failed to load exercises'))
 
@@ -61,10 +72,9 @@ class DiaryPage extends React.Component {
     }
 
     changeDateShown = (increment) => {
+        // TODO: create verbose from entry and set to state
         const nextDateShown = getRelativeDate(this.state.dateShown, increment)
-
         const entry = this.props.diaryEntries.find(d => d.date === nextDateShown)
-
         this.setState({
             dateShown: nextDateShown,
             requestInFlightForCurrentDate: false,
@@ -72,20 +82,16 @@ class DiaryPage extends React.Component {
         })
     }
 
-    setVerboseDiaryEntry = () => {
-        const dateShown = this.state.dateShown
-        const matchingEntry = this.props.diaryEntries.find(d => d.date === dateShown)
-
-        if (matchingEntry === undefined) return
-
-        const verboseEntry = {
-            date: matchingEntry.date,
-            workouts: matchingEntry.workouts.map(w => this.getVerboseWorkout(w))
+    getVerboseDiaryEntry = (diaryEntry) => {
+        if (diaryEntry === undefined) {
+            return undefined
         }
+        const dateShown = this.state.dateShown
 
-        this.setState({
-            entry: verboseEntry
-        })
+        return {
+            date: diaryEntry.date,
+            workouts: diaryEntry.workouts.map(w => this.getVerboseWorkout(w))
+        }
     }
 
     getVerboseWorkout = (workout) => {
@@ -108,7 +114,18 @@ class DiaryPage extends React.Component {
         console.log(`You tried to edit the workout: ${workoutExercise.name}`)
     }
 
+
+    getWorkoutsJsx = () => {
+        const entry = this.state.entry
+        if (entry === undefined) return undefined
+
+        return entry.workouts.map((w, i) =>
+            <DiaryWorkout key={i} workout={w} onEdit={this.onEditWorkout} />)
+    }
+
     render = () => {
+        const workouts = this.getWorkoutsJsx()
+
         return (
             <Fragment>
                 <AppBar position="static">
@@ -124,7 +141,7 @@ class DiaryPage extends React.Component {
                         </IconButton>
                     </Toolbar>
                 </AppBar>
-                {this.state.entry !== undefined ? 'LOADED' : 'LOADING...'}
+                {workouts !== undefined ? workouts : <Loading />}
             </Fragment>
         )
     }

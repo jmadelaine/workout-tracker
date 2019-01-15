@@ -5,6 +5,7 @@ import { PAGE_TYPES } from '../constants'
 import { getCurrentDateString } from '../utils/util'
 
 import NotificationContainer from './notifications/notificationContainer'
+import LoadingPage from './pages/loading'
 import Page from './pages/Page'
 
 import * as breadcrumbsActions from '../redux/actions/breadcrumbsActions'
@@ -66,7 +67,7 @@ class App extends React.Component {
                 {(this.props.exercises === undefined
                     || this.props.workoutTemplates === undefined
                     || this.props.diaryEntries === undefined)
-                    ? <div>LOADING STUFF...</div>
+                    ? <LoadingPage />
                     : <Page pageType={currentPageType} />
                 }
             </Fragment>

@@ -6,9 +6,6 @@ import EditIcon from '@material-ui/icons/Edit'
 import WorkoutExercise from './workoutExercise'
 
 export default class extends React.Component {
-    state = {
-    }
-
     getExercisesDisplay = () => {
         return this.props.workout.exercises.map((e, i) =>
             <WorkoutExercise key={i} exercise={e} />)
