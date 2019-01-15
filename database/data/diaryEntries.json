@@ -1,9 +1,10 @@
 [
     {
         "userId": "9492fa81-8b0e-400d-8ca3-d0a0f11810bb",
-        "date": "2018-10-30",
+        "date": "2019-01-11",
         "workouts": [
             {
+                "name": "Workout Name 1",
                 "id": "3a9d99c4-bcda-4cb2-b993-946029845f10",
                 "exercises": [
                     {

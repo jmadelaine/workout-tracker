@@ -6,10 +6,10 @@ module.exports = {
     mode: 'development',
     devtool: 'cheap-source-map',
     entry: {
-        javascript: path.resolve(__dirname, 'src', 'index.jsx')
+        javascript: path.resolve(__dirname, 'src', 'client', 'index.jsx')
     },
     output: {
-        path: path.resolve(__dirname, 'dist'),
+        path: path.resolve(__dirname, 'dist', 'client'),
         filename: 'bundle.js'
     },
     module: {
@@ -35,7 +35,7 @@ module.exports = {
     },
     plugins: [
         new HtmlWebPackPlugin({
-            template: './src/index.html',
+            template: './src/client/index.html',
             filename: 'index.html'
         }),
         new MiniCssExtractPlugin({
