@@ -1,16 +1,15 @@
 import { WORKOUT_TEMPLATES } from '../actionTypes'
 
 const initialState = {
-    workoutTemplates: []
+    workoutTemplates: [],
 }
 
 function workoutTemplatesReducer(state = initialState, action) {
     switch (action.type) {
-
         case WORKOUT_TEMPLATES.SET:
             return {
                 ...state,
-                workoutTemplates: action.workoutTemplates
+                workoutTemplates: action.workoutTemplates,
             }
 
         default:

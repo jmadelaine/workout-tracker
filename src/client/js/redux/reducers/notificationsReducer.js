@@ -1,22 +1,23 @@
 import { NOTIFICATIONS } from '../actionTypes'
 
 const initialState = {
-    notifications: []
+    notifications: [],
 }
 
 function notificationsReducer(state = initialState, action) {
     switch (action.type) {
-
         case NOTIFICATIONS.ADD:
             return {
                 ...state,
-                notifications: [...state.notifications, action.notification]
+                notifications: [...state.notifications, action.notification],
             }
 
         case NOTIFICATIONS.REMOVE:
             return {
                 ...state,
-                notifications: state.notifications.filter(n => n.id !== action.id)
+                notifications: state.notifications.filter(
+                    n => n.id !== action.id
+                ),
             }
 
         default:

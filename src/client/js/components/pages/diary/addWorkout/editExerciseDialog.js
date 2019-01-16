@@ -5,7 +5,21 @@ import * as exercisesActions from '../../../redux/actions/exercisesActions'
 
 import { withStyles } from '@material-ui/core/styles'
 
-import { Paper, MenuItem, Typography, Table, TableHead, TableBody, TableRow, TableCell, TextField, IconButton, Dialog, DialogTitle, Button } from '@material-ui/core'
+import {
+    Paper,
+    MenuItem,
+    Typography,
+    Table,
+    TableHead,
+    TableBody,
+    TableRow,
+    TableCell,
+    TextField,
+    IconButton,
+    Dialog,
+    DialogTitle,
+    Button,
+} from '@material-ui/core'
 import AddIcon from '@material-ui/icons/Add'
 import DeleteIcon from '@material-ui/icons/Delete'
 import InfoIcon from '@material-ui/icons/Info'
@@ -45,13 +59,13 @@ class EditExerciseDialog extends React.Component {
         sets: [
             {
                 reps: 1,
-                weightInKg: 0
-            }
+                weightInKg: 0,
+            },
         ],
         exerciseSuggestions: [],
         showNewExerciseHint: false,
         dialogTitle: 'Add Exercise',
-        dialogSubmitText: 'Add'
+        dialogSubmitText: 'Add',
     }
 
     componentDidMount = () => {
@@ -64,13 +78,13 @@ class EditExerciseDialog extends React.Component {
                 exerciseName,
                 sets,
                 dialogTitle: 'Edit Exercise',
-                dialogSubmitText: 'Save'
+                dialogSubmitText: 'Save',
             })
         }
     }
 
-    renderInputComponent = (inputProps) => {
-        const { classes, inputRef = () => { }, ref, ...other } = inputProps
+    renderInputComponent = inputProps => {
+        const { classes, inputRef = () => {}, ref, ...other } = inputProps
         return (
             <TextField
                 fullWidth
@@ -92,9 +106,7 @@ class EditExerciseDialog extends React.Component {
         const suggestionText = suggestion.name
         return (
             <MenuItem component="div">
-                <div>
-                    {suggestionText}
-                </div>
+                <div>{suggestionText}</div>
             </MenuItem>
         )
     }
@@ -106,46 +118,48 @@ class EditExerciseDialog extends React.Component {
     getSuggestionsForValue = value => {
         const inputValue = value.trim().toLowerCase()
         const inputLength = inputValue.length
-        return inputLength === 0 ? this.props.exercises : this.props.exercises.filter(e =>
-            e.name.toLowerCase().includes(inputValue)
-        )
+        return inputLength === 0
+            ? this.props.exercises
+            : this.props.exercises.filter(e =>
+                  e.name.toLowerCase().includes(inputValue)
+              )
     }
 
     // TODO: Figure out how to show all suggestions when field is focused and empty
     onSuggestionsFetchRequested = ({ value }) => {
         this.setState({
-            exerciseSuggestions: this.getSuggestionsForValue(value)
+            exerciseSuggestions: this.getSuggestionsForValue(value),
         })
     }
 
     onSuggestionsClearRequested = () => {
         this.setState({
-            exerciseSuggestions: []
+            exerciseSuggestions: [],
         })
     }
 
     onSelectedExerciseChange = event => {
         this.setState({
-            exerciseName: event.target.value
+            exerciseName: event.target.value,
         })
     }
 
-    onChangeSetReps = (event) => {
+    onChangeSetReps = event => {
         // TODO
         // Find which set is being changed and set its reps to the new value
     }
 
-    onChangeSetWeight = (event) => {
+    onChangeSetWeight = event => {
         // TODO
         // Find which set is being chanegd and set its weight to the new value
     }
 
-    onAddSet = (event) => {
+    onAddSet = event => {
         // TODO
         // Add set to end of sets array
     }
 
-    onDeleteSet = (event) => {
+    onDeleteSet = event => {
         // TODO
         // Find which set is being deleted and remove it from sets array
     }
@@ -164,19 +178,24 @@ class EditExerciseDialog extends React.Component {
                 <AutoSuggest
                     renderInputComponent={this.renderInputComponent}
                     suggestions={this.state.exerciseSuggestions}
-                    onSuggestionsFetchRequested={this.onSuggestionsFetchRequested}
-                    onSuggestionsClearRequested={this.onSuggestionsClearRequested}
+                    onSuggestionsFetchRequested={
+                        this.onSuggestionsFetchRequested
+                    }
+                    onSuggestionsClearRequested={
+                        this.onSuggestionsClearRequested
+                    }
                     getSuggestionValue={this.getValueFromSuggestion}
                     renderSuggestion={this.renderSuggestion}
                     inputProps={{
                         classes,
                         placeholder: 'Exercise...',
                         value: this.state.exerciseName,
-                        onChange: this.onSelectedExerciseChange
+                        onChange: this.onSelectedExerciseChange,
                     }}
                     theme={{
                         container: classes.container,
-                        suggestionsContainerOpen: classes.suggestionsContainerOpen,
+                        suggestionsContainerOpen:
+                            classes.suggestionsContainerOpen,
                         suggestionsList: classes.suggestionsList,
                         suggestion: classes.suggestion,
                     }}
@@ -186,9 +205,19 @@ class EditExerciseDialog extends React.Component {
                         </Paper>
                     )}
                 />
-                <div style={{ display: this.state.showNewExerciseHint ? 'block' : 'none' }}>
+                <div
+                    style={{
+                        display: this.state.showNewExerciseHint
+                            ? 'block'
+                            : 'none',
+                    }}
+                >
                     <InfoIcon />
-                    <Typography variant="caption">You haven't done this exercise before. A new exercise entry will be created so you can track your progress. You can manage exercises in the Exercises section.</Typography>
+                    <Typography variant="caption">
+                        You haven't done this exercise before. A new exercise
+                        entry will be created so you can track your progress.
+                        You can manage exercises in the Exercises section.
+                    </Typography>
                 </div>
                 <Table>
                     <TableHead>
@@ -196,7 +225,7 @@ class EditExerciseDialog extends React.Component {
                             <TableCell>Set</TableCell>
                             <TableCell>Reps</TableCell>
                             <TableCell>Weight (kg)</TableCell>
-                            <TableCell></TableCell>
+                            <TableCell />
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -205,13 +234,22 @@ class EditExerciseDialog extends React.Component {
                                 <TableRow key={i}>
                                     <TableCell>{i + 1}</TableCell>
                                     <TableCell>
-                                        <TextField value={s.reps} onChange={this.onChangeSetReps} />
+                                        <TextField
+                                            value={s.reps}
+                                            onChange={this.onChangeSetReps}
+                                        />
                                     </TableCell>
                                     <TableCell>
-                                        <TextField value={s.weightInKg} onChange={this.onChangeSetWeight} />
+                                        <TextField
+                                            value={s.weightInKg}
+                                            onChange={this.onChangeSetWeight}
+                                        />
                                     </TableCell>
                                     <TableCell>
-                                        <IconButton onClick={this.onDeleteSet} aria-label="Delete">
+                                        <IconButton
+                                            onClick={this.onDeleteSet}
+                                            aria-label="Delete"
+                                        >
                                             <DeleteIcon />
                                         </IconButton>
                                     </TableCell>
@@ -224,7 +262,9 @@ class EditExerciseDialog extends React.Component {
                     <AddIcon />
                 </IconButton>
                 <Button onClick={this.props.onClose}>Cancel</Button>
-                <Button variant="contained" onClick={this.onSaveExercise}>{this.state.dialogSubmitText}</Button>
+                <Button variant="contained" onClick={this.onSaveExercise}>
+                    {this.state.dialogSubmitText}
+                </Button>
             </Dialog>
         )
     }
@@ -232,16 +272,22 @@ class EditExerciseDialog extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        exercises: state.exercises.exercises
+        exercises: state.exercises.exercises,
     }
 }
 
-const mapDispatchToProps = (dispatch) => {
+const mapDispatchToProps = dispatch => {
     return {
-        actions: bindActionCreators({
-            ...exercisesActions
-        }, dispatch)
+        actions: bindActionCreators(
+            {
+                ...exercisesActions,
+            },
+            dispatch
+        ),
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(EditExerciseDialog))
+export default connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(withStyles(styles)(EditExerciseDialog))

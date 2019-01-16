@@ -1,4 +1,4 @@
-import {combineReducers} from 'redux'
+import { combineReducers } from 'redux'
 import breadcrumbs from './breadcrumbsReducer'
 import notifications from './notificationsReducer'
 import exercises from './exercisesReducer'
@@ -12,7 +12,7 @@ const rootReducer = combineReducers({
     exercises,
     workoutTemplates,
     diaryEntries,
-    dateTime
+    dateTime,
 })
 
 export default rootReducer

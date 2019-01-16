@@ -4,13 +4,13 @@ import { NOTIFICATION_TYPES } from '../../constants'
 class Notification extends React.Component {
     state = {
         secondsToDisplayFor: 20000,
-        timer: null
+        timer: null,
     }
 
     componentDidMount = () => {
         const timer = setInterval(this.tick, 1000)
         this.setState({
-            timer: timer
+            timer: timer,
         })
     }
 
@@ -19,8 +19,8 @@ class Notification extends React.Component {
     }
 
     tick = () => {
-        this.setState((prevState) => ({
-            secondsToDisplayFor: prevState.secondsToDisplayFor - 1
+        this.setState(prevState => ({
+            secondsToDisplayFor: prevState.secondsToDisplayFor - 1,
         }))
 
         if (this.state.secondsToDisplayFor < 1) {
@@ -33,7 +33,7 @@ class Notification extends React.Component {
         this.props.handleCloseClick(this.props.notification.id)
     }
 
-    getClassName = (notificationType) => {
+    getClassName = notificationType => {
         switch (notificationType) {
             case NOTIFICATION_TYPES.ERROR:
                 return 'error-notification'
@@ -45,7 +45,7 @@ class Notification extends React.Component {
         }
     }
 
-    getIcon = (notificationType) => {
+    getIcon = notificationType => {
         // switch (notificationType) {
         //     case NOTIFICATION_TYPES.ERROR:
         //         return ICONS.ERROR
@@ -55,9 +55,7 @@ class Notification extends React.Component {
         //     default:
         //         return ICONS.INFO
         // }
-
         // TODO: use material ui
-        
     }
 
     render = () => {
@@ -69,7 +67,9 @@ class Notification extends React.Component {
                 {/* put close button here */}
                 {/* put icon here */}
                 <div className="notification-text-container">
-                    <div className="notification-heading">{n.notificationType}</div>
+                    <div className="notification-heading">
+                        {n.notificationType}
+                    </div>
                     <div className="notification-message">{n.message}</div>
                 </div>
             </div>

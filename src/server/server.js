@@ -1,18 +1,9 @@
-import express from 'express'
-import GraphQLHTTP from 'express-graphql'
-import schema from './graphql/schema'
-import root from './graphql/root'
+import { ApolloServer } from 'apollo-server'
+import { typeDefs, resolvers } from './graphql/schema'
 
-let app = express()
-
-app.get('/', (req, res) => res.send('this is your server'))
-
-
-app.use('/graphql', GraphQLHTTP({
-    schema,
-    graphiql: true
-}))
+const server = new ApolloServer({ typeDefs, resolvers })
 
 const port = 7000
-app.listen(port)
-console.log(`server listening on port ${port}...`)
+server.listen({ port }).then(({ url }) => {
+    console.log(`server listening at ${url}`)
+})

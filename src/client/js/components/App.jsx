@@ -28,15 +28,21 @@ class App extends React.Component {
             .buildRequest(API_REQUESTS.GET_ALL_EXERCISES)
             .execute()
             .then(response => this.props.actions.setExercises(response.data))
-            .catch(error => apiHelper.handleError(error, 'Failed to load exercises'))
+            .catch(error =>
+                apiHelper.handleError(error, 'Failed to load exercises')
+            )
     }
 
     loadAllWorkoutTemplates = () => {
         new apiHelper()
             .buildRequest(API_REQUESTS.GET_ALL_WORKOUT_TEMPLATES)
             .execute()
-            .then(response => this.props.actions.setWorkoutTemplates(response.data))
-            .catch(error => apiHelper.handleError(error, 'Failed to load workout templates'))
+            .then(response =>
+                this.props.actions.setWorkoutTemplates(response.data)
+            )
+            .catch(error =>
+                apiHelper.handleError(error, 'Failed to load workout templates')
+            )
     }
 
     loadCurrentDiaryEntry = () => {
@@ -45,12 +51,14 @@ class App extends React.Component {
             .buildRequest(API_REQUESTS.GET_DIARY_ENTRIES)
             .execute(currentDate, currentDate)
             .then(response => this.props.actions.addDiaryEntries(response.data))
-            .catch(error => apiHelper.handleError(error, 'Failed to load diary entries'))
+            .catch(error =>
+                apiHelper.handleError(error, 'Failed to load diary entries')
+            )
     }
 
     getCurrentPageType = () => {
         const crumbs = this.props.breadcrumbs
-        return (crumbs.length > 0) ? crumbs[crumbs.length - 1] : PAGE_TYPES.DIARY
+        return crumbs.length > 0 ? crumbs[crumbs.length - 1] : PAGE_TYPES.DIARY
     }
 
     render = () => {
@@ -64,12 +72,13 @@ class App extends React.Component {
                     notifications={this.props.notifications}
                     removeNotification={this.props.actions.removeNotification}
                 />
-                {(this.props.exercises === undefined
-                    || this.props.workoutTemplates === undefined
-                    || this.props.diaryEntries === undefined)
-                    ? <LoadingPage />
-                    : <Page pageType={currentPageType} />
-                }
+                {this.props.exercises === undefined ||
+                this.props.workoutTemplates === undefined ||
+                this.props.diaryEntries === undefined ? (
+                    <LoadingPage />
+                ) : (
+                    <Page pageType={currentPageType} />
+                )}
             </Fragment>
         )
     }
@@ -81,20 +90,26 @@ const mapStateToProps = (state, ownProps) => {
         notifications: state.notifications.notifications,
         exercises: state.exercises.exercises,
         workoutTemplates: state.workoutTemplates.workoutTemplates,
-        diaryEntries: state.diaryEntries.diaryEntries
+        diaryEntries: state.diaryEntries.diaryEntries,
     }
 }
 
-const mapDispatchToProps = (dispatch) => {
+const mapDispatchToProps = dispatch => {
     return {
-        actions: bindActionCreators({
-            ...notificationsActions,
-            ...breadcrumbsActions,
-            ...exercisesActions,
-            ...workoutTemplatesActions,
-            ...diaryEntriesActions
-        }, dispatch)
+        actions: bindActionCreators(
+            {
+                ...notificationsActions,
+                ...breadcrumbsActions,
+                ...exercisesActions,
+                ...workoutTemplatesActions,
+                ...diaryEntriesActions,
+            },
+            dispatch
+        ),
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(App)
+export default connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(App)

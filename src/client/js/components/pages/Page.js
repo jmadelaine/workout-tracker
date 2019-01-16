@@ -7,43 +7,40 @@ import DashboardPage from './dashboard/main'
 import * as dateTimeActions from '../../redux/actions/dateTimeActions'
 
 class Page extends React.Component {
-
     getPage = () => {
         switch (this.props.pageType) {
             case PAGE_TYPES.DIARY:
-                return (
-                    <DiaryPage />
-                )
+                return <DiaryPage />
             case PAGE_TYPES.DASHBOARD:
             default:
-                return (
-                    <DashboardPage />
-                )
+                return <DashboardPage />
         }
     }
 
     render = () => {
         const page = this.getPage()
-        return (
-            <Fragment>
-                {page}
-            </Fragment>
-        )
+        return <Fragment>{page}</Fragment>
     }
 }
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        dateTime: state.dateTime.dateTime
+        dateTime: state.dateTime.dateTime,
     }
 }
 
-const mapDispatchToProps = (dispatch) => {
+const mapDispatchToProps = dispatch => {
     return {
-        actions: bindActionCreators({
-            ...dateTimeActions
-        }, dispatch)
+        actions: bindActionCreators(
+            {
+                ...dateTimeActions,
+            },
+            dispatch
+        ),
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(Page)
+export default connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(Page)

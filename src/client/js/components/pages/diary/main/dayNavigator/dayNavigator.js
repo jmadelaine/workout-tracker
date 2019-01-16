@@ -1,6 +1,6 @@
 import React from 'react'
 
-const DayNavigator = (props) => {
+const DayNavigator = props => {
     return (
         <div className="day-navigator">
             {/* <NavigatorLeftButton handleClick={props.decrementDay} /> */}

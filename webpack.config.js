@@ -6,46 +6,50 @@ module.exports = {
     mode: 'development',
     devtool: 'cheap-source-map',
     entry: {
-        javascript: path.resolve(__dirname, 'src', 'client', 'index.jsx')
+        javascript: path.resolve(__dirname, 'src', 'client', 'index.jsx'),
     },
     output: {
         path: path.resolve(__dirname, 'dist', 'client'),
-        filename: 'bundle.js'
+        filename: 'bundle.js',
     },
     module: {
-        rules: [{
-            test: /\.jsx?$/,
-            exclude: /node_modules/,
-            use: [
-                'babel-loader' // ES6 and JSX
-            ]
-        }, {
-            test: /\.html$/,
-            use: [
-                'html-loader' // creates html file in /dist
-            ]
-        }, {
-            test: /\.less$/,
-            use: [
-                MiniCssExtractPlugin.loader, // creates css file in /dist
-                'css-loader', // translates CSS into CommonJS
-                'less-loader' // compiles Less to CSS
-            ]
-        }]
+        rules: [
+            {
+                test: /\.jsx?$/,
+                exclude: /node_modules/,
+                use: [
+                    'babel-loader', // ES6 and JSX
+                ],
+            },
+            {
+                test: /\.html$/,
+                use: [
+                    'html-loader', // creates html file in /dist
+                ],
+            },
+            {
+                test: /\.less$/,
+                use: [
+                    MiniCssExtractPlugin.loader, // creates css file in /dist
+                    'css-loader', // translates CSS into CommonJS
+                    'less-loader', // compiles Less to CSS
+                ],
+            },
+        ],
     },
     plugins: [
         new HtmlWebPackPlugin({
             template: './src/client/index.html',
-            filename: 'index.html'
+            filename: 'index.html',
         }),
         new MiniCssExtractPlugin({
-            filename: 'style.css'
-        })
+            filename: 'style.css',
+        }),
     ],
     devServer: {
-        port: 6969
+        port: 6969,
     },
     resolve: {
         extensions: ['.js', '.jsx'],
-    }
+    },
 }

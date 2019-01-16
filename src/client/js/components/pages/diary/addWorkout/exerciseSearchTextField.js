@@ -36,7 +36,7 @@ const styles = theme => ({
 class ExerciseSearchTextField extends Component {
     state = {
         currentExercise: {},
-        exerciseSuggestions: []
+        exerciseSuggestions: [],
     }
 
     // props: exercises, currentExerciseId
@@ -46,13 +46,13 @@ class ExerciseSearchTextField extends Component {
             const exercise = this.props.exercises.find(e => e.id === exerciseId)
             const exerciseName = exercise ? exercise.name : ''
             this.setState({
-                exerciseName
+                exerciseName,
             })
         }
     }
 
-    renderInputComponent = (inputProps) => {
-        const { classes, inputRef = () => { }, ref, ...other } = inputProps
+    renderInputComponent = inputProps => {
+        const { classes, inputRef = () => {}, ref, ...other } = inputProps
         return (
             <TextField
                 fullWidth
@@ -74,9 +74,7 @@ class ExerciseSearchTextField extends Component {
         const suggestionText = suggestion.name
         return (
             <MenuItem component="div">
-                <div>
-                    {suggestionText}
-                </div>
+                <div>{suggestionText}</div>
             </MenuItem>
         )
     }
@@ -88,27 +86,29 @@ class ExerciseSearchTextField extends Component {
     getSuggestionsForValue = value => {
         const inputValue = value.trim().toLowerCase()
         const inputLength = inputValue.length
-        return inputLength === 0 ? this.props.exercises : this.props.exercises.filter(e =>
-            e.name.toLowerCase().includes(inputValue)
-        )
+        return inputLength === 0
+            ? this.props.exercises
+            : this.props.exercises.filter(e =>
+                  e.name.toLowerCase().includes(inputValue)
+              )
     }
 
     // TODO: Figure out how to show all suggestions when field is focused and empty
     onSuggestionsFetchRequested = ({ value }) => {
         this.setState({
-            exerciseSuggestions: this.getSuggestionsForValue(value)
+            exerciseSuggestions: this.getSuggestionsForValue(value),
         })
     }
 
     onSuggestionsClearRequested = () => {
         this.setState({
-            exerciseSuggestions: []
+            exerciseSuggestions: [],
         })
     }
 
     onSelectedExerciseChange = event => {
         this.setState({
-            exerciseName: event.target.value
+            exerciseName: event.target.value,
         })
     }
 
@@ -126,7 +126,7 @@ class ExerciseSearchTextField extends Component {
                     classes,
                     placeholder: 'Exercise...',
                     value: this.state.exerciseName,
-                    onChange: this.onSelectedExerciseChange
+                    onChange: this.onSelectedExerciseChange,
                 }}
                 theme={{
                     container: classes.container,
@@ -144,4 +144,7 @@ class ExerciseSearchTextField extends Component {
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(withStyles(styles)(EditExerciseDialog))
+export default connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(withStyles(styles)(EditExerciseDialog))

@@ -7,15 +7,14 @@ export function addNotification(notificationType, message) {
         notification: {
             id: generateId(),
             message: message,
-            notificationType: notificationType
-        }
+            notificationType: notificationType,
+        },
     }
 }
 
 export function removeNotification(id) {
-
     return {
         type: NOTIFICATIONS.REMOVE,
-        id: id
+        id: id,
     }
 }

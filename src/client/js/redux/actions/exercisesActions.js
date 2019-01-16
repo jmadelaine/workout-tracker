@@ -1,15 +1,15 @@
 import { EXERCISES } from '../actionTypes'
 
-export const setExercises = (exercises) => {
+export const setExercises = exercises => {
     return {
         type: EXERCISES.SET,
-        exercises
+        exercises,
     }
 }
 
 export function addExercise(exercise) {
     return {
         type: EXERCISES.ADD,
-        exercise
+        exercise,
     }
 }

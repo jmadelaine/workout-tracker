@@ -3,28 +3,40 @@ import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import * as exercisesActions from '../../../redux/actions/exercisesActions'
 
-import { FormLabel, TextField, IconButton, Dialog, DialogTitle, Button, MenuItem } from '@material-ui/core';
+import {
+    FormLabel,
+    TextField,
+    IconButton,
+    Dialog,
+    DialogTitle,
+    Button,
+    MenuItem,
+} from '@material-ui/core'
 import Select from 'react-select'
 
 class AddWorkoutFromTemplateDialog extends React.Component {
     state = {
         workoutTemplate: {
             value: '0',
-            label: 'custom'
-        }
+            label: 'custom',
+        },
     }
 
     getWorkoutTemplateMenuItems = () => {
-        return [{ value: 0, label: 'custom' },
-        ...this.props.workoutTemplates.map(wt => {
-            return ({ value: wt.id, label: wt.name })
-        })]
+        return [
+            { value: 0, label: 'custom' },
+            ...this.props.workoutTemplates.map(wt => {
+                return { value: wt.id, label: wt.name }
+            }),
+        ]
     }
 
     onWorkoutTemplateSelectedItemChange = selectedOption => {
-        const workoutTemplate = selectedOption ? selectedOption : { value: 0, label: 'custom' }
+        const workoutTemplate = selectedOption
+            ? selectedOption
+            : { value: 0, label: 'custom' }
         this.setState({
-            workoutTemplate: workoutTemplate
+            workoutTemplate: workoutTemplate,
         })
     }
 
@@ -49,16 +61,22 @@ class AddWorkoutFromTemplateDialog extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        exercises: state.exercises.exercises
+        exercises: state.exercises.exercises,
     }
 }
 
-const mapDispatchToProps = (dispatch) => {
+const mapDispatchToProps = dispatch => {
     return {
-        actions: bindActionCreators({
-            ...exercisesActions
-        }, dispatch)
+        actions: bindActionCreators(
+            {
+                ...exercisesActions,
+            },
+            dispatch
+        ),
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(AddWorkoutFromTemplateDialog)
+export default connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(AddWorkoutFromTemplateDialog)

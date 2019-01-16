@@ -1,22 +1,24 @@
 import { EXERCISES } from '../actionTypes'
 
 const initialState = {
-    exercises: undefined
+    exercises: undefined,
 }
 
 function exercisesReducer(state = initialState, action) {
     switch (action.type) {
-
         case EXERCISES.SET:
             return {
                 ...state,
-                exercises: action.exercises
+                exercises: action.exercises,
             }
 
         case EXERCISES.ADD:
             return {
                 ...state,
-                exercises: [...state.exercises.filter((e) => e.id !== action.exercise.id), action.exercise]
+                exercises: [
+                    ...state.exercises.filter(e => e.id !== action.exercise.id),
+                    action.exercise,
+                ],
             }
 
         default:

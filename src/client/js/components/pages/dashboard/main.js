@@ -1,11 +1,8 @@
-import React from "react"
+import React from 'react'
 
 class DashboardPage extends React.Component {
     render = () => {
-        return (
-            <div className="page-body">
-            </div>
-        )
+        return <div className="page-body" />
     }
 }
 

@@ -1,17 +1,28 @@
 import React from 'react'
 
-import { Typography, IconButton, Table, TableHead, TableBody, TableRow, TableCell, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails } from '@material-ui/core';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import ExpandLessIcon from '@material-ui/icons/ExpandLess';
+import {
+    Typography,
+    IconButton,
+    Table,
+    TableHead,
+    TableBody,
+    TableRow,
+    TableCell,
+    ExpansionPanel,
+    ExpansionPanelSummary,
+    ExpansionPanelDetails,
+} from '@material-ui/core'
+import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
+import ExpandLessIcon from '@material-ui/icons/ExpandLess'
 
 export default class extends React.Component {
     state = {
-        expanded: false
+        expanded: false,
     }
 
     toggleExpandPanel = () => {
         this.setState(prevState => ({
-            expanded: !prevState.expanded
+            expanded: !prevState.expanded,
         }))
     }
 
@@ -37,9 +48,23 @@ export default class extends React.Component {
         return (
             <ExpansionPanel expanded={this.state.expanded}>
                 <ExpansionPanelSummary onClick={e => e.stopPropagation()}>
-                    <Typography variant="body1" style={{ display: 'inline-block' }}>{this.props.exercise.name}</Typography>
-                    <Typography variant="body1" style={{ display: 'inline-block' }}>{this.props.exercise.sets.length} sets</Typography>
-                    <IconButton onClick={this.toggleExpandPanel} aria-label="Expand" style={{ paddingRight: '12px' }}>
+                    <Typography
+                        variant="body1"
+                        style={{ display: 'inline-block' }}
+                    >
+                        {this.props.exercise.name}
+                    </Typography>
+                    <Typography
+                        variant="body1"
+                        style={{ display: 'inline-block' }}
+                    >
+                        {this.props.exercise.sets.length} sets
+                    </Typography>
+                    <IconButton
+                        onClick={this.toggleExpandPanel}
+                        aria-label="Expand"
+                        style={{ paddingRight: '12px' }}
+                    >
                         {expandIcon}
                     </IconButton>
                 </ExpansionPanelSummary>
@@ -52,9 +77,7 @@ export default class extends React.Component {
                                 <TableCell>Weight (kg)</TableCell>
                             </TableRow>
                         </TableHead>
-                        <TableBody>
-                            {sets}
-                        </TableBody>
+                        <TableBody>{sets}</TableBody>
                     </Table>
                 </ExpansionPanelDetails>
             </ExpansionPanel>

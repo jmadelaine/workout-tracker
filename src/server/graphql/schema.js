@@ -1,39 +1,72 @@
-import { buildSchema, GraphQLSchema, GraphQLObjectType, GraphQLString, GraphQLNonNull, GraphQLList } from 'graphql'
-import testExercises from '../../../database/data/exercises'
+import { gql } from 'apollo-server'
+import exercises from '../../../database/data/exercises'
+import diaryEntries from '../../../database/data/diaryEntries'
 
-const Exercise = new GraphQLObjectType({
-    name: 'exercise',
-    fields: () => ({
-        id: { type: GraphQLString },
-        name: { type: GraphQLString }
-    })
-})
+export const typeDefs = gql`
+    interface Node {
+        id: ID!
+    }
 
-const schema = new GraphQLSchema({
-    query: new GraphQLObjectType({
-        name: 'RootQueryType',
-        fields: {
-            exercise: {
-                type: Exercise,
-                description: 'Returns a single exercise',
-                args: {
-                    id: {
-                        type: new GraphQLNonNull(GraphQLString)
-                    }
-                },
-                resolve: (_, args) => {
-                    return testExercises.find(e => e.id == args.id)
-                }
-            },
-            exercises: {
-                type: new GraphQLList(Exercise),
-                description: 'Returns a list of all exercises',
-                resolve: () => {
-                    return testExercises
-                }
-            }
-        }
-    })
-})
+    type Exercise implements Node {
+        id: ID!
+        name: String!
+        diaryEntries: [DiaryEntry] # Workouts where this exercise featured
+    }
 
-export default schema
+    type Set {
+        reps: Int!
+        weightInGrams: Int!
+    }
+
+    type WorkoutExercise {
+        exerciseId: String!
+        exercise: Exercise!
+        sets: [Set]
+    }
+
+    type WorkoutTemplate implements Node {
+        id: ID!
+        exercises: [WorkoutExercise]
+    }
+
+    type Workout implements Node {
+        id: ID!
+        name: String
+        exercises: [WorkoutExercise]
+    }
+
+    type DiaryEntry {
+        date: ID!
+        workouts: [Workout]
+    }
+
+    type Query {
+        exercise(id: String!): Exercise
+        exercises: [Exercise]
+        workoutTemplate(id: String!): WorkoutTemplate
+        workoutTemplates: [WorkoutTemplate]
+        diaryEntry(date: String!): DiaryEntry
+    }
+`
+export const resolvers = {
+    Query: {
+        exercise: (parent, args) => {
+            return exercises.find(e => e.id === args.id)
+        },
+        exercises: () => {
+            return exercises
+        },
+        diaryEntry: (parent, args) => {
+            console.log('here')
+            return diaryEntries.find(d => d.date === args.date)
+        },
+    },
+    Exercise: {
+        diaryEntries: (parent, args) => {
+            const matchingDiaryEntries = diaryEntries.filter(
+                d => d.date === '2019-01-11'
+            )
+            return matchingDiaryEntries
+        },
+    },
+}

@@ -7,11 +7,11 @@ const styles = theme => ({
     container: {
         position: 'absolute',
         top: 'calc(50% - 40px)',
-        left: 'calc(50% - 20px)'
-    }
+        left: 'calc(50% - 20px)',
+    },
 })
 
-const Loading = (props) => {
+const Loading = props => {
     const { classes } = props
     return (
         <div className={classes.container}>

@@ -17,42 +17,49 @@ class DiaryPage extends React.Component {
     state = {
         dateShown: undefined,
         entry: undefined,
-        getDiaryEntriesRequest: undefined
+        getDiaryEntriesRequest: undefined,
     }
 
     componentDidMount = () => {
         const dateShown = this.props.currentDate
         this.setState({
-            dateShown
+            dateShown,
         })
 
-        const diaryEntry = this.props.diaryEntries.find(e => e.date === dateShown)
+        const diaryEntry = this.props.diaryEntries.find(
+            e => e.date === dateShown
+        )
         if (diaryEntry === undefined) {
             this.requestDairyEntriesFromApi(dateShown)
         } else {
             const entry = this.getVerboseDiaryEntry(diaryEntry)
             this.setState({
-                entry
+                entry,
             })
         }
     }
 
-    requestDairyEntriesFromApi = (dateShown) => {
+    requestDairyEntriesFromApi = dateShown => {
         console.log('sending api request...')
         this.cancelPreviousGetDiaryEntriesRequest()
         const helper = new apiHelper()
-        const getDiaryEntriesRequest = helper.buildRequest(API_REQUESTS.GET_DIARY_ENTRIES)
-        getDiaryEntriesRequest.execute(dateShown, dateShown)
+        const getDiaryEntriesRequest = helper.buildRequest(
+            API_REQUESTS.GET_DIARY_ENTRIES
+        )
+        getDiaryEntriesRequest
+            .execute(dateShown, dateShown)
             .then(response => {
                 this.props.actions.addDiaryEntries(response.data)
                 this.setState({
-                    entry: this.getVerboseDiaryEntry(response.data)
+                    entry: this.getVerboseDiaryEntry(response.data),
                 })
             })
-            .catch(error => helper.handleError(error, 'Failed to load exercises'))
+            .catch(error =>
+                helper.handleError(error, 'Failed to load exercises')
+            )
 
         this.setState({
-            getDiaryEntriesRequest
+            getDiaryEntriesRequest,
         })
     }
 
@@ -71,18 +78,20 @@ class DiaryPage extends React.Component {
         this.changeDateShown(1)
     }
 
-    changeDateShown = (increment) => {
+    changeDateShown = increment => {
         // TODO: create verbose from entry and set to state
         const nextDateShown = getRelativeDate(this.state.dateShown, increment)
-        const entry = this.props.diaryEntries.find(d => d.date === nextDateShown)
+        const entry = this.props.diaryEntries.find(
+            d => d.date === nextDateShown
+        )
         this.setState({
             dateShown: nextDateShown,
             requestInFlightForCurrentDate: false,
-            entry: undefined
+            entry: undefined,
         })
     }
 
-    getVerboseDiaryEntry = (diaryEntry) => {
+    getVerboseDiaryEntry = diaryEntry => {
         if (diaryEntry === undefined) {
             return undefined
         }
@@ -90,37 +99,41 @@ class DiaryPage extends React.Component {
 
         return {
             date: diaryEntry.date,
-            workouts: diaryEntry.workouts.map(w => this.getVerboseWorkout(w))
+            workouts: diaryEntry.workouts.map(w => this.getVerboseWorkout(w)),
         }
     }
 
-    getVerboseWorkout = (workout) => {
+    getVerboseWorkout = workout => {
         return {
-            exercises: workout.exercises.map(e => this.getVerboseWorkoutExercise(e)),
-            ...workout
+            exercises: workout.exercises.map(e =>
+                this.getVerboseWorkoutExercise(e)
+            ),
+            ...workout,
         }
     }
 
-    getVerboseWorkoutExercise = (workoutExercise) => {
-        const exercise = this.props.exercises.find(e => e.id === workoutExercise.exerciseId)
+    getVerboseWorkoutExercise = workoutExercise => {
+        const exercise = this.props.exercises.find(
+            e => e.id === workoutExercise.exerciseId
+        )
         const name = exercise ? exercise.name : ''
         return {
             name,
-            ...workoutExercise
+            ...workoutExercise,
         }
     }
 
-    onEditWorkout = (workoutExercise) => {
+    onEditWorkout = workoutExercise => {
         console.log(`You tried to edit the workout: ${workoutExercise.name}`)
     }
-
 
     getWorkoutsJsx = () => {
         const entry = this.state.entry
         if (entry === undefined) return undefined
 
-        return entry.workouts.map((w, i) =>
-            <DiaryWorkout key={i} workout={w} onEdit={this.onEditWorkout} />)
+        return entry.workouts.map((w, i) => (
+            <DiaryWorkout key={i} workout={w} onEdit={this.onEditWorkout} />
+        ))
     }
 
     render = () => {
@@ -133,9 +146,7 @@ class DiaryPage extends React.Component {
                         <IconButton aria-label="Menu">
                             <MenuIcon />
                         </IconButton>
-                        <Typography variant="h6">
-                            Diary
-                        </Typography>
+                        <Typography variant="h6">Diary</Typography>
                         <IconButton>
                             <CalendarIcon />
                         </IconButton>
@@ -152,16 +163,22 @@ const mapStateToProps = (state, ownProps) => {
         diaryEntries: state.diaryEntries.diaryEntries,
         exercises: state.exercises.exercises,
         workoutTemplates: state.workoutTemplates.workoutTemplates,
-        currentDate: state.dateTime.currentDate
+        currentDate: state.dateTime.currentDate,
     }
 }
 
-const mapDispatchToProps = (dispatch) => {
+const mapDispatchToProps = dispatch => {
     return {
-        actions: bindActionCreators({
-            ...diaryEntriesActions
-        }, dispatch)
+        actions: bindActionCreators(
+            {
+                ...diaryEntriesActions,
+            },
+            dispatch
+        ),
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(DiaryPage)
+export default connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(DiaryPage)

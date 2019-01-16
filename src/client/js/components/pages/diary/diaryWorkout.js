@@ -1,14 +1,15 @@
 import React from 'react'
 
-import { Typography, IconButton, Paper } from '@material-ui/core';
+import { Typography, IconButton, Paper } from '@material-ui/core'
 import EditIcon from '@material-ui/icons/Edit'
 
 import WorkoutExercise from './workoutExercise'
 
 export default class extends React.Component {
     getExercisesDisplay = () => {
-        return this.props.workout.exercises.map((e, i) =>
-            <WorkoutExercise key={i} exercise={e} />)
+        return this.props.workout.exercises.map((e, i) => (
+            <WorkoutExercise key={i} exercise={e} />
+        ))
     }
 
     onEdit = () => {
@@ -19,13 +20,13 @@ export default class extends React.Component {
         const exercises = this.getExercisesDisplay()
         return (
             <Paper>
-                <Typography variant="subtitle1">{this.props.workout.name}</Typography>
+                <Typography variant="subtitle1">
+                    {this.props.workout.name}
+                </Typography>
                 <IconButton aria-label="Edit" onClick={this.onEdit}>
                     <EditIcon />
                 </IconButton>
-                <div>
-                    {exercises}
-                </div>
+                <div>{exercises}</div>
             </Paper>
         )
     }

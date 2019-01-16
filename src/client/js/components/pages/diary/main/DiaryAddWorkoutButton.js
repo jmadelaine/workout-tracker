@@ -1,10 +1,8 @@
-import React from "react"
+import React from 'react'
 
-const DiaryAddWorkoutButton = (props) => {
+const DiaryAddWorkoutButton = props => {
     return (
-        <div
-            className="diary-exercise-summary"
-            onClick={props.handleClick}>
+        <div className="diary-exercise-summary" onClick={props.handleClick}>
             Add workout...
         </div>
     )
