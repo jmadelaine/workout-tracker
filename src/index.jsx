@@ -8,6 +8,7 @@ import App from './js/components/App.jsx'
 
 const store = configureStore()
 const rootElement = document.getElementById('root')
+
 rootElement
     ? render(
           <Provider store={store}>
