@@ -1,19 +1,28 @@
-import './less/style.less'
 import 'babel-polyfill'
+import 'dotenv/config'
 import React from 'react'
 import { render } from 'react-dom'
-import { Provider } from 'react-redux'
+import { Provider as ReduxProvider } from 'react-redux'
 import configureStore from './js/redux/store/configureStore'
-import App from './js/components/App.jsx'
+import ApolloClient from 'apollo-boost'
+import { ApolloProvider } from 'react-apollo'
+import Root from './js/components/Root.jsx'
+import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles'
+import themeOptions from './js/theme/theme1'
 
+const mountPointElement = document.getElementById('mountPoint')
+const client = new ApolloClient({ uri: process.env.GRAPHQL_URI })
 const store = configureStore()
-const rootElement = document.getElementById('root')
+const theme = createMuiTheme(themeOptions)
 
-rootElement
-    ? render(
-          <Provider store={store}>
-              <App />
-          </Provider>,
-          rootElement
-      )
-    : false
+const App = () => (
+    <ApolloProvider client={client}>
+        <ReduxProvider store={store}>
+            <MuiThemeProvider theme={theme}>
+                <Root />
+            </MuiThemeProvider>
+        </ReduxProvider>
+    </ApolloProvider>
+)
+
+mountPointElement ? render(<App />, mountPointElement) : false

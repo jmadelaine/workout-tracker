@@ -50,6 +50,9 @@ module.exports = {
         port: 6969,
     },
     resolve: {
-        extensions: ['.js', '.jsx'],
+        extensions: ['.mjs', '.js', '.jsx'],
+    },
+    node: {
+        fs: 'empty',
     },
 }

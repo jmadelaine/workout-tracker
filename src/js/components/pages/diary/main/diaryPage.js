@@ -4,7 +4,6 @@ import { bindActionCreators } from 'redux'
 
 import * as diaryEntriesActions from '../../../../redux/actions/diaryEntriesActions'
 import { getRelativeDate } from '../../../../utils/util'
-import { API_REQUESTS, apiHelper } from '../../../../dataAccess/api'
 import Loading from '../../loading'
 import DayNavigator from './dayNavigator/dayNavigator'
 import DiaryWorkout from '../diaryWorkout'
@@ -20,55 +19,49 @@ class DiaryPage extends React.Component {
         getDiaryEntriesRequest: undefined,
     }
 
-    componentDidMount = () => {
-        const dateShown = this.props.currentDate
-        this.setState({
-            dateShown,
-        })
+    // componentDidMount = () => {
+    //     const dateShown = this.props.currentDate
+    //     this.setState({
+    //         dateShown,
+    //     })
 
-        const diaryEntry = this.props.diaryEntries.find(
-            e => e.date === dateShown
-        )
-        if (diaryEntry === undefined) {
-            this.requestDairyEntriesFromApi(dateShown)
-        } else {
-            const entry = this.getVerboseDiaryEntry(diaryEntry)
-            this.setState({
-                entry,
-            })
-        }
-    }
+    //     const diaryEntry = this.props.diaryEntries.find(e => e.date === dateShown)
+    //     if (diaryEntry === undefined) {
+    //         this.requestDairyEntriesFromApi(dateShown)
+    //     } else {
+    //         const entry = this.getVerboseDiaryEntry(diaryEntry)
+    //         this.setState({
+    //             entry,
+    //         })
+    //     }
+    // }
 
-    requestDairyEntriesFromApi = dateShown => {
-        console.log('sending api request...')
-        this.cancelPreviousGetDiaryEntriesRequest()
-        const helper = new apiHelper()
-        const getDiaryEntriesRequest = helper.buildRequest(
-            API_REQUESTS.GET_DIARY_ENTRIES
-        )
-        getDiaryEntriesRequest
-            .execute(dateShown, dateShown)
-            .then(response => {
-                this.props.actions.addDiaryEntries(response.data)
-                this.setState({
-                    entry: this.getVerboseDiaryEntry(response.data),
-                })
-            })
-            .catch(error =>
-                helper.handleError(error, 'Failed to load exercises')
-            )
+    // requestDairyEntriesFromApi = dateShown => {
+    //     console.log('sending api request...')
+    //     this.cancelPreviousGetDiaryEntriesRequest()
+    //     const helper = new apiHelper()
+    //     const getDiaryEntriesRequest = helper.buildRequest(API_REQUESTS.GET_DIARY_ENTRIES)
+    //     getDiaryEntriesRequest
+    //         .execute(dateShown, dateShown)
+    //         .then(response => {
+    //             this.props.actions.addDiaryEntries(response.data)
+    //             this.setState({
+    //                 entry: this.getVerboseDiaryEntry(response.data),
+    //             })
+    //         })
+    //         .catch(error => helper.handleError(error, 'Failed to load exercises'))
 
-        this.setState({
-            getDiaryEntriesRequest,
-        })
-    }
+    //     this.setState({
+    //         getDiaryEntriesRequest,
+    //     })
+    // }
 
-    cancelPreviousGetDiaryEntriesRequest = () => {
-        const currentRequest = this.state.getDiaryEntriesRequest
-        if (currentRequest !== undefined) {
-            currentRequest.cancel()
-        }
-    }
+    // cancelPreviousGetDiaryEntriesRequest = () => {
+    //     const currentRequest = this.state.getDiaryEntriesRequest
+    //     if (currentRequest !== undefined) {
+    //         currentRequest.cancel()
+    //     }
+    // }
 
     decrementDateShown = () => {
         this.changeDateShown(-1)
@@ -81,9 +74,7 @@ class DiaryPage extends React.Component {
     changeDateShown = increment => {
         // TODO: create verbose from entry and set to state
         const nextDateShown = getRelativeDate(this.state.dateShown, increment)
-        const entry = this.props.diaryEntries.find(
-            d => d.date === nextDateShown
-        )
+        const entry = this.props.diaryEntries.find(d => d.date === nextDateShown)
         this.setState({
             dateShown: nextDateShown,
             requestInFlightForCurrentDate: false,
@@ -105,17 +96,13 @@ class DiaryPage extends React.Component {
 
     getVerboseWorkout = workout => {
         return {
-            exercises: workout.exercises.map(e =>
-                this.getVerboseWorkoutExercise(e)
-            ),
+            exercises: workout.exercises.map(e => this.getVerboseWorkoutExercise(e)),
             ...workout,
         }
     }
 
     getVerboseWorkoutExercise = workoutExercise => {
-        const exercise = this.props.exercises.find(
-            e => e.id === workoutExercise.exerciseId
-        )
+        const exercise = this.props.exercises.find(e => e.id === workoutExercise.exerciseId)
         const name = exercise ? exercise.name : ''
         return {
             name,
@@ -131,9 +118,7 @@ class DiaryPage extends React.Component {
         const entry = this.state.entry
         if (entry === undefined) return undefined
 
-        return entry.workouts.map((w, i) => (
-            <DiaryWorkout key={i} workout={w} onEdit={this.onEditWorkout} />
-        ))
+        return entry.workouts.map((w, i) => <DiaryWorkout key={i} workout={w} onEdit={this.onEditWorkout} />)
     }
 
     render = () => {

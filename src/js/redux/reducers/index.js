@@ -5,6 +5,7 @@ import exercises from './exercisesReducer'
 import workoutTemplates from './workoutTemplatesReducer'
 import diaryEntries from './diaryEntriesReducer'
 import dateTime from './dateTimeReducer'
+import auth from './authReducer'
 
 const rootReducer = combineReducers({
     notifications,
@@ -13,6 +14,7 @@ const rootReducer = combineReducers({
     workoutTemplates,
     diaryEntries,
     dateTime,
+    auth,
 })
 
 export default rootReducer

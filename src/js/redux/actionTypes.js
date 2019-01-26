@@ -1,3 +1,8 @@
+export const AUTH = {
+    SIGN_IN: 'AUTH_SIGN_IN',
+    SIGN_OUT: 'AUTH_SIGN_OUT',
+}
+
 export const DATE_TIME = {
     SET_CURRENT_DATE: 'DATE_TIME_SET_CURRENT_DATE',
 }
