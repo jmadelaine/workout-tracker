@@ -34,6 +34,21 @@ const styles = theme => ({
         marginTop: theme.spacing.unit * 3,
         marginBottom: theme.spacing.unit * 2,
     },
+    loading: {
+        borderTopLeftRadius: '8px',
+        borderTopRightRadius: '8px',
+        width: 400,
+        height: 4,
+        marginTop: `-${theme.spacing.unit * 2}px`,
+        marginBottom: '12px',
+    },
+    link: {
+        borderRadius: '4px',
+        padding: '0 4px',
+        '&:focus': {
+            backgroundColor: theme.palette.grey[200],
+        },
+    },
 })
 
 const ForgotPassword = props => {
@@ -59,7 +74,7 @@ const ForgotPassword = props => {
                 </form>
                 <Grid container>
                     <Grid item>
-                        <Link component="button" variant="subtitle2" onClick={showSignIn}>
+                        <Link component="button" variant="subtitle2" onClick={showSignIn} className={classes.link}>
                             Back to sign in
                         </Link>
                     </Grid>

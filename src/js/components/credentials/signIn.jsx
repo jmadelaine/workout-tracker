@@ -47,6 +47,13 @@ const styles = theme => ({
         marginTop: `-${theme.spacing.unit * 2}px`,
         marginBottom: '12px',
     },
+    link: {
+        borderRadius: '4px',
+        padding: '0 4px',
+        '&:focus': {
+            backgroundColor: theme.palette.grey[200],
+        },
+    },
 })
 
 const SignIn = props => {
@@ -60,7 +67,12 @@ const SignIn = props => {
             mutation={MUTATIONS.SIGN_IN}
             onCompleted={data => {
                 setIsCorrectCreds(data.signIn)
-                // TODO: if data.signUp === true, go to dashboard
+                if (data.signIn) {
+                    alert('signed in!!!')
+                    // TODO: go to dashboard
+                } else {
+                    setIsCorrectCreds(false)
+                }
             }}
         >
             {(signIn, { loading }) => (
@@ -150,12 +162,12 @@ const SignIn = props => {
                         </form>
                         <Grid container justify="space-between">
                             <Grid item>
-                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showSignUp}>
+                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showSignUp} className={classes.link}>
                                     Sign up instead
                                 </Link>
                             </Grid>
                             <Grid item>
-                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showForgotPassword}>
+                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showForgotPassword} className={classes.link}>
                                     Forgot password?
                                 </Link>
                             </Grid>

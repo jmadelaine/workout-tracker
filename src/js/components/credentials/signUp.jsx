@@ -47,6 +47,13 @@ const styles = theme => ({
         marginTop: `-${theme.spacing.unit * 2}px`,
         marginBottom: '12px',
     },
+    link: {
+        borderRadius: '4px',
+        padding: '0 4px',
+        '&:focus': {
+            backgroundColor: theme.palette.grey[200],
+        },
+    },
 })
 
 const SignUp = props => {
@@ -60,13 +67,20 @@ const SignUp = props => {
     return (
         <Mutation
             mutation={MUTATIONS.SIGN_UP}
-            onCompleted={(data, error) => {
-                console.log(error)
-                // TODO: if error is duplicate email, setIsEmailAvailable(false)
-                // TODO: if error is duplicate username, setIsUsernameAvailable(false)
+            onError={err => {
+                if (err.message.includes('email')) {
+                    setIsEmailAvailable(false)
+                }
 
-                // TODO: if data is false... must be one of the above errors?
-                // TODO: if data.signUp === true, go to dashboard
+                if (err.message.includes('username')) {
+                    setIsUsernameAvailable(false)
+                }
+            }}
+            onCompleted={data => {
+                if (data.signUp) {
+                    alert('signed up!!!')
+                    // TODO: go to dashboard
+                }
             }}
         >
             {(signUp, { loading }) => (
@@ -186,7 +200,7 @@ const SignUp = props => {
                         </form>
                         <Grid container justify="space-between">
                             <Grid item>
-                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showSignIn}>
+                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showSignIn} className={classes.link}>
                                     Sign in instead
                                 </Link>
                             </Grid>
