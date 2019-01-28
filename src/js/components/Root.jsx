@@ -1,6 +1,7 @@
 import React, { Fragment } from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
+import { Mutation } from 'react-apollo'
 
 import NotificationContainer from './notifications/notificationContainer'
 import CredentialsContainer from './credentials/credentialsContainer'
@@ -15,14 +16,13 @@ class Root extends React.Component {
         return (
             <Fragment>
                 <NotificationContainer notifications={this.props.notifications} removeNotification={this.props.actions.removeNotification} />
-                {userAuthenticated ? <main>AUTHENTICATED</main> : <CredentialsContainer authenticateUser={this.props.actions.signIn} />}
+                {userAuthenticated ? <main>AUTHENTICATED</main> : <CredentialsContainer signUserIn={() => console.log('hey')} />}
             </Fragment>
         )
     }
 }
 
 const mapStateToProps = (state, ownProps) => {
-    console.log(state)
     return {
         notifications: state.notifications.notifications,
         userAuthenticated: state.auth.userAuthenticated,

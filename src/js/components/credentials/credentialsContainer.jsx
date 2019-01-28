@@ -6,8 +6,10 @@ import ChangePasswordPage from './changePassword'
 import ResetPasswordPage from './resetPassword'
 
 const CredentailsContainer = props => {
-    const { authenticateUser } = props
+    const { signUserIn } = props
     const [pageType, setPageType] = useState(0)
+    const [email, setEmail] = useState('')
+    const [username, setUsername] = useState('')
 
     const showSignIn = () => setPageType(0)
     const showSignUp = () => setPageType(1)
@@ -15,19 +17,19 @@ const CredentailsContainer = props => {
 
     if (pageType === 1) {
         // new users sign up here
-        return <SignUpPage showSignIn={showSignIn} />
+        return <SignUpPage signUserIn={signUserIn} email={email} setEmail={setEmail} username={username} setUsername={setUsername} showSignIn={showSignIn} />
     } else if (pageType === 2) {
         // users enter email here to get password reset link
-        return <ForgotPasswordPage showSignIn={showSignIn} />
+        return <ForgotPasswordPage email={email} setEmail={setEmail} showSignIn={showSignIn} />
     } else if (pageType === 3) {
         // users enter old and new passwords here to change pasword
-        return <ChangePasswordPage showSignIn={showSignIn} />
+        return <ChangePasswordPage email={email} setEmail={setEmail} showSignIn={showSignIn} />
     } else if (pageType === 4) {
         // users arrive here from forgot password email link. Enter email and new password
         return <ResetPasswordPage showSignIn={showSignIn} />
     } else {
         // users sign in here
-        return <SignInPage onSignIn={authenticateUser} showSignUp={showSignUp} showForgotPassword={showForgotPassword} />
+        return <SignInPage email={email} setEmail={setEmail} showSignUp={showSignUp} showForgotPassword={showForgotPassword} />
     }
 }
 

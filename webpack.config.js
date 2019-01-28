@@ -47,7 +47,7 @@ module.exports = {
         }),
     ],
     devServer: {
-        port: 6969,
+        port: 4000,
     },
     resolve: {
         extensions: ['.mjs', '.js', '.jsx'],

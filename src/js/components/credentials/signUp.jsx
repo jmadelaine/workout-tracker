@@ -1,6 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Mutation } from 'react-apollo'
+
+import MUTATIONS from '../../database/mutations'
+import { isValidPassword, passwordHint, isValidEmail, emailHint, isValidUsername, usernameHint } from '../../businessLogic/validation'
+
 import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Grid, Avatar, Button, FormControl, Input, InputLabel, Paper, Typography, Link } from '@material-ui/core'
+import { CssBaseline, Grid, Avatar, Button, FormControl, Input, InputLabel, Paper, Typography, Link, LinearProgress } from '@material-ui/core'
 import PersonIcon from '@material-ui/icons/Person'
 
 const styles = theme => ({
@@ -34,47 +39,163 @@ const styles = theme => ({
         marginTop: theme.spacing.unit * 3,
         marginBottom: theme.spacing.unit * 2,
     },
+    loading: {
+        borderTopLeftRadius: '8px',
+        borderTopRightRadius: '8px',
+        width: 400,
+        height: 4,
+        marginTop: `-${theme.spacing.unit * 2}px`,
+        marginBottom: '12px',
+    },
 })
 
-const Login = props => {
-    const { classes, showSignIn } = props
+const SignUp = props => {
+    const { classes, email, setEmail, username, setUsername, showSignIn } = props
+    const [password, setPassword] = useState('')
+    const [isPasswordValid, setIsPasswordValid] = useState('true')
+    const [isEmailValid, setIsEmailValid] = useState('true')
+    const [isUsernameValid, setIsUsernameValid] = useState('true')
+    const [isEmailAvailable, setIsEmailAvailable] = useState('true')
+    const [isUsernameAvailable, setIsUsernameAvailable] = useState('true')
     return (
-        <main className={classes.main}>
-            <CssBaseline />
-            <Paper className={classes.paper}>
-                <Avatar className={classes.avatar}>
-                    <PersonIcon />
-                </Avatar>
-                <Typography component="h1" variant="h5">
-                    Sign up
-                </Typography>
-                <form className={classes.form}>
-                    <FormControl margin="normal" required fullWidth>
-                        <InputLabel htmlFor="email">Email</InputLabel>
-                        <Input id="email" name="email" autoComplete="email" autoFocus />
-                    </FormControl>
-                    <FormControl margin="normal" required fullWidth>
-                        <InputLabel htmlFor="username">Username</InputLabel>
-                        <Input name="username" type="username" id="username" />
-                    </FormControl>
-                    <FormControl margin="normal" required fullWidth>
-                        <InputLabel htmlFor="password">Password</InputLabel>
-                        <Input name="password" type="password" id="password" autoComplete="current-password" />
-                    </FormControl>
-                    <Button type="submit" fullWidth variant="contained" color="primary" className={classes.submit}>
-                        Sign up
-                    </Button>
-                    <Grid container>
-                        <Grid item>
-                            <Link component="button" variant="subtitle2" onClick={showSignIn}>
-                                Sign in instead
-                            </Link>
+        <Mutation
+            mutation={MUTATIONS.SIGN_UP}
+            onCompleted={(data, error) => {
+                console.log(error)
+                // TODO: if error is duplicate email, setIsEmailAvailable(false)
+                // TODO: if error is duplicate username, setIsUsernameAvailable(false)
+
+                // TODO: if data is false... must be one of the above errors?
+                // TODO: if data.signUp === true, go to dashboard
+            }}
+        >
+            {(signUp, { loading }) => (
+                <main className={classes.main}>
+                    <CssBaseline />
+                    <Paper className={classes.paper}>
+                        {loading && <LinearProgress className={classes.loading} />}
+                        <Avatar className={classes.avatar}>
+                            <PersonIcon />
+                        </Avatar>
+                        <Typography component="h1" variant="h5">
+                            Sign up
+                        </Typography>
+                        <form className={classes.form} onSubmit={e => e.preventDefault()} noValidate>
+                            <FormControl error={!isEmailValid || !isEmailAvailable} margin="normal" required fullWidth>
+                                <InputLabel htmlFor="email">Email</InputLabel>
+                                <Input
+                                    id="email"
+                                    name="email"
+                                    value={email}
+                                    onChange={e => {
+                                        if (isValidEmail(e.target.value)) {
+                                            setIsEmailValid(true)
+                                        }
+                                        setIsEmailAvailable(true)
+                                        setEmail(e.target.value)
+                                    }}
+                                    autoComplete="email"
+                                    autoFocus
+                                />
+                            </FormControl>
+                            {!isEmailValid && isEmailAvailable && (
+                                <Typography color="error" variant="caption">
+                                    {emailHint}
+                                </Typography>
+                            )}
+                            {!isEmailAvailable && (
+                                <Typography color="error" variant="caption">
+                                    The email address is taken
+                                </Typography>
+                            )}
+                            <FormControl error={!isUsernameValid || !isUsernameAvailable} margin="normal" required fullWidth>
+                                <InputLabel htmlFor="username">Username</InputLabel>
+                                <Input
+                                    id="username"
+                                    name="username"
+                                    type="username"
+                                    value={username}
+                                    onChange={e => {
+                                        if (isValidUsername(e.target.value)) {
+                                            setIsUsernameValid(true)
+                                        }
+                                        setIsUsernameAvailable(true)
+                                        setUsername(e.target.value)
+                                    }}
+                                />
+                            </FormControl>
+                            {!isUsernameValid && isUsernameAvailable && (
+                                <Typography color="error" variant="caption">
+                                    {usernameHint}
+                                </Typography>
+                            )}
+                            {!isUsernameAvailable && (
+                                <Typography color="error" variant="caption">
+                                    The username is taken
+                                </Typography>
+                            )}
+
+                            <FormControl error={!isPasswordValid} margin="normal" required fullWidth>
+                                <InputLabel htmlFor="password">Password</InputLabel>
+                                <Input
+                                    id="password"
+                                    name="password"
+                                    type="password"
+                                    value={password}
+                                    onChange={e => {
+                                        if (isValidPassword(e.target.value)) {
+                                            setIsPasswordValid(true)
+                                        }
+                                        setPassword(e.target.value)
+                                    }}
+                                    autoComplete="current-password"
+                                />
+                                {!isPasswordValid && (
+                                    <Typography color="error" variant="caption">
+                                        {passwordHint}
+                                    </Typography>
+                                )}
+                            </FormControl>
+                            <Button
+                                type="submit"
+                                disabled={loading}
+                                onClick={() => {
+                                    const passwordIsValid = isValidPassword(password)
+                                    const usernameIsValid = isValidUsername(username)
+                                    const emailIsValid = isValidEmail(email)
+                                    if (!passwordIsValid) {
+                                        setIsPasswordValid(false)
+                                    }
+                                    if (!usernameIsValid) {
+                                        setIsUsernameValid(false)
+                                    }
+                                    if (!emailIsValid) {
+                                        setIsEmailValid(false)
+                                    }
+                                    if (passwordIsValid && emailIsValid && usernameIsValid) {
+                                        signUp({ variables: { email, username, password } })
+                                    }
+                                }}
+                                fullWidth
+                                variant="contained"
+                                color="primary"
+                                className={classes.submit}
+                            >
+                                {loading ? 'Signing up' : 'Sign up'}
+                            </Button>
+                        </form>
+                        <Grid container justify="space-between">
+                            <Grid item>
+                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showSignIn}>
+                                    Sign in instead
+                                </Link>
+                            </Grid>
                         </Grid>
-                    </Grid>
-                </form>
-            </Paper>
-        </main>
+                    </Paper>
+                </main>
+            )}
+        </Mutation>
     )
 }
 
-export default withStyles(styles)(Login)
+export default withStyles(styles)(SignUp)

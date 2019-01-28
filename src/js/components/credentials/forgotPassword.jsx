@@ -37,7 +37,7 @@ const styles = theme => ({
 })
 
 const ForgotPassword = props => {
-    const { classes, showSignIn } = props
+    const { classes, email, setEmail, showSignIn } = props
     return (
         <main className={classes.main}>
             <CssBaseline />
@@ -51,7 +51,7 @@ const ForgotPassword = props => {
                 <form className={classes.form}>
                     <FormControl margin="normal" required fullWidth>
                         <InputLabel htmlFor="email">Email</InputLabel>
-                        <Input id="email" name="email" autoComplete="email" autoFocus />
+                        <Input id="email" name="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" autoFocus />
                     </FormControl>
                     <Button type="submit" fullWidth variant="contained" color="primary" className={classes.submit}>
                         Send reset email
