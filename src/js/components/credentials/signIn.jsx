@@ -2,11 +2,13 @@ import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
 
 import MUTATIONS from '../../database/mutations'
-import { isValidPassword, passwordHint, isValidEmail, emailHint } from '../../businessLogic/validation'
 
 import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Grid, Avatar, Button, FormControl, Input, InputLabel, Paper, Typography, Link, LinearProgress } from '@material-ui/core'
+import { CssBaseline, Grid, Avatar, Button, Paper, Typography, Link, LinearProgress } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
+
+import PasswordFormControl from './formControls/passwordFormControl'
+import EmailFormControl from './formControls/emailFormControl'
 
 const styles = theme => ({
     main: {
@@ -61,17 +63,34 @@ const SignIn = props => {
     const [password, setPassword] = useState('')
     const [isPasswordEntered, setIsPasswordEntered] = useState('true')
     const [isEmailEntered, setIsEmailEntered] = useState('true')
-    const [isCorrectCreds, setIsCorrectCreds] = useState('true')
+    const [errorMessage, setErrorMessage] = useState('')
+
+    const credsError = 'The username or password was incorrect'
+    const deactivatedError = 'The user is deactivated'
+    const lockedError = 'The user is locked out'
+    const unknownError = 'An error occurred, please try again'
+
     return (
         <Mutation
             mutation={MUTATIONS.SIGN_IN}
+            onError={err => {
+                if (err.message.includes('credentials')) {
+                    setErrorMessage(credsError)
+                } else if (err.message.includes('deactivated')) {
+                    setErrorMessage(deactivatedError)
+                } else if (err.message.includes('locked')) {
+                    setErrorMessage(lockedError)
+                } else {
+                    setErrorMessage(unknownError)
+                }
+            }}
             onCompleted={data => {
-                setIsCorrectCreds(data.signIn)
                 if (data.signIn) {
+                    setErrorMessage('')
                     alert('signed in!!!')
                     // TODO: go to dashboard
                 } else {
-                    setIsCorrectCreds(false)
+                    setErrorMessage('unknown')
                 }
             }}
         >
@@ -87,55 +106,41 @@ const SignIn = props => {
                             Sign in
                         </Typography>
                         <form className={classes.form} onSubmit={e => e.preventDefault()} noValidate>
-                            {!isCorrectCreds && (
+                            {errorMessage !== '' && (
                                 <Typography color="error" variant="caption">
-                                    The email or password was incorrect
+                                    {errorMessage}
                                 </Typography>
                             )}
-                            <FormControl error={!isEmailEntered || !isCorrectCreds} margin="normal" required fullWidth>
-                                <InputLabel htmlFor="email">Email</InputLabel>
-                                <Input
-                                    id="email"
-                                    name="email"
-                                    value={email}
-                                    onChange={e => {
-                                        if (e.target.value.length > 0) {
-                                            setIsEmailEntered(true)
-                                            setIsCorrectCreds(true)
-                                        }
-                                        setEmail(e.target.value)
-                                    }}
-                                    autoComplete="email"
-                                    autoFocus
-                                />
-                            </FormControl>
+                            <EmailFormControl
+                                email={email}
+                                isError={!isEmailEntered || (errorMessage !== '' && errorMessage !== 'unknown')}
+                                onValueChange={e => {
+                                    if (e.target.value.length > 0) {
+                                        setIsEmailEntered(true)
+                                    }
+                                    setEmail(e.target.value)
+                                }}
+                            />
                             {!isEmailEntered && (
                                 <Typography color="error" variant="caption">
                                     Enter your email address
                                 </Typography>
                             )}
-                            <FormControl error={!isPasswordEntered || !isCorrectCreds} margin="normal" required fullWidth>
-                                <InputLabel htmlFor="password">Password</InputLabel>
-                                <Input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    value={password}
-                                    onChange={e => {
-                                        if (e.target.value.length > 0) {
-                                            setIsPasswordEntered(true)
-                                            setIsCorrectCreds(true)
-                                        }
-                                        setPassword(e.target.value)
-                                    }}
-                                    autoComplete="current-password"
-                                />
-                                {!isPasswordEntered && (
-                                    <Typography color="error" variant="caption">
-                                        Enter your password
-                                    </Typography>
-                                )}
-                            </FormControl>
+                            <PasswordFormControl
+                                password={password}
+                                isError={!isPasswordEntered || (errorMessage !== '' && errorMessage !== 'unknown')}
+                                onValueChange={e => {
+                                    if (e.target.value.length > 0) {
+                                        setIsPasswordEntered(true)
+                                    }
+                                    setPassword(e.target.value)
+                                }}
+                            />
+                            {!isPasswordEntered && (
+                                <Typography color="error" variant="caption">
+                                    Enter your password
+                                </Typography>
+                            )}
                             <Button
                                 type="submit"
                                 disabled={loading}
@@ -149,6 +154,7 @@ const SignIn = props => {
                                         setIsEmailEntered(false)
                                     }
                                     if (passwordIsEntered && emailIsEntered) {
+                                        setErrorMessage('')
                                         signIn({ variables: { email, password } })
                                     }
                                 }}

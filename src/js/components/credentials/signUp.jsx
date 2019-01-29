@@ -5,8 +5,12 @@ import MUTATIONS from '../../database/mutations'
 import { isValidPassword, passwordHint, isValidEmail, emailHint, isValidUsername, usernameHint } from '../../businessLogic/validation'
 
 import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Grid, Avatar, Button, FormControl, Input, InputLabel, Paper, Typography, Link, LinearProgress } from '@material-ui/core'
+import { CssBaseline, Grid, Avatar, Button, Paper, Typography, Link, LinearProgress } from '@material-ui/core'
 import PersonIcon from '@material-ui/icons/Person'
+
+import PasswordFormControl from './formControls/passwordFormControl'
+import UsernameFormControl from './formControls/usernameFormControl'
+import EmailFormControl from './formControls/emailFormControl'
 
 const styles = theme => ({
     main: {
@@ -59,11 +63,12 @@ const styles = theme => ({
 const SignUp = props => {
     const { classes, email, setEmail, username, setUsername, showSignIn } = props
     const [password, setPassword] = useState('')
-    const [isPasswordValid, setIsPasswordValid] = useState('true')
-    const [isEmailValid, setIsEmailValid] = useState('true')
-    const [isUsernameValid, setIsUsernameValid] = useState('true')
-    const [isEmailAvailable, setIsEmailAvailable] = useState('true')
-    const [isUsernameAvailable, setIsUsernameAvailable] = useState('true')
+    const [isPasswordValid, setIsPasswordValid] = useState(true)
+    const [isEmailValid, setIsEmailValid] = useState(true)
+    const [isUsernameValid, setIsUsernameValid] = useState(true)
+    const [isEmailAvailable, setIsEmailAvailable] = useState(true)
+    const [isUsernameAvailable, setIsUsernameAvailable] = useState(true)
+
     return (
         <Mutation
             mutation={MUTATIONS.SIGN_UP}
@@ -95,23 +100,17 @@ const SignUp = props => {
                             Sign up
                         </Typography>
                         <form className={classes.form} onSubmit={e => e.preventDefault()} noValidate>
-                            <FormControl error={!isEmailValid || !isEmailAvailable} margin="normal" required fullWidth>
-                                <InputLabel htmlFor="email">Email</InputLabel>
-                                <Input
-                                    id="email"
-                                    name="email"
-                                    value={email}
-                                    onChange={e => {
-                                        if (isValidEmail(e.target.value)) {
-                                            setIsEmailValid(true)
-                                        }
-                                        setIsEmailAvailable(true)
-                                        setEmail(e.target.value)
-                                    }}
-                                    autoComplete="email"
-                                    autoFocus
-                                />
-                            </FormControl>
+                            <EmailFormControl
+                                email={email}
+                                isError={!isEmailValid || !isEmailAvailable}
+                                onValueChange={e => {
+                                    if (isValidEmail(e.target.value)) {
+                                        setIsEmailValid(true)
+                                    }
+                                    setIsEmailAvailable(true)
+                                    setEmail(e.target.value)
+                                }}
+                            />
                             {!isEmailValid && isEmailAvailable && (
                                 <Typography color="error" variant="caption">
                                     {emailHint}
@@ -122,22 +121,17 @@ const SignUp = props => {
                                     The email address is taken
                                 </Typography>
                             )}
-                            <FormControl error={!isUsernameValid || !isUsernameAvailable} margin="normal" required fullWidth>
-                                <InputLabel htmlFor="username">Username</InputLabel>
-                                <Input
-                                    id="username"
-                                    name="username"
-                                    type="username"
-                                    value={username}
-                                    onChange={e => {
-                                        if (isValidUsername(e.target.value)) {
-                                            setIsUsernameValid(true)
-                                        }
-                                        setIsUsernameAvailable(true)
-                                        setUsername(e.target.value)
-                                    }}
-                                />
-                            </FormControl>
+                            <UsernameFormControl
+                                username={username}
+                                isError={!isUsernameValid || !isUsernameAvailable}
+                                onValueChange={e => {
+                                    if (isValidUsername(e.target.value)) {
+                                        setIsUsernameValid(true)
+                                    }
+                                    setIsUsernameAvailable(true)
+                                    setUsername(e.target.value)
+                                }}
+                            />
                             {!isUsernameValid && isUsernameAvailable && (
                                 <Typography color="error" variant="caption">
                                     {usernameHint}
@@ -148,28 +142,21 @@ const SignUp = props => {
                                     The username is taken
                                 </Typography>
                             )}
-
-                            <FormControl error={!isPasswordValid} margin="normal" required fullWidth>
-                                <InputLabel htmlFor="password">Password</InputLabel>
-                                <Input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    value={password}
-                                    onChange={e => {
-                                        if (isValidPassword(e.target.value)) {
-                                            setIsPasswordValid(true)
-                                        }
-                                        setPassword(e.target.value)
-                                    }}
-                                    autoComplete="current-password"
-                                />
-                                {!isPasswordValid && (
-                                    <Typography color="error" variant="caption">
-                                        {passwordHint}
-                                    </Typography>
-                                )}
-                            </FormControl>
+                            <PasswordFormControl
+                                password={password}
+                                isError={!isPasswordValid}
+                                onValueChange={e => {
+                                    if (isValidPassword(e.target.value)) {
+                                        setIsPasswordValid(true)
+                                    }
+                                    setPassword(e.target.value)
+                                }}
+                            />
+                            {!isPasswordValid && (
+                                <Typography color="error" variant="caption">
+                                    {passwordHint}
+                                </Typography>
+                            )}
                             <Button
                                 type="submit"
                                 disabled={loading}
