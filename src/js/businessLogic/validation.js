@@ -1,9 +1,5 @@
 import isEmail from 'isemail'
 
-export const emailHint = 'Enter a valid email address'
-export const passwordHint = 'Use 8 or more characters'
-export const usernameHint = 'Enter a username'
-
 export const isValidEmail = email => {
     if (email == null) {
         return false

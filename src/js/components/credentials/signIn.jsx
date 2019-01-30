@@ -2,9 +2,19 @@ import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
 
 import MUTATIONS from '../../database/mutations'
+import STRING_TABLE from './../../stringTable'
 
 import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Grid, Avatar, Button, Paper, Typography, Link, LinearProgress } from '@material-ui/core'
+import {
+    CssBaseline,
+    Grid,
+    Avatar,
+    Button,
+    Paper,
+    Typography,
+    Link,
+    LinearProgress,
+} from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
 
 import PasswordFormControl from './formControls/passwordFormControl'
@@ -27,7 +37,8 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
+            3}px ${theme.spacing.unit * 3}px`,
     },
     avatar: {
         margin: theme.spacing.unit,
@@ -65,10 +76,13 @@ const SignIn = props => {
     const [isEmailEntered, setIsEmailEntered] = useState('true')
     const [errorMessage, setErrorMessage] = useState('')
 
-    const credsError = 'The username or password was incorrect'
-    const deactivatedError = 'The user is deactivated'
-    const lockedError = 'The user is locked out'
-    const unknownError = 'An error occurred, please try again'
+    const credsError = STRING_TABLE.AUTHENTICATION.INCORRECT_SIGN_IN_CREDS
+    const deactivatedError = STRING_TABLE.AUTHENTICATION.USER_IS_DEACTIVATED
+    const lockedError = STRING_TABLE.AUTHENTICATION.USER_IS_LOCKED_OUT
+    const unknownError = STRING_TABLE.GENERIC.UNKNOWN_SUBMIT_ERROR
+    const emailHint = STRING_TABLE.AUTHENTICATION.FILL_EMAIL_HINT
+    const passwordHint = STRING_TABLE.AUTHENTICATION.FILL_PASSWORD_HINT
+    const unlockUserHint = STRING_TABLE.AUTHENTICATION.UNLOCK_USER_HINT
 
     return (
         <Mutation
@@ -98,22 +112,32 @@ const SignIn = props => {
                 <main className={classes.main}>
                     <CssBaseline />
                     <Paper className={classes.paper}>
-                        {loading && <LinearProgress className={classes.loading} />}
+                        {loading && (
+                            <LinearProgress className={classes.loading} />
+                        )}
                         <Avatar className={classes.avatar}>
                             <LockIcon />
                         </Avatar>
                         <Typography component="h1" variant="h5">
                             Sign in
                         </Typography>
-                        <form className={classes.form} onSubmit={e => e.preventDefault()} noValidate>
+                        <form
+                            className={classes.form}
+                            onSubmit={e => e.preventDefault()}
+                            noValidate
+                        >
                             {errorMessage !== '' && (
                                 <Typography color="error" variant="caption">
-                                    {errorMessage}
+                                    {`${errorMessage}. ${unlockUserHint}`}
                                 </Typography>
                             )}
                             <EmailFormControl
                                 email={email}
-                                isError={!isEmailEntered || (errorMessage !== '' && errorMessage !== 'unknown')}
+                                isError={
+                                    !isEmailEntered ||
+                                    (errorMessage !== '' &&
+                                        errorMessage !== unknownError)
+                                }
                                 onValueChange={e => {
                                     if (e.target.value.length > 0) {
                                         setIsEmailEntered(true)
@@ -123,12 +147,16 @@ const SignIn = props => {
                             />
                             {!isEmailEntered && (
                                 <Typography color="error" variant="caption">
-                                    Enter your email address
+                                    {emailHint}
                                 </Typography>
                             )}
                             <PasswordFormControl
                                 password={password}
-                                isError={!isPasswordEntered || (errorMessage !== '' && errorMessage !== 'unknown')}
+                                isError={
+                                    !isPasswordEntered ||
+                                    (errorMessage !== '' &&
+                                        errorMessage !== unknownError)
+                                }
                                 onValueChange={e => {
                                     if (e.target.value.length > 0) {
                                         setIsPasswordEntered(true)
@@ -138,14 +166,15 @@ const SignIn = props => {
                             />
                             {!isPasswordEntered && (
                                 <Typography color="error" variant="caption">
-                                    Enter your password
+                                    {passwordHint}
                                 </Typography>
                             )}
                             <Button
                                 type="submit"
                                 disabled={loading}
                                 onClick={() => {
-                                    const passwordIsEntered = password.length > 0
+                                    const passwordIsEntered =
+                                        password.length > 0
                                     const emailIsEntered = email.length > 0
                                     if (!passwordIsEntered) {
                                         setIsPasswordEntered(false)
@@ -155,7 +184,9 @@ const SignIn = props => {
                                     }
                                     if (passwordIsEntered && emailIsEntered) {
                                         setErrorMessage('')
-                                        signIn({ variables: { email, password } })
+                                        signIn({
+                                            variables: { email, password },
+                                        })
                                     }
                                 }}
                                 fullWidth
@@ -168,12 +199,24 @@ const SignIn = props => {
                         </form>
                         <Grid container justify="space-between">
                             <Grid item>
-                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showSignUp} className={classes.link}>
+                                <Link
+                                    disabled={loading}
+                                    component="button"
+                                    variant="subtitle2"
+                                    onClick={showSignUp}
+                                    className={classes.link}
+                                >
                                     Sign up instead
                                 </Link>
                             </Grid>
                             <Grid item>
-                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showForgotPassword} className={classes.link}>
+                                <Link
+                                    disabled={loading}
+                                    component="button"
+                                    variant="subtitle2"
+                                    onClick={showForgotPassword}
+                                    className={classes.link}
+                                >
                                     Forgot password?
                                 </Link>
                             </Grid>

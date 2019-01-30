@@ -1,7 +1,24 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Mutation } from 'react-apollo'
+
+import MUTATIONS from '../../database/mutations'
+import STRING_TABLE from './../../stringTable'
+
 import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Grid, Avatar, Button, FormControl, Input, InputLabel, Paper, Typography, Link } from '@material-ui/core'
+import {
+    CssBaseline,
+    Grid,
+    Avatar,
+    Button,
+    Paper,
+    Typography,
+    Link,
+    LinearProgress,
+} from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
+
+import PasswordFormControl from './formControls/passwordFormControl'
+import EmailFormControl from './formControls/emailFormControl'
 
 const styles = theme => ({
     main: {
@@ -20,7 +37,8 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
+            3}px ${theme.spacing.unit * 3}px`,
     },
     avatar: {
         margin: theme.spacing.unit,
@@ -53,34 +71,109 @@ const styles = theme => ({
 
 const ForgotPassword = props => {
     const { classes, email, setEmail, showSignIn } = props
+    const [isEmailEntered, setIsEmailEntered] = useState('true')
+    const [errorMessage, setErrorMessage] = useState('')
+    const [isEmailSent, setIsEmailSent] = useState(false)
+
+    const unknownError = STRING_TABLE.GENERIC.UNKNOWN_SUBMIT_ERROR
+    const emailHint = STRING_TABLE.AUTHENTICATION.FILL_EMAIL_HINT
+    const sentEmailHint = STRING_TABLE.AUTHENTICATION.SENT_FORGOT_PASSWORD_EMAIL
+
     return (
-        <main className={classes.main}>
-            <CssBaseline />
-            <Paper className={classes.paper}>
-                <Avatar className={classes.avatar}>
-                    <LockIcon />
-                </Avatar>
-                <Typography component="h1" variant="h5">
-                    Forgot password
-                </Typography>
-                <form className={classes.form}>
-                    <FormControl margin="normal" required fullWidth>
-                        <InputLabel htmlFor="email">Email</InputLabel>
-                        <Input id="email" name="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" autoFocus />
-                    </FormControl>
-                    <Button type="submit" fullWidth variant="contained" color="primary" className={classes.submit}>
-                        Send reset email
-                    </Button>
-                </form>
-                <Grid container>
-                    <Grid item>
-                        <Link component="button" variant="subtitle2" onClick={showSignIn} className={classes.link}>
-                            Back to sign in
-                        </Link>
-                    </Grid>
-                </Grid>
-            </Paper>
-        </main>
+        <Mutation
+            mutation={MUTATIONS.SEND_FORGOT_PASSWORD_EMAIL}
+            onError={err => {
+                setErrorMessage(unknownError)
+            }}
+            onCompleted={data => {
+                if (data.forgotPasswordEmailSent) {
+                    setErrorMessage('')
+                    setIsEmailSent(true)
+                } else {
+                    setErrorMessage('unknown')
+                }
+            }}
+        >
+            {(sendResetEmail, { loading }) => (
+                <main className={classes.main}>
+                    <CssBaseline />
+                    <Paper className={classes.paper}>
+                        {loading && (
+                            <LinearProgress className={classes.loading} />
+                        )}
+                        <Avatar className={classes.avatar}>
+                            <LockIcon />
+                        </Avatar>
+                        <Typography component="h1" variant="h5">
+                            Forgot password
+                        </Typography>
+                        <form
+                            className={classes.form}
+                            onSubmit={e => e.preventDefault()}
+                            noValidate
+                        >
+                            {errorMessage !== '' && (
+                                <Typography color="error" variant="caption">
+                                    {errorMessage}
+                                </Typography>
+                            )}
+                            <EmailFormControl
+                                email={email}
+                                isError={!isEmailEntered}
+                                onValueChange={e => {
+                                    if (e.target.value.length > 0) {
+                                        setIsEmailEntered(true)
+                                    }
+                                    setEmail(e.target.value)
+                                }}
+                            />
+                            {!isEmailEntered && (
+                                <Typography color="error" variant="caption">
+                                    {emailHint}
+                                </Typography>
+                            )}
+                            <Button
+                                type="submit"
+                                disabled={loading || isEmailSent}
+                                onClick={() => {
+                                    if (email.length > 0) {
+                                        setErrorMessage('')
+                                        sendResetEmail({
+                                            variables: { email },
+                                        })
+                                    } else {
+                                        setIsEmailEntered(false)
+                                    }
+                                }}
+                                fullWidth
+                                variant="contained"
+                                color="primary"
+                                className={classes.submit}
+                            >
+                                {loading
+                                    ? 'Sending'
+                                    : isEmailSent
+                                    ? 'Sent'
+                                    : 'Send reset email'}
+                            </Button>
+                        </form>
+                        <Grid container justify="space-between">
+                            <Grid item>
+                                <Link
+                                    disabled={loading}
+                                    component="button"
+                                    variant="subtitle2"
+                                    onClick={showSignIn}
+                                    className={classes.link}
+                                >
+                                    Back to sign in
+                                </Link>
+                            </Grid>
+                        </Grid>
+                    </Paper>
+                </main>
+            )}
+        </Mutation>
     )
 }
 

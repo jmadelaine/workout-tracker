@@ -7,8 +7,17 @@ const MUTATIONS = {
         }
     `,
     SIGN_UP: gql`
-        mutation SignUp($email: String!, $username: String!, $password: String!) {
+        mutation SignUp(
+            $email: String!
+            $username: String!
+            $password: String!
+        ) {
             signUp(email: $email, username: $username, password: $password)
+        }
+    `,
+    SEND_FORGOT_PASSWORD_EMAIL: gql`
+        mutation SendForgotPasswordEmail($email: String!) {
+            sendForgotPasswordEmail(email: $email)
         }
     `,
 }

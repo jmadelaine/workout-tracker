@@ -2,10 +2,25 @@ import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
 
 import MUTATIONS from '../../database/mutations'
-import { isValidPassword, passwordHint, isValidEmail, emailHint, isValidUsername, usernameHint } from '../../businessLogic/validation'
+import STRING_TABLE from './../../stringTable'
+
+import {
+    isValidPassword,
+    isValidEmail,
+    isValidUsername,
+} from '../../businessLogic/validation'
 
 import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Grid, Avatar, Button, Paper, Typography, Link, LinearProgress } from '@material-ui/core'
+import {
+    CssBaseline,
+    Grid,
+    Avatar,
+    Button,
+    Paper,
+    Typography,
+    Link,
+    LinearProgress,
+} from '@material-ui/core'
 import PersonIcon from '@material-ui/icons/Person'
 
 import PasswordFormControl from './formControls/passwordFormControl'
@@ -29,7 +44,8 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
+            3}px ${theme.spacing.unit * 3}px`,
     },
     avatar: {
         margin: theme.spacing.unit,
@@ -61,24 +77,47 @@ const styles = theme => ({
 })
 
 const SignUp = props => {
-    const { classes, email, setEmail, username, setUsername, showSignIn } = props
+    const {
+        classes,
+        email,
+        setEmail,
+        username,
+        setUsername,
+        showSignIn,
+    } = props
     const [password, setPassword] = useState('')
     const [isPasswordValid, setIsPasswordValid] = useState(true)
     const [isEmailValid, setIsEmailValid] = useState(true)
     const [isUsernameValid, setIsUsernameValid] = useState(true)
     const [isEmailAvailable, setIsEmailAvailable] = useState(true)
     const [isUsernameAvailable, setIsUsernameAvailable] = useState(true)
+    const [isUnknownError, setIsUnknownError] = useState(false)
+
+    const emailUnavailableErrorMessage =
+        STRING_TABLE.AUTHENTICATION.EMAIL_IN_USE
+    const usernameUnavailableErrorMessage =
+        STRING_TABLE.AUTHENTICATION.USERNAME_IN_USE
+    const unknownErrorMessage = STRING_TABLE.GENERIC.UNKNOWN_SUBMIT_ERROR
+    const emailHint = STRING_TABLE.AUTHENTICATION.SET_EMAIL_HINT
+    const usernameHint = STRING_TABLE.AUTHENTICATION.SET_USERNAME_HINT
+    const passwordHint = STRING_TABLE.AUTHENTICATION.SET_PASSWORD_HINT
 
     return (
         <Mutation
             mutation={MUTATIONS.SIGN_UP}
             onError={err => {
-                if (err.message.includes('email')) {
+                const emailTaken = err.message.includes('email is taken')
+                const usernameTaken = err.message.includes('username is taken')
+
+                if (emailTaken) {
                     setIsEmailAvailable(false)
                 }
-
-                if (err.message.includes('username')) {
+                if (usernameTaken) {
                     setIsUsernameAvailable(false)
+                }
+
+                if (!emailTaken && !usernameTaken) {
+                    setIsUnknownError(true)
                 }
             }}
             onCompleted={data => {
@@ -92,14 +131,25 @@ const SignUp = props => {
                 <main className={classes.main}>
                     <CssBaseline />
                     <Paper className={classes.paper}>
-                        {loading && <LinearProgress className={classes.loading} />}
+                        {loading && (
+                            <LinearProgress className={classes.loading} />
+                        )}
                         <Avatar className={classes.avatar}>
                             <PersonIcon />
                         </Avatar>
                         <Typography component="h1" variant="h5">
                             Sign up
                         </Typography>
-                        <form className={classes.form} onSubmit={e => e.preventDefault()} noValidate>
+                        <form
+                            className={classes.form}
+                            onSubmit={e => e.preventDefault()}
+                            noValidate
+                        >
+                            {isUnknownError && (
+                                <Typography color="error" variant="caption">
+                                    {unknownErrorMessage}
+                                </Typography>
+                            )}
                             <EmailFormControl
                                 email={email}
                                 isError={!isEmailValid || !isEmailAvailable}
@@ -111,19 +161,18 @@ const SignUp = props => {
                                     setEmail(e.target.value)
                                 }}
                             />
-                            {!isEmailValid && isEmailAvailable && (
+                            {(!isEmailValid || !isEmailAvailable) && (
                                 <Typography color="error" variant="caption">
-                                    {emailHint}
-                                </Typography>
-                            )}
-                            {!isEmailAvailable && (
-                                <Typography color="error" variant="caption">
-                                    The email address is taken
+                                    {isEmailAvailable
+                                        ? emailHint
+                                        : emailUnavailableErrorMessage}
                                 </Typography>
                             )}
                             <UsernameFormControl
                                 username={username}
-                                isError={!isUsernameValid || !isUsernameAvailable}
+                                isError={
+                                    !isUsernameValid || !isUsernameAvailable
+                                }
                                 onValueChange={e => {
                                     if (isValidUsername(e.target.value)) {
                                         setIsUsernameValid(true)
@@ -132,14 +181,11 @@ const SignUp = props => {
                                     setUsername(e.target.value)
                                 }}
                             />
-                            {!isUsernameValid && isUsernameAvailable && (
+                            {(!isUsernameValid || !isUsernameAvailable) && (
                                 <Typography color="error" variant="caption">
-                                    {usernameHint}
-                                </Typography>
-                            )}
-                            {!isUsernameAvailable && (
-                                <Typography color="error" variant="caption">
-                                    The username is taken
+                                    {isUsernameAvailable
+                                        ? usernameHint
+                                        : usernameUnavailableErrorMessage}
                                 </Typography>
                             )}
                             <PasswordFormControl
@@ -161,8 +207,12 @@ const SignUp = props => {
                                 type="submit"
                                 disabled={loading}
                                 onClick={() => {
-                                    const passwordIsValid = isValidPassword(password)
-                                    const usernameIsValid = isValidUsername(username)
+                                    const passwordIsValid = isValidPassword(
+                                        password
+                                    )
+                                    const usernameIsValid = isValidUsername(
+                                        username
+                                    )
                                     const emailIsValid = isValidEmail(email)
                                     if (!passwordIsValid) {
                                         setIsPasswordValid(false)
@@ -173,8 +223,18 @@ const SignUp = props => {
                                     if (!emailIsValid) {
                                         setIsEmailValid(false)
                                     }
-                                    if (passwordIsValid && emailIsValid && usernameIsValid) {
-                                        signUp({ variables: { email, username, password } })
+                                    if (
+                                        passwordIsValid &&
+                                        emailIsValid &&
+                                        usernameIsValid
+                                    ) {
+                                        signUp({
+                                            variables: {
+                                                email,
+                                                username,
+                                                password,
+                                            },
+                                        })
                                     }
                                 }}
                                 fullWidth
@@ -187,7 +247,13 @@ const SignUp = props => {
                         </form>
                         <Grid container justify="space-between">
                             <Grid item>
-                                <Link disabled={loading} component="button" variant="subtitle2" onClick={showSignIn} className={classes.link}>
+                                <Link
+                                    disabled={loading}
+                                    component="button"
+                                    variant="subtitle2"
+                                    onClick={showSignIn}
+                                    className={classes.link}
+                                >
                                     Sign in instead
                                 </Link>
                             </Grid>
