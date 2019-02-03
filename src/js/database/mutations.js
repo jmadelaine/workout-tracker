@@ -20,6 +20,11 @@ const MUTATIONS = {
             sendForgotPasswordEmail(email: $email)
         }
     `,
+    SEND_EMAIL_VERIFICATION_EMAIL: gql`
+        mutation SendEmailVerificationEmail($email: String!) {
+            sendEmailVerificationEmail(email: $email)
+        }
+    `,
 }
 
 export default MUTATIONS

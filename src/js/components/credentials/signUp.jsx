@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
 
 import MUTATIONS from '../../database/mutations'
-import STRING_TABLE from './../../stringTable'
+import STRING_TABLE from '../../stringTable'
 
 import {
     isValidPassword,
