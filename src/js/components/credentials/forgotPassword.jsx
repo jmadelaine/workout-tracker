@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
+import { Link as RouterLink } from 'react-router-dom'
 
 import MUTATIONS from '../../database/mutations'
 import STRING_TABLE from '../../stringTable'
+import ROUTES from '../../routes'
 
 import { withStyles } from '@material-ui/core/styles'
 import {
@@ -17,7 +19,6 @@ import {
 } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
 
-import PasswordFormControl from './formControls/passwordFormControl'
 import EmailFormControl from './formControls/emailFormControl'
 
 const styles = theme => ({
@@ -70,7 +71,7 @@ const styles = theme => ({
 })
 
 const ForgotPassword = props => {
-    const { classes, email, setEmail, showSignIn } = props
+    const { classes, email, setEmail } = props
     const [isEmailEntered, setIsEmailEntered] = useState('true')
     const [errorMessage, setErrorMessage] = useState('')
     const [isEmailSent, setIsEmailSent] = useState(false)
@@ -161,9 +162,9 @@ const ForgotPassword = props => {
                             <Grid item>
                                 <Link
                                     disabled={loading}
-                                    component="button"
+                                    component={RouterLink}
+                                    to={ROUTES.SIGN_IN}
                                     variant="subtitle2"
-                                    onClick={showSignIn}
                                     className={classes.link}
                                 >
                                     Back to sign in

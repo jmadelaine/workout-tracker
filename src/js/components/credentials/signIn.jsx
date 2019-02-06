@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
+import { Link as RouterLink } from 'react-router-dom'
 
 import MUTATIONS from '../../database/mutations'
 import STRING_TABLE from '../../stringTable'
+import ROUTES from '../../routes'
 
 import { withStyles } from '@material-ui/core/styles'
 import {
@@ -70,7 +72,7 @@ const styles = theme => ({
 })
 
 const SignIn = props => {
-    const { classes, email, setEmail, showSignUp, showForgotPassword } = props
+    const { classes, email, setEmail } = props
     const [password, setPassword] = useState('')
     const [isPasswordEntered, setIsPasswordEntered] = useState('true')
     const [isEmailEntered, setIsEmailEntered] = useState('true')
@@ -201,9 +203,9 @@ const SignIn = props => {
                             <Grid item>
                                 <Link
                                     disabled={loading}
-                                    component="button"
+                                    component={RouterLink}
+                                    to={ROUTES.SIGN_UP}
                                     variant="subtitle2"
-                                    onClick={showSignUp}
                                     className={classes.link}
                                 >
                                     Sign up instead
@@ -212,9 +214,9 @@ const SignIn = props => {
                             <Grid item>
                                 <Link
                                     disabled={loading}
-                                    component="button"
+                                    component={RouterLink}
+                                    to={ROUTES.FORGOT_PASSWORD}
                                     variant="subtitle2"
-                                    onClick={showForgotPassword}
                                     className={classes.link}
                                 >
                                     Forgot password?

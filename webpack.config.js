@@ -11,6 +11,7 @@ module.exports = {
     output: {
         path: path.resolve(__dirname, 'dist'),
         filename: 'bundle.js',
+        publicPath: '/',
     },
     module: {
         rules: [
@@ -48,6 +49,7 @@ module.exports = {
     ],
     devServer: {
         port: 4000,
+        historyApiFallback: true,
     },
     resolve: {
         extensions: ['.mjs', '.js', '.jsx'],

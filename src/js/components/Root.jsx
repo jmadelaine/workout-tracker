@@ -2,6 +2,7 @@ import React, { Fragment } from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import { Mutation } from 'react-apollo'
+import { withRouter } from 'react-router-dom'
 
 import NotificationContainer from './notifications/notificationContainer'
 import CredentialsContainer from './credentials/credentialsContainer'
@@ -15,8 +16,17 @@ class Root extends React.Component {
         const { userAuthenticated } = this.props
         return (
             <Fragment>
-                <NotificationContainer notifications={this.props.notifications} removeNotification={this.props.actions.removeNotification} />
-                {userAuthenticated ? <main>AUTHENTICATED</main> : <CredentialsContainer signUserIn={() => console.log('hey')} />}
+                <NotificationContainer
+                    notifications={this.props.notifications}
+                    removeNotification={this.props.actions.removeNotification}
+                />
+                {userAuthenticated ? (
+                    <main>AUTHENTICATED</main>
+                ) : (
+                    <CredentialsContainer
+                        signUserIn={() => console.log('hey')}
+                    />
+                )}
             </Fragment>
         )
     }
@@ -41,7 +51,9 @@ const mapDispatchToProps = dispatch => {
     }
 }
 
-export default connect(
-    mapStateToProps,
-    mapDispatchToProps
-)(Root)
+export default withRouter(
+    connect(
+        mapStateToProps,
+        mapDispatchToProps
+    )(Root)
+)

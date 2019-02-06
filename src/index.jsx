@@ -4,6 +4,7 @@ import React from 'react'
 import { render } from 'react-dom'
 import { Provider as ReduxProvider } from 'react-redux'
 import configureStore from './js/redux/store/configureStore'
+import { BrowserRouter } from 'react-router-dom'
 import { ApolloProvider } from 'react-apollo'
 import { ApolloClient } from 'apollo-client'
 import Root from './js/components/Root.jsx'
@@ -25,13 +26,15 @@ const client = new ApolloClient({
 })
 
 const App = () => (
-    <ApolloProvider client={client}>
-        <ReduxProvider store={store}>
-            <MuiThemeProvider theme={theme}>
-                <Root />
-            </MuiThemeProvider>
-        </ReduxProvider>
-    </ApolloProvider>
+    <BrowserRouter>
+        <ApolloProvider client={client}>
+            <ReduxProvider store={store}>
+                <MuiThemeProvider theme={theme}>
+                    <Root />
+                </MuiThemeProvider>
+            </ReduxProvider>
+        </ApolloProvider>
+    </BrowserRouter>
 )
 
 mountPointElement ? render(<App />, mountPointElement) : false

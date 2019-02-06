@@ -1,6 +1,21 @@
 import React from 'react'
+import { Query } from 'react-apollo'
+import { withRouter, Redirect } from 'react-router-dom'
+import queryString from 'query-string'
+
+import QUERIES from '../../database/queries'
+
 import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Grid, Avatar, Button, FormControl, Input, InputLabel, Paper, Typography, Link } from '@material-ui/core'
+import {
+    CssBaseline,
+    Avatar,
+    Button,
+    FormControl,
+    Input,
+    InputLabel,
+    Paper,
+    Typography,
+} from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
 
 const styles = theme => ({
@@ -20,7 +35,8 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
+            3}px ${theme.spacing.unit * 3}px`,
     },
     avatar: {
         margin: theme.spacing.unit,
@@ -37,40 +53,84 @@ const styles = theme => ({
 })
 
 const ChangePassword = props => {
-    const { classes, showSignIn } = props
+    const { classes, location } = props
+    const passwordResetToken = queryString.parse(location.search).resetToken
+
+    if (passwordResetToken == null) {
+        // redirect to signin
+    } else {
+        // validate token
+    }
+
     return (
-        <main className={classes.main}>
-            <CssBaseline />
-            <Paper className={classes.paper}>
-                <Avatar className={classes.avatar}>
-                    <LockIcon />
-                </Avatar>
-                <Typography component="h1" variant="h5">
-                    Reset password
-                </Typography>
-                <form className={classes.form}>
-                    <FormControl margin="normal" required fullWidth>
-                        <InputLabel htmlFor="password">New password</InputLabel>
-                        <Input name="newPassword" type="password" id="newPassword" autoFocus />
-                    </FormControl>
-                    <FormControl margin="normal" required fullWidth>
-                        <InputLabel htmlFor="password">Confirm new password</InputLabel>
-                        <Input name="confirmNewPassword" type="password" id="confirmNewPassword" />
-                    </FormControl>
-                    <Button type="submit" fullWidth variant="contained" color="primary" className={classes.submit}>
-                        RESET PASSWORD
-                    </Button>
-                </form>
-                <Grid container>
-                    <Grid item>
-                        <Link component="button" variant="subtitle2" onClick={showSignIn}>
-                            Back to sign in
-                        </Link>
-                    </Grid>
-                </Grid>
-            </Paper>
-        </main>
+        <Query
+            query={QUERIES.VALIDATE_PASSWORD_RESET_TOKEN}
+            variables={{ passwordResetToken }}
+        >
+            {({ loading, data }) => {
+                if (loading) {
+                    return 'LOADING...'
+                }
+                if (data.isPasswordResetTokenValid) {
+                    return (
+                        <main className={classes.main}>
+                            <CssBaseline />
+                            <Paper className={classes.paper}>
+                                <Avatar className={classes.avatar}>
+                                    <LockIcon />
+                                </Avatar>
+                                <Typography component="h1" variant="h5">
+                                    Reset password
+                                </Typography>
+                                <form className={classes.form}>
+                                    <FormControl
+                                        margin="normal"
+                                        required
+                                        fullWidth
+                                    >
+                                        <InputLabel htmlFor="password">
+                                            New password
+                                        </InputLabel>
+                                        <Input
+                                            name="newPassword"
+                                            type="password"
+                                            id="newPassword"
+                                            autoFocus
+                                        />
+                                    </FormControl>
+                                    <FormControl
+                                        margin="normal"
+                                        required
+                                        fullWidth
+                                    >
+                                        <InputLabel htmlFor="password">
+                                            Confirm new password
+                                        </InputLabel>
+                                        <Input
+                                            name="confirmNewPassword"
+                                            type="password"
+                                            id="confirmNewPassword"
+                                        />
+                                    </FormControl>
+                                    <Button
+                                        type="submit"
+                                        fullWidth
+                                        variant="contained"
+                                        color="primary"
+                                        className={classes.submit}
+                                    >
+                                        RESET PASSWORD
+                                    </Button>
+                                </form>
+                            </Paper>
+                        </main>
+                    )
+                } else {
+                    return <Redirect to="/signin" />
+                }
+            }}
+        </Query>
     )
 }
 
-export default withStyles(styles)(ChangePassword)
+export default withRouter(withStyles(styles)(ChangePassword))
