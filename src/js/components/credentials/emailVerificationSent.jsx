@@ -11,6 +11,9 @@ import {
 } from '@material-ui/core'
 import VerifiedUserIcon from '@material-ui/icons/VerifiedUser'
 
+import Heading from './common/heading'
+import STRING_TABLE from '../../stringTable'
+
 const styles = theme => ({
     main: {
         width: 'auto',
@@ -69,9 +72,9 @@ const EmailVerificationSent = props => {
                 <Avatar className={classes.avatar}>
                     <VerifiedUserIcon />
                 </Avatar>
-                <Typography component="h1" variant="h5">
-                    Verify your email
-                </Typography>
+                <Heading
+                    heading={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.HEADING}
+                />
                 <Typography>A verification email was sent to</Typography>
                 <Typography>{email}</Typography>
                 <Typography>

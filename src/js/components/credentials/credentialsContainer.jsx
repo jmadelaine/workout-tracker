@@ -4,9 +4,8 @@ import SignInPage from './signIn'
 import SignUpPage from './signUp'
 import ForgotPasswordPage from './forgotPassword'
 import ResetPasswordPage from './resetPassword'
-import ChangePasswordPage from './changePassword'
 import EmailVerificationSentPage from './emailVerificationSent'
-import SendEmailVerificationPage from './sendEmailVerification'
+import SendEmailVerificationPage from './emailVerification'
 import EmailVerified from './emailVerified'
 import EmailNotVerified from './emailNotVerified'
 
@@ -20,9 +19,7 @@ const CredentailsContainer = props => {
         return (
             <SendEmailVerificationPage
                 email={email}
-                showEmailVerificationSent={() =>
-                    setSubPage('emailVerificationSent')
-                }
+                showEmailVerificationSent={() => setSubPage('emailVerificationSent')}
             />
         )
     }
@@ -31,21 +28,13 @@ const CredentailsContainer = props => {
         return (
             <EmailVerificationSentPage
                 email={email}
-                showSendEmailVerification={() =>
-                    setSubPage('sendEmailVerification')
-                }
+                showSendEmailVerification={() => setSubPage('sendEmailVerification')}
             />
         )
     }
 
     if (subPage === 'forgotPassword') {
-        return (
-            <ForgotPasswordPage
-                email={email}
-                setEmail={setEmail}
-                showSignInPage={() => setSubPage('')}
-            />
-        )
+        return <ForgotPasswordPage email={email} setEmail={setEmail} showSignInPage={() => setSubPage('')} />
     }
 
     if (page === 'signUp') {
@@ -56,9 +45,7 @@ const CredentailsContainer = props => {
                 setEmail={setEmail}
                 username={username}
                 setUsername={setUsername}
-                showEmailVerificationSent={() =>
-                    setSubPage('emailVerificationSent')
-                }
+                showEmailVerificationSent={() => setSubPage('emailVerificationSent')}
             />
         )
     }
@@ -67,13 +54,7 @@ const CredentailsContainer = props => {
         return <ResetPasswordPage />
     }
 
-    return (
-        <SignInPage
-            email={email}
-            setEmail={setEmail}
-            showForgotPasswordPage={() => setSubPage('forgotPassword')}
-        />
-    )
+    return <SignInPage email={email} setEmail={setEmail} showForgotPasswordPage={() => setSubPage('forgotPassword')} />
 
     // } else if (pageType === 4) {
     //     // users arrive here from forgot password email link. Enter email and new password

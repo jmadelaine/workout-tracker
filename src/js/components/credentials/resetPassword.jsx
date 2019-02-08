@@ -1,22 +1,26 @@
-import React from 'react'
-import { Query } from 'react-apollo'
+import React, { useState } from 'react'
+import { Query, Mutation } from 'react-apollo'
 import { withRouter, Redirect } from 'react-router-dom'
 import queryString from 'query-string'
 
-import QUERIES from '../../database/queries'
-
 import { withStyles } from '@material-ui/core/styles'
-import {
-    CssBaseline,
-    Avatar,
-    Button,
-    FormControl,
-    Input,
-    InputLabel,
-    Paper,
-    Typography,
-} from '@material-ui/core'
+import { CssBaseline, Paper } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
+
+import QUERIES from '../../database/queries'
+import STRING_TABLE from '../../stringTable'
+
+import { isValidPassword } from '../../businessLogic/validation'
+
+import Loading from './common/loading'
+import Icon from './common/icon'
+import Heading from './common/heading'
+import Message from './common/message'
+import Form from './common/form'
+import Error from './common/error'
+import PasswordFormControl from './formControls/passwordFormControl'
+import Submit from './common/submit'
+import MUTATIONS from '../../database/mutations'
 
 const styles = theme => ({
     main: {
@@ -35,38 +39,18 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
-            3}px ${theme.spacing.unit * 3}px`,
-    },
-    avatar: {
-        margin: theme.spacing.unit,
-        backgroundColor: theme.palette.primary.main,
-    },
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing.unit,
-    },
-    submit: {
-        marginTop: theme.spacing.unit * 3,
-        marginBottom: theme.spacing.unit * 2,
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
     },
 })
 
 const ChangePassword = props => {
     const { classes, location } = props
+    const [password, setPassword] = useState('')
+    const [isPasswordValid, setIsPasswordValid] = useState(true)
     const passwordResetToken = queryString.parse(location.search).resetToken
 
-    if (passwordResetToken == null) {
-        // redirect to signin
-    } else {
-        // validate token
-    }
-
     return (
-        <Query
-            query={QUERIES.VALIDATE_PASSWORD_RESET_TOKEN}
-            variables={{ passwordResetToken }}
-        >
+        <Query query={QUERIES.VALIDATE_PASSWORD_RESET_TOKEN} variables={{ passwordResetToken }}>
             {({ loading, data, error }) => {
                 if (loading) {
                     return 'LOADING...'
@@ -76,57 +60,61 @@ const ChangePassword = props => {
                 }
                 if (data.isPasswordResetTokenValid) {
                     return (
-                        <main className={classes.main}>
-                            <CssBaseline />
-                            <Paper className={classes.paper}>
-                                <Avatar className={classes.avatar}>
-                                    <LockIcon />
-                                </Avatar>
-                                <Typography component="h1" variant="h5">
-                                    Reset password
-                                </Typography>
-                                <form className={classes.form}>
-                                    <FormControl
-                                        margin="normal"
-                                        required
-                                        fullWidth
-                                    >
-                                        <InputLabel htmlFor="password">
-                                            New password
-                                        </InputLabel>
-                                        <Input
-                                            name="newPassword"
-                                            type="password"
-                                            id="newPassword"
-                                            autoFocus
-                                        />
-                                    </FormControl>
-                                    <FormControl
-                                        margin="normal"
-                                        required
-                                        fullWidth
-                                    >
-                                        <InputLabel htmlFor="password">
-                                            Confirm new password
-                                        </InputLabel>
-                                        <Input
-                                            name="confirmNewPassword"
-                                            type="password"
-                                            id="confirmNewPassword"
-                                        />
-                                    </FormControl>
-                                    <Button
-                                        type="submit"
-                                        fullWidth
-                                        variant="contained"
-                                        color="primary"
-                                        className={classes.submit}
-                                    >
-                                        RESET PASSWORD
-                                    </Button>
-                                </form>
-                            </Paper>
-                        </main>
+                        <Mutation
+                            mutation={MUTATIONS.RESET_PASSWORD}
+                            onError={err => setIsUnknownError(true)}
+                            onCompleted={data => {
+                                if (data.resetPassword) {
+                                    // TODO: show password reset success window
+                                } else {
+                                    // show error message?? or should we divert away from page to prevent spamming submit
+                                }
+                            }}
+                        >
+                            {(resetPassword, { loading }) => (
+                                <main className={classes.main}>
+                                    <CssBaseline />
+                                    <Paper className={classes.paper}>
+                                        <Loading isVisible={loading} />
+                                        <Icon icon={<LockIcon />} />
+                                        <Heading text={STRING_TABLE.PAGES.RESET_PASSWORD.HEADING} />
+                                        <Message text={STRING_TABLE.PAGES.RESET_PASSWORD.MESSAGE} />
+                                        <Form>
+                                            <PasswordFormControl
+                                                password={password}
+                                                isError={!isPasswordValid}
+                                                onValueChange={e => {
+                                                    if (isValidPassword(e.target.value)) {
+                                                        setIsPasswordValid(true)
+                                                    }
+                                                    setPassword(e.target.value)
+                                                }}
+                                            />
+                                            <Error
+                                                text={STRING_TABLE.FORMS.FIELDS.PASSWORD.COMPLEXITY}
+                                                isVisible={!isPasswordValid}
+                                            />
+                                            <Submit
+                                                isDisabled={loading}
+                                                text={'Reset Password'}
+                                                handleOnClick={() => {
+                                                    const passwordIsValid = isValidPassword(password)
+                                                    if (passwordIsValid) {
+                                                        resetPassword({
+                                                            variables: {
+                                                                password,
+                                                            },
+                                                        })
+                                                    } else {
+                                                        setIsPasswordValid(false)
+                                                    }
+                                                }}
+                                            />
+                                        </Form>
+                                    </Paper>
+                                </main>
+                            )}
+                        </Mutation>
                     )
                 } else {
                     return <Redirect to="/signin" />

@@ -1,33 +1,27 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
-import { Link as RouterLink } from 'react-router-dom'
+
+import { withStyles } from '@material-ui/core/styles'
+import { CssBaseline, Paper } from '@material-ui/core'
+import PersonIcon from '@material-ui/icons/Person'
 
 import MUTATIONS from '../../database/mutations'
 import STRING_TABLE from '../../stringTable'
 import ROUTES from '../../routes'
 
-import {
-    isValidPassword,
-    isValidEmail,
-    isValidUsername,
-} from '../../businessLogic/validation'
+import { isValidPassword, isValidEmail, isValidUsername } from '../../businessLogic/validation'
 
-import { withStyles } from '@material-ui/core/styles'
-import {
-    CssBaseline,
-    Grid,
-    Avatar,
-    Button,
-    Paper,
-    Typography,
-    Link,
-    LinearProgress,
-} from '@material-ui/core'
-import PersonIcon from '@material-ui/icons/Person'
-
+import Loading from './common/loading'
+import Icon from './common/icon'
+import Heading from './common/heading'
+import Form from './common/form'
+import Error from './common/error'
 import PasswordFormControl from './formControls/passwordFormControl'
 import UsernameFormControl from './formControls/usernameFormControl'
 import EmailFormControl from './formControls/emailFormControl'
+import Submit from './common/submit'
+import Navigation from './common/navigation'
+import Link from './common/link'
 
 const styles = theme => ({
     main: {
@@ -46,47 +40,12 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
-            3}px ${theme.spacing.unit * 3}px`,
-    },
-    avatar: {
-        margin: theme.spacing.unit,
-        backgroundColor: theme.palette.primary.main,
-    },
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing.unit,
-    },
-    submit: {
-        marginTop: theme.spacing.unit * 3,
-        marginBottom: theme.spacing.unit * 2,
-    },
-    loading: {
-        borderTopLeftRadius: '8px',
-        borderTopRightRadius: '8px',
-        width: 400,
-        height: 4,
-        marginTop: `-${theme.spacing.unit * 2}px`,
-        marginBottom: '12px',
-    },
-    link: {
-        borderRadius: '4px',
-        padding: '0 4px',
-        '&:focus': {
-            backgroundColor: theme.palette.grey[200],
-        },
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
     },
 })
 
 const SignUp = props => {
-    const {
-        classes,
-        email,
-        setEmail,
-        username,
-        setUsername,
-        showEmailVerificationSent,
-    } = props
+    const { classes, email, setEmail, username, setUsername, showEmailVerificationSent } = props
     const [password, setPassword] = useState('')
     const [isPasswordValid, setIsPasswordValid] = useState(true)
     const [isEmailValid, setIsEmailValid] = useState(true)
@@ -94,15 +53,6 @@ const SignUp = props => {
     const [isEmailAvailable, setIsEmailAvailable] = useState(true)
     const [isUsernameAvailable, setIsUsernameAvailable] = useState(true)
     const [isUnknownError, setIsUnknownError] = useState(false)
-
-    const emailUnavailableErrorMessage =
-        STRING_TABLE.AUTHENTICATION.EMAIL_IN_USE
-    const usernameUnavailableErrorMessage =
-        STRING_TABLE.AUTHENTICATION.USERNAME_IN_USE
-    const unknownErrorMessage = STRING_TABLE.GENERIC.UNKNOWN_SUBMIT_ERROR
-    const emailHint = STRING_TABLE.AUTHENTICATION.SET_EMAIL_HINT
-    const usernameHint = STRING_TABLE.AUTHENTICATION.SET_USERNAME_HINT
-    const passwordHint = STRING_TABLE.AUTHENTICATION.SET_PASSWORD_HINT
 
     return (
         <Mutation
@@ -132,25 +82,11 @@ const SignUp = props => {
                 <main className={classes.main}>
                     <CssBaseline />
                     <Paper className={classes.paper}>
-                        {loading && (
-                            <LinearProgress className={classes.loading} />
-                        )}
-                        <Avatar className={classes.avatar}>
-                            <PersonIcon />
-                        </Avatar>
-                        <Typography component="h1" variant="h5">
-                            {STRING_TABLE.PAGES.SIGN_UP.HEADING}
-                        </Typography>
-                        <form
-                            className={classes.form}
-                            onSubmit={e => e.preventDefault()}
-                            noValidate
-                        >
-                            {isUnknownError && (
-                                <Typography color="error" variant="caption">
-                                    {unknownErrorMessage}
-                                </Typography>
-                            )}
+                        <Loading isVisible={loading} />
+                        <Icon icon={<PersonIcon />} />
+                        <Heading text={STRING_TABLE.PAGES.SIGN_UP.HEADING} />
+                        <Form>
+                            <Error text={STRING_TABLE.FORMS.ERRORS.SUBMIT} isVisible={isUnknownError} />
                             <EmailFormControl
                                 email={email}
                                 isError={!isEmailValid || !isEmailAvailable}
@@ -162,18 +98,17 @@ const SignUp = props => {
                                     setEmail(e.target.value)
                                 }}
                             />
-                            {(!isEmailValid || !isEmailAvailable) && (
-                                <Typography color="error" variant="caption">
-                                    {isEmailAvailable
-                                        ? emailHint
-                                        : emailUnavailableErrorMessage}
-                                </Typography>
-                            )}
+                            <Error
+                                text={
+                                    isEmailAvailable
+                                        ? STRING_TABLE.FORMS.FIELDS.EMAIL.COMPLEXITY
+                                        : STRING_TABLE.FORMS.FIELDS.EMAIL.IN_USE
+                                }
+                                isVisible={!isEmailValid || !isEmailAvailable}
+                            />
                             <UsernameFormControl
                                 username={username}
-                                isError={
-                                    !isUsernameValid || !isUsernameAvailable
-                                }
+                                isError={!isUsernameValid || !isUsernameAvailable}
                                 onValueChange={e => {
                                     if (isValidUsername(e.target.value)) {
                                         setIsUsernameValid(true)
@@ -182,13 +117,14 @@ const SignUp = props => {
                                     setUsername(e.target.value)
                                 }}
                             />
-                            {(!isUsernameValid || !isUsernameAvailable) && (
-                                <Typography color="error" variant="caption">
-                                    {isUsernameAvailable
-                                        ? usernameHint
-                                        : usernameUnavailableErrorMessage}
-                                </Typography>
-                            )}
+                            <Error
+                                text={
+                                    isUsernameAvailable
+                                        ? STRING_TABLE.FORMS.FIELDS.USERNAME.COMPLEXITY
+                                        : STRING_TABLE.FORMS.FIELDS.USERNAME.IN_USE
+                                }
+                                isVisible={!isUsernameValid || !isUsernameAvailable}
+                            />
                             <PasswordFormControl
                                 password={password}
                                 isError={!isPasswordValid}
@@ -199,21 +135,13 @@ const SignUp = props => {
                                     setPassword(e.target.value)
                                 }}
                             />
-                            {!isPasswordValid && (
-                                <Typography color="error" variant="caption">
-                                    {passwordHint}
-                                </Typography>
-                            )}
-                            <Button
-                                type="submit"
-                                disabled={loading}
-                                onClick={() => {
-                                    const passwordIsValid = isValidPassword(
-                                        password
-                                    )
-                                    const usernameIsValid = isValidUsername(
-                                        username
-                                    )
+                            <Error text={STRING_TABLE.FORMS.FIELDS.PASSWORD.COMPLEXITY} isVisible={!isPasswordValid} />
+                            <Submit
+                                isDisabled={loading}
+                                text={loading ? 'Signing up' : 'Sign up'}
+                                handleOnClick={() => {
+                                    const passwordIsValid = isValidPassword(password)
+                                    const usernameIsValid = isValidUsername(username)
                                     const emailIsValid = isValidEmail(email)
                                     if (!passwordIsValid) {
                                         setIsPasswordValid(false)
@@ -224,11 +152,7 @@ const SignUp = props => {
                                     if (!emailIsValid) {
                                         setIsEmailValid(false)
                                     }
-                                    if (
-                                        passwordIsValid &&
-                                        emailIsValid &&
-                                        usernameIsValid
-                                    ) {
+                                    if (passwordIsValid && emailIsValid && usernameIsValid) {
                                         signUp({
                                             variables: {
                                                 email,
@@ -238,27 +162,18 @@ const SignUp = props => {
                                         })
                                     }
                                 }}
-                                fullWidth
-                                variant="contained"
-                                color="primary"
-                                className={classes.submit}
-                            >
-                                {loading ? 'Signing up' : 'Sign up'}
-                            </Button>
-                        </form>
-                        <Grid container justify="space-between">
-                            <Grid item>
+                            />
+                        </Form>
+                        <Navigation
+                            doubleLayout
+                            firstLink={
                                 <Link
-                                    disabled={loading}
-                                    component={RouterLink}
-                                    to={ROUTES.SIGN_IN}
-                                    variant="subtitle2"
-                                    className={classes.link}
-                                >
-                                    Sign in instead
-                                </Link>
-                            </Grid>
-                        </Grid>
+                                    isDisabled={loading}
+                                    routeTo={ROUTES.SIGN_IN}
+                                    text={STRING_TABLE.PAGES.SIGN_UP.LINKS.SIGN_IN}
+                                />
+                            }
+                        />
                     </Paper>
                 </main>
             )}

@@ -11,6 +11,9 @@ import {
 } from '@material-ui/core'
 import VerifiedUserIcon from '@material-ui/icons/VerifiedUser'
 
+import Heading from './common/heading'
+import STRING_TABLE from '../../stringTable'
+
 const styles = theme => ({
     main: {
         width: 'auto',
@@ -69,9 +72,9 @@ const EmailNotVerified = props => {
                 <Avatar className={classes.avatar}>
                     <VerifiedUserIcon />
                 </Avatar>
-                <Typography component="h1" variant="h5">
-                    Email not verified
-                </Typography>
+                <Heading
+                    heading={STRING_TABLE.PAGES.EMAIL_NOT_VERIFIED.HEADING}
+                />
                 <Typography>
                     Email <strong>{email}</strong> has not been verified.
                 </Typography>

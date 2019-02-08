@@ -1,26 +1,24 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
-import { Link as RouterLink } from 'react-router-dom'
+
+import { withStyles } from '@material-ui/core/styles'
+import { CssBaseline, Paper } from '@material-ui/core'
+import LockIcon from '@material-ui/icons/Lock'
 
 import MUTATIONS from '../../database/mutations'
 import STRING_TABLE from '../../stringTable'
 import ROUTES from '../../routes'
 
-import { withStyles } from '@material-ui/core/styles'
-import {
-    CssBaseline,
-    Grid,
-    Avatar,
-    Button,
-    Paper,
-    Typography,
-    Link,
-    LinearProgress,
-} from '@material-ui/core'
-import LockIcon from '@material-ui/icons/Lock'
-
+import Loading from './common/loading'
+import Icon from './common/icon'
+import Heading from './common/heading'
+import Form from './common/form'
+import Error from './common/error'
 import PasswordFormControl from './formControls/passwordFormControl'
 import EmailFormControl from './formControls/emailFormControl'
+import Submit from './common/submit'
+import Navigation from './common/navigation'
+import Link from './common/link'
 
 const styles = theme => ({
     main: {
@@ -39,35 +37,7 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
-            3}px ${theme.spacing.unit * 3}px`,
-    },
-    avatar: {
-        margin: theme.spacing.unit,
-        backgroundColor: theme.palette.primary.main,
-    },
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing.unit,
-    },
-    submit: {
-        marginTop: theme.spacing.unit * 3,
-        marginBottom: theme.spacing.unit * 2,
-    },
-    loading: {
-        borderTopLeftRadius: '8px',
-        borderTopRightRadius: '8px',
-        width: 400,
-        height: 4,
-        marginTop: `-${theme.spacing.unit * 2}px`,
-        marginBottom: '12px',
-    },
-    link: {
-        borderRadius: '4px',
-        padding: '0 4px',
-        '&:focus': {
-            backgroundColor: theme.palette.grey[200],
-        },
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
     },
 })
 
@@ -78,26 +48,18 @@ const SignIn = props => {
     const [isEmailEntered, setIsEmailEntered] = useState('true')
     const [errorMessage, setErrorMessage] = useState('')
 
-    const credsError = STRING_TABLE.AUTHENTICATION.INCORRECT_SIGN_IN_CREDS
-    const deactivatedError = STRING_TABLE.AUTHENTICATION.USER_IS_DEACTIVATED
-    const lockedError = STRING_TABLE.AUTHENTICATION.USER_IS_LOCKED_OUT
-    const unknownError = STRING_TABLE.GENERIC.UNKNOWN_SUBMIT_ERROR
-    const emailHint = STRING_TABLE.AUTHENTICATION.FILL_EMAIL_HINT
-    const passwordHint = STRING_TABLE.AUTHENTICATION.FILL_PASSWORD_HINT
-    const unlockUserHint = STRING_TABLE.AUTHENTICATION.UNLOCK_USER_HINT
-
     return (
         <Mutation
             mutation={MUTATIONS.SIGN_IN}
             onError={err => {
                 if (err.message.includes('credentials')) {
-                    setErrorMessage(credsError)
+                    setErrorMessage(STRING_TABLE.FORMS.ERRORS.CREDENTIALS)
                 } else if (err.message.includes('deactivated')) {
-                    setErrorMessage(deactivatedError)
+                    setErrorMessage(STRING_TABLE.FORMS.ERRORS.USER_DEACTIVATED)
                 } else if (err.message.includes('locked')) {
-                    setErrorMessage(lockedError)
+                    setErrorMessage(STRING_TABLE.FORMS.ERRORS.USER_LOCKED)
                 } else {
-                    setErrorMessage(unknownError)
+                    setErrorMessage(STRING_TABLE.FORMS.ERRORS.SUBMIT)
                 }
             }}
             onCompleted={data => {
@@ -114,32 +76,14 @@ const SignIn = props => {
                 <main className={classes.main}>
                     <CssBaseline />
                     <Paper className={classes.paper}>
-                        {loading && (
-                            <LinearProgress className={classes.loading} />
-                        )}
-                        <Avatar className={classes.avatar}>
-                            <LockIcon />
-                        </Avatar>
-                        <Typography component="h1" variant="h5">
-                            Sign in
-                        </Typography>
-                        <form
-                            className={classes.form}
-                            onSubmit={e => e.preventDefault()}
-                            noValidate
-                        >
-                            {errorMessage !== '' && (
-                                <Typography color="error" variant="caption">
-                                    {`${errorMessage}. ${unlockUserHint}`}
-                                </Typography>
-                            )}
+                        <Loading isVisible={loading} />
+                        <Icon icon={<LockIcon />} />
+                        <Heading text={STRING_TABLE.PAGES.SIGN_IN.HEADING} />
+                        <Form>
+                            <Error text={errorMessage} isVisible={errorMessage !== ''} />
                             <EmailFormControl
                                 email={email}
-                                isError={
-                                    !isEmailEntered ||
-                                    (errorMessage !== '' &&
-                                        errorMessage !== unknownError)
-                                }
+                                isError={!isEmailEntered || (errorMessage !== '' && errorMessage !== unknownError)}
                                 onValueChange={e => {
                                     if (e.target.value.length > 0) {
                                         setIsEmailEntered(true)
@@ -147,18 +91,10 @@ const SignIn = props => {
                                     setEmail(e.target.value)
                                 }}
                             />
-                            {!isEmailEntered && (
-                                <Typography color="error" variant="caption">
-                                    {emailHint}
-                                </Typography>
-                            )}
+                            <Error text={STRING_TABLE.FORMS.FIELDS.EMAIL.EMPTY_FIELD} isVisible={!isEmailEntered} />
                             <PasswordFormControl
                                 password={password}
-                                isError={
-                                    !isPasswordEntered ||
-                                    (errorMessage !== '' &&
-                                        errorMessage !== unknownError)
-                                }
+                                isError={!isPasswordEntered || (errorMessage !== '' && errorMessage !== unknownError)}
                                 onValueChange={e => {
                                     if (e.target.value.length > 0) {
                                         setIsPasswordEntered(true)
@@ -166,17 +102,15 @@ const SignIn = props => {
                                     setPassword(e.target.value)
                                 }}
                             />
-                            {!isPasswordEntered && (
-                                <Typography color="error" variant="caption">
-                                    {passwordHint}
-                                </Typography>
-                            )}
-                            <Button
-                                type="submit"
-                                disabled={loading}
-                                onClick={() => {
-                                    const passwordIsEntered =
-                                        password.length > 0
+                            <Error
+                                text={STRING_TABLE.FORMS.FIELDS.PASSWORD.EMPTY_FIELD}
+                                isVisible={!isPasswordEntered}
+                            />
+                            <Submit
+                                isDisabled={loading}
+                                text={loading ? 'Signing in' : 'Sign in'}
+                                handleOnClick={() => {
+                                    const passwordIsEntered = password.length > 0
                                     const emailIsEntered = email.length > 0
                                     if (!passwordIsEntered) {
                                         setIsPasswordEntered(false)
@@ -191,38 +125,25 @@ const SignIn = props => {
                                         })
                                     }
                                 }}
-                                fullWidth
-                                variant="contained"
-                                color="primary"
-                                className={classes.submit}
-                            >
-                                {loading ? 'Signing in' : 'Sign in'}
-                            </Button>
-                        </form>
-                        <Grid container justify="space-between">
-                            <Grid item>
+                            />
+                        </Form>
+                        <Navigation
+                            doubleLayout
+                            firstLink={
                                 <Link
-                                    disabled={loading}
-                                    component={RouterLink}
-                                    to={ROUTES.SIGN_UP}
-                                    variant="subtitle2"
-                                    className={classes.link}
-                                >
-                                    Sign up instead
-                                </Link>
-                            </Grid>
-                            <Grid item>
+                                    isDisabled={loading}
+                                    routeTo={ROUTES.SIGN_UP}
+                                    text={STRING_TABLE.PAGES.SIGN_IN.LINKS.SIGN_UP}
+                                />
+                            }
+                            secondLink={
                                 <Link
-                                    disabled={loading}
-                                    component="button"
-                                    onClick={showForgotPasswordPage}
-                                    variant="subtitle2"
-                                    className={classes.link}
-                                >
-                                    Forgot password?
-                                </Link>
-                            </Grid>
-                        </Grid>
+                                    isDisabled={loading}
+                                    handleOnClick={showForgotPasswordPage}
+                                    text={STRING_TABLE.PAGES.SIGN_IN.LINKS.FORGOT_PASSWORD}
+                                />
+                            }
+                        />
                     </Paper>
                 </main>
             )}

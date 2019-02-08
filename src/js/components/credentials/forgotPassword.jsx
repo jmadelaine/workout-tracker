@@ -1,25 +1,23 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
-import { Link as RouterLink } from 'react-router-dom'
+
+import { withStyles } from '@material-ui/core/styles'
+import { CssBaseline, Paper } from '@material-ui/core'
+import LockIcon from '@material-ui/icons/Lock'
 
 import MUTATIONS from '../../database/mutations'
 import STRING_TABLE from '../../stringTable'
-import ROUTES from '../../routes'
 
-import { withStyles } from '@material-ui/core/styles'
-import {
-    CssBaseline,
-    Grid,
-    Avatar,
-    Button,
-    Paper,
-    Typography,
-    Link,
-    LinearProgress,
-} from '@material-ui/core'
-import LockIcon from '@material-ui/icons/Lock'
-
+import Loading from './common/loading'
+import Icon from './common/icon'
+import Heading from './common/heading'
+import Message from './common/message'
+import Form from './common/form'
+import Error from './common/error'
 import EmailFormControl from './formControls/emailFormControl'
+import Submit from './common/submit'
+import Navigation from './common/navigation'
+import Link from './common/link'
 
 const styles = theme => ({
     main: {
@@ -38,35 +36,7 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
-            3}px ${theme.spacing.unit * 3}px`,
-    },
-    avatar: {
-        margin: theme.spacing.unit,
-        backgroundColor: theme.palette.primary.main,
-    },
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing.unit,
-    },
-    submit: {
-        marginTop: theme.spacing.unit * 3,
-        marginBottom: theme.spacing.unit * 2,
-    },
-    loading: {
-        borderTopLeftRadius: '8px',
-        borderTopRightRadius: '8px',
-        width: 400,
-        height: 4,
-        marginTop: `-${theme.spacing.unit * 2}px`,
-        marginBottom: '12px',
-    },
-    link: {
-        borderRadius: '4px',
-        padding: '0 4px',
-        '&:focus': {
-            backgroundColor: theme.palette.grey[200],
-        },
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
     },
 })
 
@@ -74,24 +44,19 @@ const ForgotPassword = props => {
     const { classes, email, setEmail, showSignInPage } = props
     const [isEmailEntered, setIsEmailEntered] = useState('true')
     const [errorMessage, setErrorMessage] = useState('')
-    const [isEmailSent, setIsEmailSent] = useState(false)
-
-    const unknownError = STRING_TABLE.GENERIC.UNKNOWN_SUBMIT_ERROR
-    const emailHint = STRING_TABLE.AUTHENTICATION.FILL_EMAIL_HINT
-    const sentEmailHint = STRING_TABLE.AUTHENTICATION.SENT_FORGOT_PASSWORD_EMAIL
 
     return (
         <Mutation
             mutation={MUTATIONS.SEND_FORGOT_PASSWORD_EMAIL}
             onError={err => {
-                setErrorMessage(unknownError)
+                setErrorMessage(STRING_TABLE.FORMS.ERRORS.SUBMIT)
             }}
             onCompleted={data => {
                 if (data.forgotPasswordEmailSent) {
                     setErrorMessage('')
-                    setIsEmailSent(true)
+                    // TODO redirect to 'email sent' page
                 } else {
-                    setErrorMessage('unknown')
+                    setErrorMessage(STRING_TABLE.FORMS.ERRORS.SUBMIT)
                 }
             }}
         >
@@ -99,25 +64,12 @@ const ForgotPassword = props => {
                 <main className={classes.main}>
                     <CssBaseline />
                     <Paper className={classes.paper}>
-                        {loading && (
-                            <LinearProgress className={classes.loading} />
-                        )}
-                        <Avatar className={classes.avatar}>
-                            <LockIcon />
-                        </Avatar>
-                        <Typography component="h1" variant="h5">
-                            Forgot password
-                        </Typography>
-                        <form
-                            className={classes.form}
-                            onSubmit={e => e.preventDefault()}
-                            noValidate
-                        >
-                            {errorMessage !== '' && (
-                                <Typography color="error" variant="caption">
-                                    {errorMessage}
-                                </Typography>
-                            )}
+                        <Loading isVisible={loading} />
+                        <Icon icon={<LockIcon />} />
+                        <Heading text={STRING_TABLE.PAGES.FORGOT_PASSWORD.HEADING} />
+                        <Message text={STRING_TABLE.PAGES.FORGOT_PASSWORD.MESSAGE} />
+                        <Form>
+                            <Error text={errorMessage} isVisible={errorMessage !== ''} />
                             <EmailFormControl
                                 email={email}
                                 isError={!isEmailEntered}
@@ -128,15 +80,11 @@ const ForgotPassword = props => {
                                     setEmail(e.target.value)
                                 }}
                             />
-                            {!isEmailEntered && (
-                                <Typography color="error" variant="caption">
-                                    {emailHint}
-                                </Typography>
-                            )}
-                            <Button
-                                type="submit"
-                                disabled={loading || isEmailSent}
-                                onClick={() => {
+                            <Error text={STRING_TABLE.FORMS.FIELDS.EMAIL.EMPTY_FIELD} isVisible={!isEmailEntered} />
+                            <Submit
+                                isDisabled={loading}
+                                text={loading ? 'Sending' : 'Send reset email'}
+                                handleOnClick={() => {
                                     if (email.length > 0) {
                                         setErrorMessage('')
                                         sendResetEmail({
@@ -146,31 +94,18 @@ const ForgotPassword = props => {
                                         setIsEmailEntered(false)
                                     }
                                 }}
-                                fullWidth
-                                variant="contained"
-                                color="primary"
-                                className={classes.submit}
-                            >
-                                {loading
-                                    ? 'Sending'
-                                    : isEmailSent
-                                    ? 'Sent'
-                                    : 'Send reset email'}
-                            </Button>
-                        </form>
-                        <Grid container justify="space-between">
-                            <Grid item>
+                            />
+                        </Form>
+                        <Navigation
+                            doubleLayout
+                            firstLink={
                                 <Link
-                                    disabled={loading}
-                                    component="button"
-                                    onClick={showSignInPage}
-                                    variant="subtitle2"
-                                    className={classes.link}
-                                >
-                                    Back to sign in
-                                </Link>
-                            </Grid>
-                        </Grid>
+                                    isDisabled={loading}
+                                    handleOnClick={showSignInPage}
+                                    text={STRING_TABLE.PAGES.FORGOT_PASSWORD.LINKS.SIGN_IN}
+                                />
+                            }
+                        />
                     </Paper>
                 </main>
             )}

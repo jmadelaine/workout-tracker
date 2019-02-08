@@ -16,6 +16,7 @@ import {
 import LockIcon from '@material-ui/icons/Lock'
 
 import EmailFormControl from './formControls/emailFormControl'
+import Heading from './common/heading'
 
 const styles = theme => ({
     main: {
@@ -98,9 +99,11 @@ const SendEmailVerification = props => {
                         <Avatar className={classes.avatar}>
                             <LockIcon />
                         </Avatar>
-                        <Typography component="h1" variant="h5">
-                            Email verification
-                        </Typography>
+                        <Heading
+                            heading={
+                                STRING_TABLE.PAGES.EMAIL_VERIFICATION.HEADING
+                            }
+                        />
                         <form
                             className={classes.form}
                             onSubmit={e => e.preventDefault()}
