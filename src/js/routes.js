@@ -3,7 +3,7 @@ const ROUTES = {
     SIGN_IN: '/signin',
     FORGOT_PASSWORD: '/forgotpassword',
     RESET_PASSWORD: '/resetpassword',
-    SIGN_IN: '/signin',
+    DASHBOARD: '/dashboard',
     SIGN_IN: '/signin',
     SIGN_IN: '/signin',
 }

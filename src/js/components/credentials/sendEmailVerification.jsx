@@ -81,10 +81,10 @@ const SendEmailVerification = props => {
                 setErrorMessage(unknownError)
             }}
             onCompleted={data => {
-                if (data.emailVerificationEmailSent) {
+                if (data.sendEmailVerificationEmail) {
                     showEmailVerificationSent()
                 } else {
-                    setErrorMessage('unknown')
+                    setErrorMessage(unknownError)
                 }
             }}
         >

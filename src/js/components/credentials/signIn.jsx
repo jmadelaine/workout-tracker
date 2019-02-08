@@ -72,7 +72,7 @@ const styles = theme => ({
 })
 
 const SignIn = props => {
-    const { classes, email, setEmail } = props
+    const { classes, email, setEmail, showForgotPasswordPage } = props
     const [password, setPassword] = useState('')
     const [isPasswordEntered, setIsPasswordEntered] = useState('true')
     const [isEmailEntered, setIsEmailEntered] = useState('true')
@@ -214,8 +214,8 @@ const SignIn = props => {
                             <Grid item>
                                 <Link
                                     disabled={loading}
-                                    component={RouterLink}
-                                    to={ROUTES.FORGOT_PASSWORD}
+                                    component="button"
+                                    onClick={showForgotPasswordPage}
                                     variant="subtitle2"
                                     className={classes.link}
                                 >

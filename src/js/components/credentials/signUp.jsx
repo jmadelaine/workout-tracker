@@ -79,7 +79,14 @@ const styles = theme => ({
 })
 
 const SignUp = props => {
-    const { classes, email, setEmail, username, setUsername } = props
+    const {
+        classes,
+        email,
+        setEmail,
+        username,
+        setUsername,
+        showEmailVerificationSent,
+    } = props
     const [password, setPassword] = useState('')
     const [isPasswordValid, setIsPasswordValid] = useState(true)
     const [isEmailValid, setIsEmailValid] = useState(true)
@@ -117,8 +124,7 @@ const SignUp = props => {
             }}
             onCompleted={data => {
                 if (data.signUp) {
-                    alert('signed up!!!')
-                    // TODO: go to dashboard
+                    showEmailVerificationSent()
                 }
             }}
         >
@@ -133,7 +139,7 @@ const SignUp = props => {
                             <PersonIcon />
                         </Avatar>
                         <Typography component="h1" variant="h5">
-                            Sign up
+                            {STRING_TABLE.PAGES.SIGN_UP.HEADING}
                         </Typography>
                         <form
                             className={classes.form}

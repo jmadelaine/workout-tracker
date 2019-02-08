@@ -1,52 +1,78 @@
 import React, { useState } from 'react'
-import { Route, Switch } from 'react-router-dom'
 
 import SignInPage from './signIn'
 import SignUpPage from './signUp'
 import ForgotPasswordPage from './forgotPassword'
 import ResetPasswordPage from './resetPassword'
 import ChangePasswordPage from './changePassword'
-import EmailVerificationSent from './emailVerificationSent'
-import SendEmailVerification from './sendEmailVerification'
+import EmailVerificationSentPage from './emailVerificationSent'
+import SendEmailVerificationPage from './sendEmailVerification'
 import EmailVerified from './emailVerified'
 import EmailNotVerified from './emailNotVerified'
 
 const CredentailsContainer = props => {
-    const { signUserIn } = props
+    const { page } = props
     const [email, setEmail] = useState('')
     const [username, setUsername] = useState('')
+    const [subPage, setSubPage] = useState('')
+
+    if (subPage === 'sendEmailVerification') {
+        return (
+            <SendEmailVerificationPage
+                email={email}
+                showEmailVerificationSent={() =>
+                    setSubPage('emailVerificationSent')
+                }
+            />
+        )
+    }
+
+    if (subPage === 'emailVerificationSent') {
+        return (
+            <EmailVerificationSentPage
+                email={email}
+                showSendEmailVerification={() =>
+                    setSubPage('sendEmailVerification')
+                }
+            />
+        )
+    }
+
+    if (subPage === 'forgotPassword') {
+        return (
+            <ForgotPasswordPage
+                email={email}
+                setEmail={setEmail}
+                showSignInPage={() => setSubPage('')}
+            />
+        )
+    }
+
+    if (page === 'signUp') {
+        return (
+            <SignUpPage
+                signUserIn={() => false}
+                email={email}
+                setEmail={setEmail}
+                username={username}
+                setUsername={setUsername}
+                showEmailVerificationSent={() =>
+                    setSubPage('emailVerificationSent')
+                }
+            />
+        )
+    }
+
+    if (page === 'resetPassword') {
+        return <ResetPasswordPage />
+    }
 
     return (
-        <Switch>
-            <Route
-                path="/signin"
-                component={() => (
-                    <SignInPage email={email} setEmail={setEmail} />
-                )}
-            />
-            <Route
-                path="/signup"
-                component={() => (
-                    <SignUpPage
-                        signUserIn={signUserIn}
-                        email={email}
-                        setEmail={setEmail}
-                        username={username}
-                        setUsername={setUsername}
-                    />
-                )}
-            />
-            <Route
-                path="/forgotpassword"
-                component={() => (
-                    <ForgotPasswordPage email={email} setEmail={setEmail} />
-                )}
-            />
-            <Route
-                path="/resetpassword"
-                component={() => <ResetPasswordPage />}
-            />
-        </Switch>
+        <SignInPage
+            email={email}
+            setEmail={setEmail}
+            showForgotPasswordPage={() => setSubPage('forgotPassword')}
+        />
     )
 
     // } else if (pageType === 4) {

@@ -72,9 +72,8 @@ const EmailVerificationSent = props => {
                 <Typography component="h1" variant="h5">
                     Verify your email
                 </Typography>
-                <Typography>
-                    A verification email was sent to <strong>{email}</strong>.
-                </Typography>
+                <Typography>A verification email was sent to</Typography>
+                <Typography>{email}</Typography>
                 <Typography>
                     Click the link in the email to get started.
                 </Typography>

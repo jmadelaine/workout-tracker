@@ -67,9 +67,12 @@ const ChangePassword = props => {
             query={QUERIES.VALIDATE_PASSWORD_RESET_TOKEN}
             variables={{ passwordResetToken }}
         >
-            {({ loading, data }) => {
+            {({ loading, data, error }) => {
                 if (loading) {
                     return 'LOADING...'
+                }
+                if (error) {
+                    return <Redirect to="/signin" />
                 }
                 if (data.isPasswordResetTokenValid) {
                     return (
