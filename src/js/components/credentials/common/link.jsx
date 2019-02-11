@@ -17,7 +17,7 @@ const Link = props => {
     const { classes, text, routeTo, handleOnClick, isDisabled } = props
     return (
         <MaterialLink
-            disabled={isDisabled}
+            disabled={isDisabled !== undefined ? isDisabled : false}
             component={routeTo !== undefined ? RouterLink : 'button'}
             to={routeTo !== undefined ? routeTo : ''}
             onClick={handleOnClick !== undefined ? handleOnClick : () => false}

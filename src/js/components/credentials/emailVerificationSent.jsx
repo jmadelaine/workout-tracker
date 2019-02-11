@@ -1,18 +1,16 @@
 import React from 'react'
 
 import { withStyles } from '@material-ui/core/styles'
-import {
-    CssBaseline,
-    Grid,
-    Avatar,
-    Paper,
-    Typography,
-    Link,
-} from '@material-ui/core'
+import { CssBaseline, Paper } from '@material-ui/core'
 import VerifiedUserIcon from '@material-ui/icons/VerifiedUser'
 
-import Heading from './common/heading'
 import STRING_TABLE from '../../stringTable'
+
+import Icon from './common/icon'
+import Heading from './common/heading'
+import Message from './common/message'
+import Navigation from './common/navigation'
+import Link from './common/link'
 
 const styles = theme => ({
     main: {
@@ -31,67 +29,34 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
-            3}px ${theme.spacing.unit * 3}px`,
-    },
-    avatar: {
-        margin: theme.spacing.unit,
-        backgroundColor: theme.palette.primary.main,
-    },
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing.unit,
-    },
-    submit: {
-        marginTop: theme.spacing.unit * 3,
-        marginBottom: theme.spacing.unit * 2,
-    },
-    loading: {
-        borderTopLeftRadius: '8px',
-        borderTopRightRadius: '8px',
-        width: 400,
-        height: 4,
-        marginTop: `-${theme.spacing.unit * 2}px`,
-        marginBottom: '12px',
-    },
-    link: {
-        borderRadius: '4px',
-        padding: '0 4px',
-        '&:focus': {
-            backgroundColor: theme.palette.grey[200],
-        },
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
     },
 })
 
 const EmailVerificationSent = props => {
-    const { classes, email, showSendEmailVerification } = props
+    const { classes, email, showSignInPage, showEmailVerificationPage } = props
     return (
         <main className={classes.main}>
             <CssBaseline />
             <Paper className={classes.paper}>
-                <Avatar className={classes.avatar}>
-                    <VerifiedUserIcon />
-                </Avatar>
-                <Heading
-                    heading={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.HEADING}
-                />
-                <Typography>A verification email was sent to</Typography>
-                <Typography>{email}</Typography>
-                <Typography>
-                    Click the link in the email to get started.
-                </Typography>
-                <Grid container justify="space-between">
-                    <Grid item>
+                <Icon icon={<VerifiedUserIcon />} />
+                <Heading text={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.HEADING} />
+                <Message text={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.MESSAGE.replace('$email', email)} />
+                <Navigation
+                    doubleLayout
+                    firstLink={
                         <Link
-                            component="button"
-                            variant="subtitle2"
-                            onClick={showSendEmailVerification}
-                            className={classes.link}
-                        >
-                            Email didn't arrive or wrong email?
-                        </Link>
-                    </Grid>
-                </Grid>
+                            handleOnClick={showSignInPage}
+                            text={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.LINKS.SIGN_IN}
+                        />
+                    }
+                    secondLink={
+                        <Link
+                            handleOnClick={showEmailVerificationPage}
+                            text={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.LINKS.EMAIL_VERIFICATION}
+                        />
+                    }
+                />
             </Paper>
         </main>
     )

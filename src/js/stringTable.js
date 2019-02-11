@@ -52,14 +52,14 @@ const STRING_TABLE = {
                 SIGN_IN: 'Go to sign in',
                 EMAIL_VERIFICATION: "Email didn't arrive?",
             },
-            MESSAGE: 'A verification email is on its way. Click the link in the email to sign in.',
+            MESSAGE: 'A verification email is on its way to $email. Click the link in the email to sign in.',
         },
         EMAIL_VERIFIED: {
             HEADING: 'Email verified',
             LINKS: {
                 SIGN_IN: 'Go to sign in',
             },
-            MESSAGE: 'Your email has been verified. You can now sign in to your account.',
+            MESSAGE: 'Thanks for verifying your email! You can now sign in.',
         },
         FORGOT_PASSWORD: {
             HEADING: 'Forgot password',

@@ -1,18 +1,16 @@
 import React from 'react'
 
 import { withStyles } from '@material-ui/core/styles'
-import {
-    CssBaseline,
-    Grid,
-    Avatar,
-    Paper,
-    Typography,
-    Link,
-} from '@material-ui/core'
+import { CssBaseline, Paper } from '@material-ui/core'
 import VerifiedUserIcon from '@material-ui/icons/VerifiedUser'
 
-import Heading from './common/heading'
 import STRING_TABLE from '../../stringTable'
+
+import Icon from './common/icon'
+import Heading from './common/heading'
+import Message from './common/message'
+import Navigation from './common/navigation'
+import Link from './common/link'
 
 const styles = theme => ({
     main: {
@@ -31,63 +29,24 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit *
-            3}px ${theme.spacing.unit * 3}px`,
-    },
-    avatar: {
-        margin: theme.spacing.unit,
-        backgroundColor: theme.palette.primary.main,
-    },
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing.unit,
-    },
-    submit: {
-        marginTop: theme.spacing.unit * 3,
-        marginBottom: theme.spacing.unit * 2,
-    },
-    loading: {
-        borderTopLeftRadius: '8px',
-        borderTopRightRadius: '8px',
-        width: 400,
-        height: 4,
-        marginTop: `-${theme.spacing.unit * 2}px`,
-        marginBottom: '12px',
-    },
-    link: {
-        borderRadius: '4px',
-        padding: '0 4px',
-        '&:focus': {
-            backgroundColor: theme.palette.grey[200],
-        },
+        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
     },
 })
 
 const EmailVerified = props => {
-    const { classes, email, showSignIn } = props
+    const { classes, showSignInPage } = props
     return (
         <main className={classes.main}>
             <CssBaseline />
             <Paper className={classes.paper}>
-                <Avatar className={classes.avatar}>
-                    <VerifiedUserIcon />
-                </Avatar>
-                <Heading heading={STRING_TABLE.PAGES.EMAIL_VERIFIED.HEADING} />
-                <Typography>
-                    Email <strong>{email}</strong> verified.
-                </Typography>
-                <Grid container justify="space-between">
-                    <Grid item>
-                        <Link
-                            component="button"
-                            variant="subtitle2"
-                            onClick={showSignIn}
-                            className={classes.link}
-                        >
-                            Go to sign in
-                        </Link>
-                    </Grid>
-                </Grid>
+                <Icon icon={<VerifiedUserIcon />} />
+                <Heading text={STRING_TABLE.PAGES.EMAIL_VERIFIED.HEADING} />
+                <Message text={STRING_TABLE.PAGES.EMAIL_VERIFIED.MESSAGE} />
+                <Navigation
+                    firstLink={
+                        <Link handleOnClick={showSignInPage} text={STRING_TABLE.PAGES.EMAIL_VERIFIED.LINKS.SIGN_IN} />
+                    }
+                />
             </Paper>
         </main>
     )

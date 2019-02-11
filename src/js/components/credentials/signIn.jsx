@@ -42,7 +42,7 @@ const styles = theme => ({
 })
 
 const SignIn = props => {
-    const { classes, email, setEmail, showForgotPasswordPage } = props
+    const { classes, email, setEmail, showForgotPasswordPage, showEmailNotVerifiedPage } = props
     const [password, setPassword] = useState('')
     const [isPasswordEntered, setIsPasswordEntered] = useState('true')
     const [isEmailEntered, setIsEmailEntered] = useState('true')
@@ -52,6 +52,9 @@ const SignIn = props => {
         <Mutation
             mutation={MUTATIONS.SIGN_IN}
             onError={err => {
+                if (err.message.includes('verified')) {
+                    showEmailNotVerifiedPage()
+                }
                 if (err.message.includes('credentials')) {
                     setErrorMessage(STRING_TABLE.FORMS.ERRORS.CREDENTIALS)
                 } else if (err.message.includes('deactivated')) {

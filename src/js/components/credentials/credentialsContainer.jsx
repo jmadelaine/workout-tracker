@@ -6,8 +6,8 @@ import ForgotPasswordPage from './forgotPassword'
 import ResetPasswordPage from './resetPassword'
 import EmailVerificationSentPage from './emailVerificationSent'
 import SendEmailVerificationPage from './emailVerification'
-import EmailVerified from './emailVerified'
-import EmailNotVerified from './emailNotVerified'
+import EmailVerifiedPage from './emailVerified'
+import EmailNotVerifiedPage from './emailNotVerified'
 
 const CredentailsContainer = props => {
     const { page } = props
@@ -19,7 +19,8 @@ const CredentailsContainer = props => {
         return (
             <SendEmailVerificationPage
                 email={email}
-                showEmailVerificationSent={() => setSubPage('emailVerificationSent')}
+                showSignInPage={() => setSubPage('')}
+                showEmailVerificationSentPage={() => setSubPage('emailNotVerified')}
             />
         )
     }
@@ -28,9 +29,23 @@ const CredentailsContainer = props => {
         return (
             <EmailVerificationSentPage
                 email={email}
-                showSendEmailVerification={() => setSubPage('sendEmailVerification')}
+                showSignInPage={() => setSubPage('')}
+                showEmailVerificationPage={() => setSubPage('sendEmailVerification')}
             />
         )
+    }
+
+    if (subPage === 'emailNotVerified') {
+        return (
+            <EmailNotVerifiedPage
+                showSignInPage={() => setSubPage('')}
+                showEmailVerificationPage={() => setSubPage('sendEmailVerification')}
+            />
+        )
+    }
+
+    if (subPage === 'emailVerified') {
+        return <EmailVerifiedPage showSignInPage={() => setSubPage('')} />
     }
 
     if (subPage === 'forgotPassword') {
@@ -54,49 +69,14 @@ const CredentailsContainer = props => {
         return <ResetPasswordPage />
     }
 
-    return <SignInPage email={email} setEmail={setEmail} showForgotPasswordPage={() => setSubPage('forgotPassword')} />
-
-    // } else if (pageType === 4) {
-    //     // users arrive here from forgot password email link. Enter email and new password
-    //     return <ResetPasswordPage showSignIn={showSignIn} />
-    // } else if (pageType === 5) {
-    //     // shown if user wants to resend verification email after signing up
-    //     return (
-    //         <SendEmailVerification
-    //             email={email}
-    //             showEmailVerificationSent={showEmailVerificationSent}
-    //         />
-    //     )
-    // } else if (pageType === 6) {
-    //     // users arrive here after successful signup.
-    //     return (
-    //         <EmailVerificationSent
-    //             email={email}
-    //             showSendEmailVerification={showSendEmailVerification}
-    //         />
-    //     )
-    // } else if (pageType === 7) {
-    //     // users arrive here after trying to login without email verified
-    //     return (
-    //         <EmailNotVerified
-    //             email={email}
-    //             showSendEmailVerification={showSendEmailVerification}
-    //         />
-    //     )
-    // } else if (pageType === 8) {
-    //     // users arrive here after successful email verification by clicking link in email
-    //     return <EmailVerified email={email} showSignIn={showSignIn} />
-    // } else {
-    //     // users sign in here
-    //     return (
-    //         <SignInPage
-    //             email={email}
-    //             setEmail={setEmail}
-    //             showSignUp={showSignUp}
-    //             showForgotPassword={showForgotPassword}
-    //         />
-    //     )
-    // }
+    return (
+        <SignInPage
+            email={email}
+            setEmail={setEmail}
+            showForgotPasswordPage={() => setSubPage('forgotPassword')}
+            showEmailNotVerifiedPage={() => setSubPage('emailNotVerified')}
+        />
+    )
 }
 
 export default CredentailsContainer
