@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 
-import SignInPage from './signIn'
-import SignUpPage from './signUp'
-import ForgotPasswordPage from './forgotPassword'
-import ResetPasswordPage from './resetPassword'
-import EmailVerificationSentPage from './emailVerificationSent'
-import SendEmailVerificationPage from './emailVerification'
-import EmailVerifiedPage from './emailVerified'
-import EmailNotVerifiedPage from './emailNotVerified'
+import SignInPage from './pages/signIn'
+import SignUpPage from './pages/signUp'
+import ForgotPasswordPage from './pages/forgotPassword'
+import ResetPasswordPage from './pages/resetPassword'
+import EmailVerificationSentPage from './pages/emailVerificationSent'
+import SendEmailVerificationPage from './pages/emailVerification'
+import EmailVerifiedPage from './pages/emailVerified'
+import EmailNotVerifiedPage from './pages/emailNotVerified'
 
 const CredentailsContainer = props => {
     const { page } = props

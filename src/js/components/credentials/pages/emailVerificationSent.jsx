@@ -4,13 +4,13 @@ import { withStyles } from '@material-ui/core/styles'
 import { CssBaseline, Paper } from '@material-ui/core'
 import VerifiedUserIcon from '@material-ui/icons/VerifiedUser'
 
-import STRING_TABLE from '../../stringTable'
+import STRING_TABLE from '../../../stringTable'
 
-import Icon from './common/icon'
-import Heading from './common/heading'
-import Message from './common/message'
-import Navigation from './common/navigation'
-import Link from './common/link'
+import Icon from '../common/icon'
+import Heading from '../common/heading'
+import Message from '../common/message'
+import Navigation from '../common/navigation'
+import Link from '../common/link'
 
 const styles = theme => ({
     main: {
@@ -33,18 +33,28 @@ const styles = theme => ({
     },
 })
 
-const EmailVerified = props => {
-    const { classes, showSignInPage } = props
+const EmailVerificationSent = props => {
+    const { classes, email, showSignInPage, showEmailVerificationPage } = props
     return (
         <main className={classes.main}>
             <CssBaseline />
             <Paper className={classes.paper}>
                 <Icon icon={<VerifiedUserIcon />} />
-                <Heading text={STRING_TABLE.PAGES.EMAIL_VERIFIED.HEADING} />
-                <Message text={STRING_TABLE.PAGES.EMAIL_VERIFIED.MESSAGE} />
+                <Heading text={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.HEADING} />
+                <Message text={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.MESSAGE.replace('$email', email)} />
                 <Navigation
+                    doubleLayout
                     firstLink={
-                        <Link handleOnClick={showSignInPage} text={STRING_TABLE.PAGES.EMAIL_VERIFIED.LINKS.SIGN_IN} />
+                        <Link
+                            handleOnClick={showSignInPage}
+                            text={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.LINKS.SIGN_IN}
+                        />
+                    }
+                    secondLink={
+                        <Link
+                            handleOnClick={showEmailVerificationPage}
+                            text={STRING_TABLE.PAGES.EMAIL_VERIFICATION_SENT.LINKS.EMAIL_VERIFICATION}
+                        />
                     }
                 />
             </Paper>
@@ -52,4 +62,4 @@ const EmailVerified = props => {
     )
 }
 
-export default withStyles(styles)(EmailVerified)
+export default withStyles(styles)(EmailVerificationSent)

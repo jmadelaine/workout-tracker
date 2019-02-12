@@ -1,5 +1,4 @@
 const HtmlWebPackPlugin = require('html-webpack-plugin')
-const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const path = require('path')
 
 module.exports = {
@@ -28,23 +27,12 @@ module.exports = {
                     'html-loader', // creates html file in /dist
                 ],
             },
-            {
-                test: /\.less$/,
-                use: [
-                    MiniCssExtractPlugin.loader, // creates css file in /dist
-                    'css-loader', // translates CSS into CommonJS
-                    'less-loader', // compiles Less to CSS
-                ],
-            },
         ],
     },
     plugins: [
         new HtmlWebPackPlugin({
             template: './src/index.html',
             filename: 'index.html',
-        }),
-        new MiniCssExtractPlugin({
-            filename: 'style.css',
         }),
     ],
     devServer: {

@@ -7,20 +7,20 @@ import { withStyles } from '@material-ui/core/styles'
 import { CssBaseline, Paper } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
 
-import QUERIES from '../../database/queries'
-import STRING_TABLE from '../../stringTable'
+import QUERIES from '../../../database/queries'
+import STRING_TABLE from '../../../stringTable'
 
-import { isValidPassword } from '../../businessLogic/validation'
+import { isValidPassword } from '../../../businessLogic/validation'
 
-import Loading from './common/loading'
-import Icon from './common/icon'
-import Heading from './common/heading'
-import Message from './common/message'
-import Form from './common/form'
-import Error from './common/error'
-import PasswordFormControl from './formControls/passwordFormControl'
-import Submit from './common/submit'
-import MUTATIONS from '../../database/mutations'
+import Loading from '../common/loading'
+import Icon from '../common/icon'
+import Heading from '../common/heading'
+import Message from '../common/message'
+import Form from '../common/form'
+import Error from '../common/error'
+import PasswordFormControl from '../formControls/passwordFormControl'
+import Submit from '../common/submit'
+import MUTATIONS from '../../../database/mutations'
 
 const styles = theme => ({
     main: {

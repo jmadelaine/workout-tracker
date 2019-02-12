@@ -18,12 +18,8 @@
         "@babel/preset-react": "^7.0.0",
         "babel-loader": "^8.0.4",
         "babel-polyfill": "^6.26.0",
-        "css-loader": "^1.0.0",
         "html-loader": "^0.5.5",
         "html-webpack-plugin": "^3.2.0",
-        "less": "^3.8.1",
-        "less-loader": "^4.1.0",
-        "mini-css-extract-plugin": "^0.4.3",
         "prop-types": "^15.6.2",
         "react": "next",
         "react-dom": "next",
@@ -49,12 +45,9 @@
         "react-apollo": "^2.4.0",
         "react-autosuggest": "^9.4.3",
         "react-beautiful-dnd": "^10.0.3",
-        "react-redux": "^5.1.0",
         "react-router": "^4.3.1",
         "react-router-dom": "^4.3.1",
         "react-select": "^2.2.0",
-        "redux": "^4.0.1",
-        "redux-thunk": "^2.3.0",
         "webpack-cli": "^3.2.1"
     }
 }

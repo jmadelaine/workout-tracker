@@ -2,8 +2,6 @@ import 'babel-polyfill'
 import 'dotenv/config'
 import React from 'react'
 import { render } from 'react-dom'
-import { Provider as ReduxProvider } from 'react-redux'
-import configureStore from './js/redux/store/configureStore'
 import { BrowserRouter } from 'react-router-dom'
 import { ApolloProvider } from 'react-apollo'
 import { ApolloClient } from 'apollo-client'
@@ -12,9 +10,9 @@ import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles'
 import themeOptions from './js/theme/theme1'
 import { HttpLink } from 'apollo-link-http'
 import { InMemoryCache } from 'apollo-cache-inmemory'
+import { StoreProvider, StoreConsumer } from './js/store/index'
 
 const mountPointElement = document.getElementById('mountPoint')
-const store = configureStore()
 const theme = createMuiTheme(themeOptions)
 
 const client = new ApolloClient({
@@ -28,11 +26,13 @@ const client = new ApolloClient({
 const App = () => (
     <BrowserRouter>
         <ApolloProvider client={client}>
-            <ReduxProvider store={store}>
-                <MuiThemeProvider theme={theme}>
-                    <Root />
-                </MuiThemeProvider>
-            </ReduxProvider>
+            <MuiThemeProvider theme={theme}>
+                <StoreProvider>
+                    <StoreConsumer>
+                        <Root />
+                    </StoreConsumer>
+                </StoreProvider>
+            </MuiThemeProvider>
         </ApolloProvider>
     </BrowserRouter>
 )

@@ -1,23 +1,22 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
 
+import MUTATIONS from '../../../database/mutations'
+import STRING_TABLE from '../../../stringTable'
+
 import { withStyles } from '@material-ui/core/styles'
 import { CssBaseline, Paper } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
 
-import MUTATIONS from '../../database/mutations'
-import STRING_TABLE from '../../stringTable'
-
-import Loading from './common/loading'
-import Icon from './common/icon'
-import Heading from './common/heading'
-import Message from './common/message'
-import Form from './common/form'
-import Error from './common/error'
-import EmailFormControl from './formControls/emailFormControl'
-import Submit from './common/submit'
-import Navigation from './common/navigation'
-import Link from './common/link'
+import Loading from '../common/loading'
+import Icon from '../common/icon'
+import Heading from '../common/heading'
+import Form from '../common/form'
+import Error from '../common/error'
+import EmailFormControl from '../formControls/emailFormControl'
+import Submit from '../common/submit'
+import Navigation from '../common/navigation'
+import Link from '../common/link'
 
 const styles = theme => ({
     main: {
@@ -40,34 +39,32 @@ const styles = theme => ({
     },
 })
 
-const ForgotPassword = props => {
-    const { classes, email, setEmail, showSignInPage } = props
+const SendEmailVerification = props => {
+    const { classes, email, showSignInPage, showEmailVerificationSentPage } = props
     const [isEmailEntered, setIsEmailEntered] = useState('true')
     const [errorMessage, setErrorMessage] = useState('')
 
     return (
         <Mutation
-            mutation={MUTATIONS.SEND_FORGOT_PASSWORD_EMAIL}
+            mutation={MUTATIONS.SEND_EMAIL_VERIFICATION_EMAIL}
             onError={err => {
-                setErrorMessage(STRING_TABLE.FORMS.ERRORS.SUBMIT)
+                setErrorMessage(unknownError)
             }}
             onCompleted={data => {
-                if (data.forgotPasswordEmailSent) {
-                    setErrorMessage('')
-                    // TODO redirect to 'email sent' page
+                if (data.sendEmailVerificationEmail) {
+                    showEmailVerificationSentPage()
                 } else {
-                    setErrorMessage(STRING_TABLE.FORMS.ERRORS.SUBMIT)
+                    setErrorMessage(unknownError)
                 }
             }}
         >
-            {(sendResetEmail, { loading }) => (
+            {(sendEmailVerificationEmail, { loading }) => (
                 <main className={classes.main}>
                     <CssBaseline />
                     <Paper className={classes.paper}>
                         <Loading isVisible={loading} />
                         <Icon icon={<LockIcon />} />
-                        <Heading text={STRING_TABLE.PAGES.FORGOT_PASSWORD.HEADING} />
-                        <Message text={STRING_TABLE.PAGES.FORGOT_PASSWORD.MESSAGE} />
+                        <Heading text={STRING_TABLE.PAGES.EMAIL_VERIFICATION.HEADING} />
                         <Form>
                             <Error text={errorMessage} isVisible={errorMessage !== ''} />
                             <EmailFormControl
@@ -83,11 +80,11 @@ const ForgotPassword = props => {
                             <Error text={STRING_TABLE.FORMS.FIELDS.EMAIL.EMPTY_FIELD} isVisible={!isEmailEntered} />
                             <Submit
                                 isDisabled={loading}
-                                text={loading ? 'Sending' : 'Send reset email'}
+                                text={loading ? 'Sending' : 'Send email'}
                                 handleOnClick={() => {
                                     if (email.length > 0) {
                                         setErrorMessage('')
-                                        sendResetEmail({
+                                        sendEmailVerificationEmail({
                                             variables: { email },
                                         })
                                     } else {
@@ -97,12 +94,11 @@ const ForgotPassword = props => {
                             />
                         </Form>
                         <Navigation
-                            doubleLayout
                             firstLink={
                                 <Link
                                     isDisabled={loading}
                                     handleOnClick={showSignInPage}
-                                    text={STRING_TABLE.PAGES.FORGOT_PASSWORD.LINKS.SIGN_IN}
+                                    text={STRING_TABLE.PAGES.EMAIL_VERIFICATION.LINKS.SIGN_IN}
                                 />
                             }
                         />
@@ -113,4 +109,4 @@ const ForgotPassword = props => {
     )
 }
 
-export default withStyles(styles)(ForgotPassword)
+export default withStyles(styles)(SendEmailVerification)
