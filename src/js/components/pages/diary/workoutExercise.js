@@ -1,5 +1,4 @@
-import React from 'react'
-
+import React, { useState } from 'react'
 import {
     Typography,
     IconButton,
@@ -11,76 +10,100 @@ import {
     ExpansionPanel,
     ExpansionPanelSummary,
     ExpansionPanelDetails,
+    withStyles,
+    Grid,
 } from '@material-ui/core'
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import ExpandLessIcon from '@material-ui/icons/ExpandLess'
 
-export default class extends React.Component {
-    state = {
-        expanded: false,
-    }
+const styles = theme => ({
+    summaryTextMain: {
+        display: 'inline-block',
+        padding: `${theme.spacing.unit}px ${theme.spacing.unit * 2}px ${theme.spacing.unit}px`,
+    },
+    expansionPanelSummaryRoot: {
+        padding: '0',
+    },
+    expansionPanelSummaryContent: {
+        margin: '0',
+    },
+    expansionPanelSummaryExpanded: {
+        margin: '0',
+        padding: '0',
+    },
+})
 
-    toggleExpandPanel = () => {
-        this.setState(prevState => ({
-            expanded: !prevState.expanded,
-        }))
-    }
+const WorkoutExercise = props => {
+    const { classes, workoutExercise } = props
+    const [isExpanded, setIsExpanded] = useState(false)
 
-    getExpandIcon = () => {
-        return this.state.expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />
-    }
-
-    getSetsDisplay = () => {
-        return this.props.exercise.sets.map((s, i) => {
-            return (
-                <TableRow key={i}>
-                    <TableCell>{i + 1}</TableCell>
-                    <TableCell>{s.reps}</TableCell>
-                    <TableCell>{s.weightInKg}</TableCell>
-                </TableRow>
-            )
-        })
-    }
-
-    render = () => {
-        const expandIcon = this.getExpandIcon()
-        const sets = this.getSetsDisplay()
-        return (
-            <ExpansionPanel expanded={this.state.expanded}>
-                <ExpansionPanelSummary onClick={e => e.stopPropagation()}>
-                    <Typography
-                        variant="body1"
-                        style={{ display: 'inline-block' }}
-                    >
-                        {this.props.exercise.name}
-                    </Typography>
-                    <Typography
-                        variant="body1"
-                        style={{ display: 'inline-block' }}
-                    >
-                        {this.props.exercise.sets.length} sets
-                    </Typography>
-                    <IconButton
-                        onClick={this.toggleExpandPanel}
-                        aria-label="Expand"
-                        style={{ paddingRight: '12px' }}
-                    >
-                        {expandIcon}
-                    </IconButton>
-                </ExpansionPanelSummary>
-                <ExpansionPanelDetails>
-                    <Table>
-                        <TableHead>
-                            <TableRow>
-                                <TableCell>Set</TableCell>
-                                <TableCell>Reps</TableCell>
-                                <TableCell>Weight (kg)</TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>{sets}</TableBody>
-                    </Table>
-                </ExpansionPanelDetails>
-            </ExpansionPanel>
-        )
-    }
+    return (
+        <ExpansionPanel expanded={isExpanded}>
+            <ExpansionPanelSummary
+                onClick={e => e.stopPropagation()}
+                classes={{
+                    root: classes.expansionPanelSummaryRoot,
+                    content: classes.expansionPanelSummaryContent,
+                    expanded: classes.expansionPanelSummaryExpanded,
+                }}
+            >
+                <Grid container justify="space-between">
+                    <Grid item>
+                        <Typography variant="body1" className={classes.summaryTextMain}>
+                            {workoutExercise.name}
+                        </Typography>
+                        <Typography variant="body1" className={classes.summaryTextMain}>
+                            {workoutExercise.sets.length} sets
+                        </Typography>
+                        <Typography variant="body1" className={classes.summaryTextMain}>
+                            {8}
+                        </Typography>
+                    </Grid>
+                    <Grid item>
+                        {isExpanded ? (
+                            <IconButton
+                                onClick={() => setIsExpanded(false)}
+                                aria-label="Expand"
+                                className={classes.expandButton}
+                            >
+                                <ExpandLessIcon />
+                            </IconButton>
+                        ) : (
+                            <IconButton
+                                onClick={() => setIsExpanded(true)}
+                                aria-label="Expand"
+                                className={classes.expandButton}
+                            >
+                                <ExpandMoreIcon />
+                            </IconButton>
+                        )}
+                    </Grid>
+                </Grid>
+            </ExpansionPanelSummary>
+            <ExpansionPanelDetails>
+                <Table>
+                    <TableHead>
+                        <TableRow>
+                            <TableCell>Set</TableCell>
+                            <TableCell>Reps</TableCell>
+                            <TableCell>Weight (kg)</TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {workoutExercise.sets.map((s, i) => {
+                            return (
+                                <TableRow key={i}>
+                                    <TableCell>{i + 1}</TableCell>
+                                    <TableCell>{s.reps}</TableCell>
+                                    <TableCell>{s.weight}</TableCell>
+                                </TableRow>
+                            )
+                        })}
+                    </TableBody>
+                </Table>
+            </ExpansionPanelDetails>
+        </ExpansionPanel>
+    )
 }
+
+export default withStyles(styles)(WorkoutExercise)

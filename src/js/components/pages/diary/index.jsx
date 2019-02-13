@@ -9,6 +9,61 @@ import Sidebar from '../common/sidebar'
 import { getRelativeDate } from '../../../utils/util'
 import DayNavigator from './dayNavigator'
 import DiaryWorkout from './diaryWorkout'
+import WorkoutExercise from './workoutExercise'
+
+const testData = [
+    {
+        name: 'Exercise 1',
+        sets: [
+            {
+                reps: 8,
+                weight: 60,
+            },
+            {
+                reps: 8,
+                weight: 60,
+            },
+            {
+                reps: 8,
+                weight: 60,
+            },
+        ],
+    },
+    {
+        name: 'Exercise 2',
+        sets: [
+            {
+                reps: 8,
+                weight: 60,
+            },
+            {
+                reps: 8,
+                weight: 60,
+            },
+            {
+                reps: 8,
+                weight: 60,
+            },
+        ],
+    },
+    {
+        name: 'Exercise 3',
+        sets: [
+            {
+                reps: 8,
+                weight: 60,
+            },
+            {
+                reps: 8,
+                weight: 60,
+            },
+            {
+                reps: 8,
+                weight: 60,
+            },
+        ],
+    },
+]
 
 const styles = theme => ({
     root: {
@@ -26,27 +81,6 @@ const DiaryPage = props => {
     // const [dateShown, setDateShown] = useState(currentDate)
     const [entry, setEntry] = useState(null)
 
-    // decrementDateShown = () => {
-    //     this.changeDateShown(-1)
-    // }
-
-    // incrementDateShown = () => {
-    //     this.changeDateShown(1)
-    // }
-
-    // changeDateShown = increment => {
-    //     // TODO: create verbose from entry and set to state
-    //     setDateShown(getRelativeDate(dateShown, increment))
-    //     // TODO: set entry
-    // }
-
-    // getWorkoutsJsx = () => {
-    //     const entry = this.state.entry
-    //     if (entry === undefined) return undefined
-
-    //     return entry.workouts.map((w, i) => <DiaryWorkout key={i} workout={w} onEdit={this.onEditWorkout} />)
-    // }
-
     return (
         <div className={classes.root}>
             <CssBaseline />
@@ -55,6 +89,9 @@ const DiaryPage = props => {
             <main className={classes.main}>
                 <div className={classes.topBarSpacer} />
                 <DayNavigator />
+                {testData.map((ex, i) => (
+                    <WorkoutExercise key={i} workoutExercise={ex} />
+                ))}
             </main>
         </div>
     )
