@@ -1,14 +1,26 @@
 import React, { useState } from 'react'
-import { Route, Switch, Redirect } from 'react-router-dom'
 
-import ROUTES from '../../routes'
+import { StoreConsumer } from '../../store/index'
 
 import DashboardPage from './dashboard/index'
+import DiaryPage from './diary/index'
 
 const PagesContainer = props => {
-    const { signUserIn, isUserAuthenticated } = props
+    const { page } = props
 
-    return <Switch />
+    if (page === 'dashboard') {
+        return <DashboardPage />
+    }
+
+    if (page === 'diary') {
+        return (
+            <StoreConsumer>
+                <DiaryPage />
+            </StoreConsumer>
+        )
+    }
+
+    return <DashboardPage />
 }
 
 export default PagesContainer

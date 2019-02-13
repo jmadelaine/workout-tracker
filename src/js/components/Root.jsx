@@ -3,7 +3,8 @@ import { Route, Switch, Redirect } from 'react-router-dom'
 
 import ROUTES from '../routes'
 
-import CredentailsContainer from './credentials/container'
+import AuthContainer from './auth/container'
+import PagesContainer from './pages/container'
 
 const Root = props => {
     const { store } = props
@@ -13,42 +14,36 @@ const Root = props => {
         <Switch>
             <Route
                 path="/signin"
-                render={() =>
-                    isUserAuthenticated ? (
-                        <Redirect to={ROUTES.DASHBOARD} />
-                    ) : (
-                        <CredentailsContainer isUserAuthenticated={isUserAuthenticated} page="signIn" />
-                    )
-                }
+                render={() => (isUserAuthenticated ? <Redirect to={ROUTES.ROOT} /> : <AuthContainer page="signIn" />)}
             />
             <Route
                 path="/signup"
-                render={() =>
-                    isUserAuthenticated ? (
-                        <Redirect to={ROUTES.DASHBOARD} />
-                    ) : (
-                        <CredentailsContainer isUserAuthenticated={isUserAuthenticated} page="signUp" />
-                    )
-                }
+                render={() => (isUserAuthenticated ? <Redirect to={ROUTES.ROOT} /> : <AuthContainer page="signUp" />)}
             />
             <Route
                 path="/resetpassword"
                 render={() =>
-                    isUserAuthenticated ? (
-                        <Redirect to={ROUTES.DASHBOARD} />
-                    ) : (
-                        <CredentailsContainer isUserAuthenticated={isUserAuthenticated} page="resetPassword" />
-                    )
+                    isUserAuthenticated ? <Redirect to={ROUTES.ROOT} /> : <AuthContainer page="resetPassword" />
                 }
             />
             <Route
                 exact
                 path="/"
-                render={() => (isUserAuthenticated ? <DashboardPage /> : <Redirect to={ROUTES.SIGN_IN} />)}
+                render={() =>
+                    isUserAuthenticated ? <PagesContainer page="diary" /> : <Redirect to={ROUTES.SIGN_IN} />
+                }
             />
             <Route
                 path="/dashboard"
-                render={() => (isUserAuthenticated ? <DashboardPage /> : <Redirect to={ROUTES.SIGN_IN} />)}
+                render={() =>
+                    isUserAuthenticated ? <PagesContainer page="dashboard" /> : <Redirect to={ROUTES.SIGN_IN} />
+                }
+            />
+            <Route
+                path="/diary"
+                render={() =>
+                    isUserAuthenticated ? <PagesContainer page="diary" /> : <Redirect to={ROUTES.SIGN_IN} />
+                }
             />
         </Switch>
     )

@@ -9,7 +9,7 @@ import SendEmailVerificationPage from './pages/emailVerification'
 import EmailVerifiedPage from './pages/emailVerified'
 import EmailNotVerifiedPage from './pages/emailNotVerified'
 
-const CredentailsContainer = props => {
+const AuthContainer = props => {
     const { page } = props
     const [email, setEmail] = useState('')
     const [username, setUsername] = useState('')
@@ -79,4 +79,4 @@ const CredentailsContainer = props => {
     )
 }
 
-export default CredentailsContainer
+export default AuthContainer
