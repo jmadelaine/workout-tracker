@@ -1,7 +1,6 @@
 import React, { Component } from 'react'
 import { connect } from 'react-redux'
-import { withStyles } from '@material-ui/core/styles'
-import { Paper, MenuItem, Typography, TextField } from '@material-ui/core'
+import { Paper, MenuItem, TextField, withStyles } from '@material-ui/core'
 import InfoIcon from '@material-ui/icons/Info'
 import AutoSuggest from 'react-autosuggest'
 
@@ -88,9 +87,7 @@ class ExerciseSearchTextField extends Component {
         const inputLength = inputValue.length
         return inputLength === 0
             ? this.props.exercises
-            : this.props.exercises.filter(e =>
-                  e.name.toLowerCase().includes(inputValue)
-              )
+            : this.props.exercises.filter(e => e.name.toLowerCase().includes(inputValue))
     }
 
     // TODO: Figure out how to show all suggestions when field is focused and empty

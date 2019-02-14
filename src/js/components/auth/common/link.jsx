@@ -1,7 +1,6 @@
 import React from 'react'
 import { Link as RouterLink } from 'react-router-dom'
-import { Link as MaterialLink } from '@material-ui/core'
-import { withStyles } from '@material-ui/core/styles'
+import { Link as MaterialLink, withStyles } from '@material-ui/core'
 
 const styles = theme => ({
     link: {

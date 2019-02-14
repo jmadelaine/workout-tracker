@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
 
-import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Paper } from '@material-ui/core'
+import { CssBaseline, Paper, withStyles } from '@material-ui/core'
 import PersonIcon from '@material-ui/icons/Person'
 
 import MUTATIONS from '../../../database/mutations'

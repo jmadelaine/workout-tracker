@@ -1,6 +1,5 @@
 import React, { useState, Fragment } from 'react'
 
-import { withStyles } from '@material-ui/core/styles'
 import {
     CssBaseline,
     AppBar,
@@ -12,6 +11,7 @@ import {
     ListItem,
     ListItemText,
     ListItemIcon,
+    withStyles,
 } from '@material-ui/core'
 import MenuIcon from '@material-ui/icons/Menu'
 

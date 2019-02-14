@@ -4,8 +4,7 @@ import { Mutation } from 'react-apollo'
 import MUTATIONS from '../../../database/mutations'
 import STRING_TABLE from '../../../stringTable'
 
-import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Paper } from '@material-ui/core'
+import { CssBaseline, Paper, withStyles } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
 
 import Loading from '../common/loading'

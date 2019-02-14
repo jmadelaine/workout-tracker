@@ -3,8 +3,7 @@ import { Query, Mutation } from 'react-apollo'
 import { withRouter, Redirect } from 'react-router-dom'
 import queryString from 'query-string'
 
-import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Paper } from '@material-ui/core'
+import { CssBaseline, Paper, withStyles } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
 
 import QUERIES from '../../../database/queries'

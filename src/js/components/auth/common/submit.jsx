@@ -1,6 +1,5 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
-import { Button } from '@material-ui/core'
+import { Button, withStyles } from '@material-ui/core'
 
 const styles = theme => ({
     submit: {

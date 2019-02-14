@@ -1,7 +1,5 @@
 import React from 'react'
-
-import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Paper } from '@material-ui/core'
+import { CssBaseline, Paper, withStyles } from '@material-ui/core'
 import VerifiedUserIcon from '@material-ui/icons/VerifiedUser'
 
 import STRING_TABLE from '../../../stringTable'

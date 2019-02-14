@@ -1,6 +1,5 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
-import { Avatar } from '@material-ui/core'
+import { Avatar, withStyles } from '@material-ui/core'
 
 const styles = theme => ({
     avatar: {

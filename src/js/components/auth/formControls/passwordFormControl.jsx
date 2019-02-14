@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
-import { FormControl, Input, InputLabel, InputAdornment } from '@material-ui/core'
+import { FormControl, Input, InputLabel, InputAdornment, withStyles } from '@material-ui/core'
 import VisibilityIcon from '@material-ui/icons/Visibility'
 import VisibilityOffIcon from '@material-ui/icons/VisibilityOff'
-import { withStyles } from '@material-ui/core/styles'
 
 const styles = theme => ({
     eye: {
@@ -27,9 +26,17 @@ const PasswordFormControl = props => {
                 endAdornment={
                     <InputAdornment position="end">
                         {isPasswordVisible ? (
-                            <VisibilityOffIcon color={isError ? 'error' : 'primary'} onClick={() => setIsPasswordVisible(false)} className={classes.eye} />
+                            <VisibilityOffIcon
+                                color={isError ? 'error' : 'primary'}
+                                onClick={() => setIsPasswordVisible(false)}
+                                className={classes.eye}
+                            />
                         ) : (
-                            <VisibilityIcon color={isError ? 'error' : 'primary'} onClick={() => setIsPasswordVisible(true)} className={classes.eye} />
+                            <VisibilityIcon
+                                color={isError ? 'error' : 'primary'}
+                                onClick={() => setIsPasswordVisible(true)}
+                                className={classes.eye}
+                            />
                         )}
                     </InputAdornment>
                 }

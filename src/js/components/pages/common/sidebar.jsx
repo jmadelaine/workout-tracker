@@ -1,6 +1,5 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
-import { Drawer, List, ListItem, ListItemText, ListItemIcon } from '@material-ui/core'
+import { Drawer, List, ListItem, ListItemText, ListItemIcon, withStyles } from '@material-ui/core'
 import MenuIcon from '@material-ui/icons/Menu'
 
 const drawerWidth = 240

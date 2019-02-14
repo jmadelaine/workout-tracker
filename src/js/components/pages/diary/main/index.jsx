@@ -1,15 +1,13 @@
 import React, { useState } from 'react'
 
-import { withStyles } from '@material-ui/core/styles'
-import { CssBaseline, Fab, IconButton } from '@material-ui/core'
+import { CssBaseline, Fab, IconButton, withStyles } from '@material-ui/core'
 import ArrowBackIcon from '@material-ui/icons/ArrowBack'
 import AddIcon from '@material-ui/icons/Add'
-import CreateIcon from '@material-ui/icons/Create'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
 
-import TopBar from '../common/topBar'
+import TopBar from '../../common/topBar'
 
-import { getRelativeDate } from '../../../utils/util'
+import { getRelativeDate } from '../../../../utils/util'
 import DayNavigator from './dayNavigator'
 import WorkoutExercise from './workoutExercise'
 

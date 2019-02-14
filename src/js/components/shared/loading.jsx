@@ -1,7 +1,6 @@
-import React, { Fragment } from 'react'
+import React from 'react'
 
-import { withStyles } from '@material-ui/core/styles'
-import { CircularProgress, Grid } from '@material-ui/core'
+import { CircularProgress, withStyles } from '@material-ui/core'
 
 const styles = theme => ({
     container: {

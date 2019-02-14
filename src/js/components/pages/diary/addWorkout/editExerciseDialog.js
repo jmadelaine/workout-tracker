@@ -3,7 +3,7 @@ import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import * as exercisesActions from '../../../redux/actions/exercisesActions'
 
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@material-ui/core'
 
 import {
     Paper,
@@ -120,9 +120,7 @@ class EditExerciseDialog extends React.Component {
         const inputLength = inputValue.length
         return inputLength === 0
             ? this.props.exercises
-            : this.props.exercises.filter(e =>
-                  e.name.toLowerCase().includes(inputValue)
-              )
+            : this.props.exercises.filter(e => e.name.toLowerCase().includes(inputValue))
     }
 
     // TODO: Figure out how to show all suggestions when field is focused and empty
@@ -178,12 +176,8 @@ class EditExerciseDialog extends React.Component {
                 <AutoSuggest
                     renderInputComponent={this.renderInputComponent}
                     suggestions={this.state.exerciseSuggestions}
-                    onSuggestionsFetchRequested={
-                        this.onSuggestionsFetchRequested
-                    }
-                    onSuggestionsClearRequested={
-                        this.onSuggestionsClearRequested
-                    }
+                    onSuggestionsFetchRequested={this.onSuggestionsFetchRequested}
+                    onSuggestionsClearRequested={this.onSuggestionsClearRequested}
                     getSuggestionValue={this.getValueFromSuggestion}
                     renderSuggestion={this.renderSuggestion}
                     inputProps={{
@@ -194,8 +188,7 @@ class EditExerciseDialog extends React.Component {
                     }}
                     theme={{
                         container: classes.container,
-                        suggestionsContainerOpen:
-                            classes.suggestionsContainerOpen,
+                        suggestionsContainerOpen: classes.suggestionsContainerOpen,
                         suggestionsList: classes.suggestionsList,
                         suggestion: classes.suggestion,
                     }}
@@ -207,16 +200,13 @@ class EditExerciseDialog extends React.Component {
                 />
                 <div
                     style={{
-                        display: this.state.showNewExerciseHint
-                            ? 'block'
-                            : 'none',
+                        display: this.state.showNewExerciseHint ? 'block' : 'none',
                     }}
                 >
                     <InfoIcon />
                     <Typography variant="caption">
-                        You haven't done this exercise before. A new exercise
-                        entry will be created so you can track your progress.
-                        You can manage exercises in the Exercises section.
+                        You haven't done this exercise before. A new exercise entry will be created so you can track
+                        your progress. You can manage exercises in the Exercises section.
                     </Typography>
                 </div>
                 <Table>
@@ -234,22 +224,13 @@ class EditExerciseDialog extends React.Component {
                                 <TableRow key={i}>
                                     <TableCell>{i + 1}</TableCell>
                                     <TableCell>
-                                        <TextField
-                                            value={s.reps}
-                                            onChange={this.onChangeSetReps}
-                                        />
+                                        <TextField value={s.reps} onChange={this.onChangeSetReps} />
                                     </TableCell>
                                     <TableCell>
-                                        <TextField
-                                            value={s.weightInKg}
-                                            onChange={this.onChangeSetWeight}
-                                        />
+                                        <TextField value={s.weightInKg} onChange={this.onChangeSetWeight} />
                                     </TableCell>
                                     <TableCell>
-                                        <IconButton
-                                            onClick={this.onDeleteSet}
-                                            aria-label="Delete"
-                                        >
+                                        <IconButton onClick={this.onDeleteSet} aria-label="Delete">
                                             <DeleteIcon />
                                         </IconButton>
                                     </TableCell>
