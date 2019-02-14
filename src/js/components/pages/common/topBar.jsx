@@ -8,19 +8,21 @@ const styles = theme => ({
     },
     heading: {
         flexGrow: 1,
+        padding: `0 ${theme.spacing.unit * 2}px`,
     },
 })
 
 const TopBar = props => {
-    const { classes, heading } = props
+    const { classes, heading, leftButton, children } = props
 
     return (
         <AppBar position="fixed" className={classes.appBar}>
             <Toolbar>
+                {leftButton}
                 <Typography variant="h6" color="inherit" className={classes.heading} noWrap>
                     {heading}
                 </Typography>
-                <Button color="inherit">Sign out</Button>
+                <div>{children}</div>
             </Toolbar>
         </AppBar>
     )

@@ -1,6 +1,6 @@
 import React from 'react'
 import { withStyles } from '@material-ui/core/styles'
-import { Typography, Grid, IconButton, Paper } from '@material-ui/core'
+import { Typography, Grid, Paper, Button } from '@material-ui/core'
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft'
 import ChevronRightIcon from '@material-ui/icons/ChevronRight'
 
@@ -10,9 +10,13 @@ const styles = theme => ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
     },
-    text: {},
+    text: {
+        lineHeight: `${theme.spacing.unit * 5}px`,
+    },
+    button: {
+        padding: `${theme.spacing.unit}px ${theme.spacing.unit * 3.5}px`,
+    },
 })
 
 const DayNavigator = props => {
@@ -22,17 +26,19 @@ const DayNavigator = props => {
         <Paper className={classes.paper}>
             <Grid container justify="space-between">
                 <Grid item>
-                    <IconButton color="inherit">
-                        <ChevronLeftIcon />
-                    </IconButton>
+                    <Button className={classes.button}>
+                        <ChevronLeftIcon color="action" />
+                    </Button>
                 </Grid>
                 <Grid item>
-                    <Typography className={classes.text}>Today</Typography>
+                    <Typography variant="subtitle1" className={classes.text}>
+                        Today
+                    </Typography>
                 </Grid>
                 <Grid item>
-                    <IconButton color="inherit">
-                        <ChevronRightIcon />
-                    </IconButton>
+                    <Button className={classes.button}>
+                        <ChevronRightIcon color="action" />
+                    </Button>
                 </Grid>
             </Grid>
         </Paper>
