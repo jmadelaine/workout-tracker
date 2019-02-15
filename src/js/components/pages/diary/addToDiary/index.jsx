@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-import { CssBaseline, Fab, IconButton, withStyles, Tabs, Tab } from '@material-ui/core'
+import { CssBaseline, Fab, IconButton, withStyles, Tabs, Tab, Button } from '@material-ui/core'
 import ArrowBackIcon from '@material-ui/icons/ArrowBack'
 import AddIcon from '@material-ui/icons/Add'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
@@ -26,6 +26,9 @@ const styles = theme => ({
         position: 'fixed',
         left: `calc(50% - ${theme.spacing.unit * 3.5}px)`,
         bottom: `${theme.spacing.unit * 4}px`,
+    },
+    buttonContainer: {
+        position: 'fixed',
     },
 })
 
@@ -56,11 +59,6 @@ const AddToDiaryPage = props => {
                 </Tabs>
                 {currentTab === 0 && <AddWorkoutExercise />}
                 {/* {currentTab === 1 && <AddWorkout />} */}
-                <div className={classes.fabContainer}>
-                    <Fab color="primary" aria-label="Add" className={classes.fab}>
-                        <AddIcon />
-                    </Fab>
-                </div>
             </main>
         </div>
     )
