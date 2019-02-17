@@ -1,3 +1,5 @@
-const arr = ['a', 'b', 'c', 'd', 'e']
+const getMyDate = dateTimeMs => {
+    return new Date(dateTimeMs).toISOString()
+}
 
-console.log(arr.filter((item, index) => index !== 2))
+console.log(getMyDate(Date.now()))

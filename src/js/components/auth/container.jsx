@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Redirect } from 'react-router-dom'
 
 import SignInPage from './pages/signIn'
 import SignUpPage from './pages/signUp'
@@ -8,6 +9,9 @@ import EmailVerificationSentPage from './pages/emailVerificationSent'
 import SendEmailVerificationPage from './pages/emailVerification'
 import EmailVerifiedPage from './pages/emailVerified'
 import EmailNotVerifiedPage from './pages/emailNotVerified'
+
+import { StoreConsumer } from '../../store/index'
+import ROUTES from '../../routes'
 
 const AuthContainer = props => {
     const { page } = props
@@ -29,7 +33,7 @@ const AuthContainer = props => {
         return (
             <EmailVerificationSentPage
                 email={email}
-                showSignInPage={() => setSubPage('')}
+                showSignInPage={() => <Redirect to={ROUTES.SIGN_IN} />}
                 showEmailVerificationPage={() => setSubPage('sendEmailVerification')}
             />
         )
@@ -70,12 +74,14 @@ const AuthContainer = props => {
     }
 
     return (
-        <SignInPage
-            email={email}
-            setEmail={setEmail}
-            showForgotPasswordPage={() => setSubPage('forgotPassword')}
-            showEmailNotVerifiedPage={() => setSubPage('emailNotVerified')}
-        />
+        <StoreConsumer>
+            <SignInPage
+                email={email}
+                setEmail={setEmail}
+                showForgotPasswordPage={() => setSubPage('forgotPassword')}
+                showEmailNotVerifiedPage={() => setSubPage('emailNotVerified')}
+            />
+        </StoreConsumer>
     )
 }
 

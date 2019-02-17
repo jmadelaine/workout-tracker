@@ -62,7 +62,7 @@ const WorkoutExercise = props => {
     const [isExpanded, setIsExpanded] = useState(false)
     const [menuAnchorEl, setMenuAnchorEl] = useState(null)
 
-    const workoutReps = workoutExercise.sets.map(s => s.reps).sort()
+    const workoutReps = workoutExercise.workSets.map(s => s.reps).sort()
     const repsString =
         workoutReps.length > 0
             ? workoutReps.length > 1 && workoutReps[0] !== workoutReps[workoutReps.length - 1]
@@ -84,7 +84,7 @@ const WorkoutExercise = props => {
                                 </Grid>
                                 <Grid item className={classes.stretchSets}>
                                     <Typography noWrap variant="body1" className={classes.summaryTextMain}>
-                                        {`${workoutExercise.sets.length} x ${repsString}`}
+                                        {`${workoutExercise.workSets.length} x ${repsString}`}
                                     </Typography>
                                 </Grid>
                             </Grid>
@@ -131,7 +131,7 @@ const WorkoutExercise = props => {
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
-                                    {workoutExercise.sets.map((s, i) => {
+                                    {workoutExercise.workSets.map((s, i) => {
                                         return (
                                             <TableRow key={i}>
                                                 <TableCell>{i + 1}</TableCell>

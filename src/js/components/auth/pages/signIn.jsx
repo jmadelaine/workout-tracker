@@ -41,7 +41,8 @@ const styles = theme => ({
 })
 
 const SignIn = props => {
-    const { classes, email, setEmail, showForgotPasswordPage, showEmailNotVerifiedPage } = props
+    const { classes, store, email, setEmail, showForgotPasswordPage, showEmailNotVerifiedPage } = props
+    const { setIsUserAuthenticated } = store
     const [password, setPassword] = useState('')
     const [isPasswordEntered, setIsPasswordEntered] = useState('true')
     const [isEmailEntered, setIsEmailEntered] = useState('true')
@@ -67,8 +68,7 @@ const SignIn = props => {
             onCompleted={data => {
                 if (data.signIn) {
                     setErrorMessage('')
-                    alert('signed in!!!')
-                    // TODO: go to dashboard
+                    setIsUserAuthenticated(true)
                 } else {
                     setErrorMessage('unknown')
                 }

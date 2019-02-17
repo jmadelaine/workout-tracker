@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-import { CssBaseline, Fab, IconButton, withStyles, Tabs, Tab, Button } from '@material-ui/core'
+import { CssBaseline, Fab, IconButton, withStyles, Tabs, Tab, Button, Paper } from '@material-ui/core'
 import ArrowBackIcon from '@material-ui/icons/ArrowBack'
 import AddIcon from '@material-ui/icons/Add'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
@@ -18,6 +18,14 @@ const styles = theme => ({
         maxWidth: '100%',
     },
     topBarSpacer: theme.mixins.toolbar,
+    tabIndicator: {
+        backgroundColor: theme.palette.primary.main,
+    },
+    tab: {
+        display: 'flex',
+        flex: '1 1 auto',
+        maxWidth: 'none',
+    },
     addButton: {
         width: `calc(100% - ${theme.spacing.unit * 2}px)`,
         margin: `${theme.spacing.unit}px`,
@@ -53,12 +61,20 @@ const AddToDiaryPage = props => {
             </TopBar>
             <main className={classes.main}>
                 <div className={classes.topBarSpacer} />
-                <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
-                    <Tab label="Exercise" />
-                    <Tab label="Workout" />
-                </Tabs>
-                {currentTab === 0 && <AddWorkoutExercise />}
-                {/* {currentTab === 1 && <AddWorkout />} */}
+                <Paper>
+                    <Tabs
+                        classes={{
+                            indicator: classes.tabIndicator,
+                        }}
+                        value={currentTab}
+                        onChange={(_, value) => setCurrentTab(value)}
+                    >
+                        <Tab className={classes.tab} label="Exercise" />
+                        <Tab className={classes.tab} label="Workout" />
+                    </Tabs>
+                    {currentTab === 0 && <AddWorkoutExercise />}
+                    {/* {currentTab === 1 && <AddWorkout />} */}
+                </Paper>
             </main>
         </div>
     )

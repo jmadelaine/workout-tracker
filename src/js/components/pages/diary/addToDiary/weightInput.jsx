@@ -2,16 +2,24 @@ import React from 'react'
 
 import { FormControl, Input, withStyles } from '@material-ui/core'
 
-const styles = theme => ({})
-
-// TODO text align center
+const styles = theme => ({
+    input: {
+        textAlign: 'center',
+    },
+})
 
 const WeightInput = props => {
-    const { classes, id, weight, setWeight } = props
+    const { classes, weight, setWeight } = props
 
     return (
         <FormControl error={false} margin="normal" fullWidth>
-            <Input value={weight} onChange={setWeight} />
+            <Input
+                classes={{
+                    input: classes.input,
+                }}
+                value={weight}
+                onChange={setWeight}
+            />
         </FormControl>
     )
 }

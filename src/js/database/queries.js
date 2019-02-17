@@ -6,6 +6,18 @@ const QUERIES = {
             isPasswordResetTokenValid(passwordResetToken: $passwordResetToken)
         }
     `,
+    GET_USER_WORKOUT_EXERCISES: gql`
+        query WorkoutExercises($date: String!) {
+            workoutExercises(date: $date) {
+                id
+                name
+                workSets {
+                    reps
+                    weight
+                }
+            }
+        }
+    `,
 }
 
 export default QUERIES

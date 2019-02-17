@@ -1,15 +1,17 @@
 import React, { useState } from 'react'
 
-import { Paper, MenuItem, TextField, withStyles, Typography, Button, Grid } from '@material-ui/core'
+import { Paper, MenuItem, TextField, withStyles, Typography, Button, Grid, List, ListItem } from '@material-ui/core'
 
 import ExerciseSelect from './exerciseSelect'
 import RepsInput from './repsInput'
 import WeightInput from './weightInput'
 import WorkSetControl from './workSetControl'
+import WorkSetsTableHeader from './workSetsTableHeader'
 
 const styles = theme => ({
     root: {
         display: 'flex',
+        margin: `${theme.spacing.unit}px`,
     },
 })
 
@@ -34,11 +36,13 @@ const AddWorkoutExercise = props => {
                     </div>
                 </Grid>
                 <Grid item xs={12}>
-                    <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
-                    <WorkSetControl workSet={{ index: 1, reps: 8, weight: 90 }} />
-                    <WorkSetControl workSet={{ index: 2, reps: 8, weight: 80 }} />
-                    <WorkSetControl workSet={{ index: 3, reps: 8, weight: 80 }} />
-                    <WorkSetControl workSet={{ index: 4, reps: 8, weight: 80 }} />
+                    <WorkSetsTableHeader />
+                    <List>
+                        <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
+                        <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
+                        <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
+                        <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
+                    </List>
                 </Grid>
             </Grid>
         </div>

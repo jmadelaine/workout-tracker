@@ -9,7 +9,7 @@ import { Subscription } from 'react-apollo'
 
 const PagesContainer = props => {
     const { page } = props
-    const [subPage, setSubPage] = useState('addToDiary')
+    const [subPage, setSubPage] = useState('')
 
     if (subPage === 'addToDiary') {
         return <AddToDiaryPage showDiaryPage={() => setSubPage('')} />

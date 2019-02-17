@@ -1,5 +1,5 @@
 import React, { createContext, useState, cloneElement, Children } from 'react'
-import { getCurrentDateString } from '../utils/util'
+import { getCurrentDateString } from '../utils/dateHelpers'
 
 const StoreContext = createContext({})
 
@@ -7,7 +7,7 @@ export const StoreProvider = props => {
     const { children } = props
 
     // Define store state
-    const [isUserAuthenticated, setIsUserAuthenticated] = useState(true)
+    const [isUserAuthenticated, setIsUserAuthenticated] = useState(false)
     const [currentDate, setCurrentDate] = useState(getCurrentDateString)
 
     return (
