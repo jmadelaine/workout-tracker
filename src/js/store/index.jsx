@@ -25,7 +25,10 @@ export const StoreProvider = props => {
     const [isUserAuthenticated, setIsUserAuthenticatedHook] = useState(getIsUserAuthenticatedFromLocalStorage)
     const [currentDate, setCurrentDate] = useState(getCurrentDateString)
 
+    console.log(`in store: ${isUserAuthenticated}`)
+
     const setIsUserAuthenticated = value => {
+        console.log(`value: ${value}`)
         setIsUserAuthenticatedToLocalStorage(value)
         setIsUserAuthenticatedHook(value)
     }

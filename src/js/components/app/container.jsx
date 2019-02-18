@@ -14,6 +14,7 @@ import QUERIES from '../../database/queries'
 const AppContainer = props => {
     const { store, page } = props
     const { isUserAuthenticated, setIsUserAuthenticated } = store
+    const [isAuthConfirmed, setIsAuthConfirmed] = useState(false)
     const [subPage, setSubPage] = useState('')
 
     if (!isUserAuthenticated) {
@@ -24,14 +25,22 @@ const AppContainer = props => {
         return (
             <Query query={QUERIES.IS_USER_AUTHENTICATED} fetchPolicy="no-cache">
                 {({ loading, data, error }) => {
-                    if (loading) {
-                        return <p>Loading...</p>
-                    }
-                    if (error) {
-                        setIsUserAuthenticated(false)
-                        return <Redirect to={ROUTES.SIGN_IN} />
-                    }
-                    if (data.isUserAuthenticated) {
+                    if (!isAuthConfirmed) {
+                        if (loading) {
+                            return <p>Loading...</p>
+                        }
+                        if (error) {
+                            setIsUserAuthenticated(false)
+                            return <Redirect to={ROUTES.SIGN_IN} />
+                        }
+                        if (data.isUserAuthenticated) {
+                            setIsAuthConfirmed(true)
+                            return <p>Loading...</p>
+                        } else {
+                            setIsUserAuthenticated(false)
+                            return <Redirect to={ROUTES.SIGN_IN} />
+                        }
+                    } else {
                         if (subPage === 'addToDiary') {
                             return <AddToDiaryPage showDiaryPage={() => setSubPage('')} />
                         }
@@ -48,9 +57,6 @@ const AppContainer = props => {
                             )
                         }
                         return <DashboardPage />
-                    } else {
-                        setIsUserAuthenticated(false)
-                        return <Redirect to={ROUTES.SIGN_IN} />
                     }
                 }}
             </Query>

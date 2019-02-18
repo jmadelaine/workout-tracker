@@ -70,7 +70,7 @@ const SignIn = props => {
                 if (data.signIn) {
                     setIsUserAuthenticated(true)
                 } else {
-                    setErrorMessage('unknown')
+                    setErrorMessage(STRING_TABLE.FORMS.ERRORS.SUBMIT)
                 }
             }}
         >
@@ -85,7 +85,7 @@ const SignIn = props => {
                             <Error text={errorMessage} isVisible={errorMessage !== ''} />
                             <EmailFormControl
                                 email={email}
-                                isError={!isEmailEntered || (errorMessage !== '' && errorMessage !== unknownError)}
+                                isError={!isEmailEntered || (errorMessage !== '' && errorMessage !== STRING_TABLE.FORMS.ERRORS.SUBMIT)}
                                 onValueChange={e => {
                                     if (e.target.value.length > 0) {
                                         setIsEmailEntered(true)
@@ -96,7 +96,7 @@ const SignIn = props => {
                             <Error text={STRING_TABLE.FORMS.FIELDS.EMAIL.EMPTY_FIELD} isVisible={!isEmailEntered} />
                             <PasswordFormControl
                                 password={password}
-                                isError={!isPasswordEntered || (errorMessage !== '' && errorMessage !== unknownError)}
+                                isError={!isPasswordEntered || (errorMessage !== '' && errorMessage !== STRING_TABLE.FORMS.ERRORS.SUBMIT)}
                                 onValueChange={e => {
                                     if (e.target.value.length > 0) {
                                         setIsPasswordEntered(true)
