@@ -3,12 +3,32 @@ import { getCurrentDateString } from '../utils/dateHelpers'
 
 const StoreContext = createContext({})
 
+const getIsUserAuthenticatedFromLocalStorage = () => {
+    const localStorage = window.localStorage
+    if (Boolean(localStorage)) {
+        return localStorage.getItem('isUserAuthenticated') === 'true'
+    }
+    return false
+}
+
+const setIsUserAuthenticatedToLocalStorage = value => {
+    const localStorage = window.localStorage
+    if (Boolean(localStorage)) {
+        localStorage.setItem('isUserAuthenticated', Boolean(value))
+    }
+}
+
 export const StoreProvider = props => {
     const { children } = props
 
     // Define store state
-    const [isUserAuthenticated, setIsUserAuthenticated] = useState(false)
+    const [isUserAuthenticated, setIsUserAuthenticatedHook] = useState(getIsUserAuthenticatedFromLocalStorage)
     const [currentDate, setCurrentDate] = useState(getCurrentDateString)
+
+    const setIsUserAuthenticated = value => {
+        setIsUserAuthenticatedToLocalStorage(value)
+        setIsUserAuthenticatedHook(value)
+    }
 
     return (
         <StoreContext.Provider

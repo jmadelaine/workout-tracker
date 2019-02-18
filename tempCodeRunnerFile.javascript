@@ -1,5 +1,9 @@
-const getMyDate = dateTimeMs => {
-    return new Date(dateTimeMs).toISOString()
+const STRING_TABLE = {
+    TEXT: 'one'
 }
 
-console.log(getMyDate(Date.now()))
+Object.freeze(STRING_TABLE)
+
+STRING_TABLE.TEXT = 'two'
+
+console.log(STRING_TABLE.TEXT)

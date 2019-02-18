@@ -1,6 +1,11 @@
 import gql from 'graphql-tag'
 
 const QUERIES = {
+    IS_USER_AUTHENTICATED: gql`
+        query IsUserAuthenticated {
+            isUserAuthenticated
+        }
+    `,
     VALIDATE_PASSWORD_RESET_TOKEN: gql`
         query IsPasswordResetTokenValid($passwordResetToken: String!) {
             isPasswordResetTokenValid(passwordResetToken: $passwordResetToken)

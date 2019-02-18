@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
+import { Redirect } from 'react-router-dom'
 
 import { CssBaseline, Paper, withStyles } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
@@ -67,7 +68,6 @@ const SignIn = props => {
             }}
             onCompleted={data => {
                 if (data.signIn) {
-                    setErrorMessage('')
                     setIsUserAuthenticated(true)
                 } else {
                     setErrorMessage('unknown')

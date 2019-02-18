@@ -102,4 +102,7 @@ const STRING_TABLE = {
     },
 }
 
+// prevents values being changed
+Object.freeze(STRING_TABLE)
+
 export default STRING_TABLE
