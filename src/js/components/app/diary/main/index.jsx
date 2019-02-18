@@ -7,6 +7,7 @@ import AddIcon from '@material-ui/icons/Add'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
 
 import TopBar from '../../common/topBar'
+import Loading from '../../common/loading'
 
 import { getDateFromDayOffset } from '../../../../utils/dateHelpers'
 
@@ -85,7 +86,7 @@ const DiaryPage = props => {
                 >
                     {({ loading, data, error }) => {
                         if (loading) {
-                            return <p>Loading...</p>
+                            return <Loading />
                         }
                         if (error) {
                             return <p>error loading exercises...</p>

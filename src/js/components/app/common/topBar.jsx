@@ -1,5 +1,6 @@
 import React from 'react'
-import { AppBar, Toolbar, Typography, withStyles } from '@material-ui/core'
+import { withStyles, AppBar, Toolbar, Typography, IconButton } from '@material-ui/core'
+import PersonIcon from '@material-ui/icons/Person'
 
 const styles = theme => ({
     appBar: {

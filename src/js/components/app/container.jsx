@@ -1,15 +1,16 @@
 import React, { useState } from 'react'
 import { Redirect } from 'react-router-dom'
+import { Query } from 'react-apollo'
 
 import { StoreConsumer } from '../../store/index'
 
 import ROUTES from '../../routes'
+import QUERIES from '../../database/queries'
 
-import DashboardPage from './dashboard/index'
+import DashboardPage from './dashboard/main/index'
 import DiaryPage from './diary/main/index'
 import AddToDiaryPage from './diary/addToDiary/index'
-import { Query } from 'react-apollo'
-import QUERIES from '../../database/queries'
+import Loading from './common/loading'
 
 const AppContainer = props => {
     const { store, page } = props
@@ -27,7 +28,7 @@ const AppContainer = props => {
                 {({ loading, data, error }) => {
                     if (!isAuthConfirmed) {
                         if (loading) {
-                            return <p>Loading...</p>
+                            return <Loading />
                         }
                         if (error) {
                             setIsUserAuthenticated(false)
@@ -35,7 +36,7 @@ const AppContainer = props => {
                         }
                         if (data.isUserAuthenticated) {
                             setIsAuthConfirmed(true)
-                            return <p>Loading...</p>
+                            return <Loading />
                         } else {
                             setIsUserAuthenticated(false)
                             return <Redirect to={ROUTES.SIGN_IN} />
@@ -46,7 +47,11 @@ const AppContainer = props => {
                         }
 
                         if (page === 'dashboard') {
-                            return <DashboardPage />
+                            return (
+                                <StoreConsumer>
+                                    <DashboardPage />
+                                </StoreConsumer>
+                            )
                         }
 
                         if (page === 'diary') {
