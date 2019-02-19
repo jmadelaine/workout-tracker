@@ -13,64 +13,104 @@ import EmailNotVerifiedPage from './pages/emailNotVerified'
 import { StoreConsumer } from '../../store/index'
 import ROUTES from '../../routes'
 
+const SUB_ROUTES = {
+    FORGOT_PASSWORD: '/forgotpassword',
+    EMAIL_NOT_VERIFIED: '/emailnotverified',
+    EMAIL_VERIFICATION: '/emailverification',
+    EMAIL_VERIFICATION_SENT: '/emailverificationsent',
+    EMAIL_VERIFIED: '/emailverified',
+}
+
 const AuthContainer = props => {
-    const { page } = props
+    const { store, route } = props
+    const { isUserAuthenticated } = store
+    const [currentPath, setCurrentPath] = useState(route)
     const [email, setEmail] = useState('')
     const [username, setUsername] = useState('')
-    const [subPage, setSubPage] = useState('')
 
-    if (subPage === 'sendEmailVerification') {
+    if (isUserAuthenticated) {
+        return <Redirect to={ROUTES.ROOT} />
+    }
+
+    if (currentPath === ROUTES.SIGN_IN) {
+        if (route !== ROUTES.SIGN_IN) {
+            return <Redirect to={ROUTES.SIGN_IN} />
+        }
+
         return (
-            <SendEmailVerificationPage
-                email={email}
-                showSignInPage={() => setSubPage('')}
-                showEmailVerificationSentPage={() => setSubPage('emailNotVerified')}
-            />
+            <StoreConsumer>
+                <SignInPage
+                    email={email}
+                    setEmail={setEmail}
+                    showSignUpPage={() => setCurrentPath(ROUTES.SIGN_UP)}
+                    showForgotPasswordPage={() => setCurrentPath(`${route}${SUB_ROUTES.FORGOT_PASSWORD}`)}
+                    showEmailNotVerifiedPage={() => setCurrentPath(`${route}${SUB_ROUTES.EMAIL_NOT_VERIFIED}`)}
+                />
+            </StoreConsumer>
         )
     }
 
-    if (subPage === 'emailVerificationSent') {
-        return (
-            <EmailVerificationSentPage
-                email={email}
-                showSignInPage={() => <Redirect to={ROUTES.SIGN_IN} />}
-                showEmailVerificationPage={() => setSubPage('sendEmailVerification')}
-            />
-        )
-    }
+    if (currentPath === ROUTES.SIGN_UP) {
+        if (route !== ROUTES.SIGN_UP) {
+            return <Redirect to={ROUTES.SIGN_UP} />
+        }
 
-    if (subPage === 'emailNotVerified') {
-        return (
-            <EmailNotVerifiedPage
-                showSignInPage={() => setSubPage('')}
-                showEmailVerificationPage={() => setSubPage('sendEmailVerification')}
-            />
-        )
-    }
-
-    if (subPage === 'emailVerified') {
-        return <EmailVerifiedPage showSignInPage={() => setSubPage('')} />
-    }
-
-    if (subPage === 'forgotPassword') {
-        return <ForgotPasswordPage email={email} setEmail={setEmail} showSignInPage={() => setSubPage('')} />
-    }
-
-    if (page === 'signUp') {
         return (
             <SignUpPage
-                signUserIn={() => false}
                 email={email}
                 setEmail={setEmail}
                 username={username}
                 setUsername={setUsername}
-                showEmailVerificationSent={() => setSubPage('emailVerificationSent')}
+                showSignInPage={() => setCurrentPath(ROUTES.SIGN_IN)}
+                showEmailVerificationSentPage={() => setCurrentPath(`${route}${SUB_ROUTES.EMAIL_VERIFICATION_SENT}`)}
             />
         )
     }
 
-    if (page === 'resetPassword') {
+    if (currentPath === ROUTES.RESET_PASSWORD) {
         return <ResetPasswordPage />
+    }
+
+    if (currentPath.endsWith(SUB_ROUTES.FORGOT_PASSWORD)) {
+        return (
+            <ForgotPasswordPage
+                email={email}
+                setEmail={setEmail}
+                showSignInPage={() => setCurrentPath(ROUTES.SIGN_IN)}
+            />
+        )
+    }
+
+    if (currentPath.endsWith(SUB_ROUTES.EMAIL_VERIFICATION)) {
+        return (
+            <SendEmailVerificationPage
+                email={email}
+                showSignInPage={() => setCurrentPath(ROUTES.SIGN_IN)}
+                showEmailVerificationSentPage={() => setCurrentPath(`${route}${SUB_ROUTES.EMAIL_VERIFICATION_SENT}`)}
+            />
+        )
+    }
+
+    if (currentPath.endsWith(SUB_ROUTES.EMAIL_VERIFICATION_SENT)) {
+        return (
+            <EmailVerificationSentPage
+                email={email}
+                showSignInPage={() => setCurrentPath(ROUTES.SIGN_IN)}
+                showEmailVerificationPage={() => setCurrentPath(`${route}${SUB_ROUTES.EMAIL_VERIFICATION}`)}
+            />
+        )
+    }
+
+    if (currentPath.endsWith(SUB_ROUTES.EMAIL_NOT_VERIFIED)) {
+        return (
+            <EmailNotVerifiedPage
+                showEmailVerificationPage={() => setCurrentPath(`${route}${SUB_ROUTES.EMAIL_VERIFICATION}`)}
+            />
+        )
+    }
+
+    if (currentPath.endsWith(SUB_ROUTES.EMAIL_VERIFIED)) {
+        return <EmailVerifiedPage />
     }
 
     return (
@@ -78,8 +118,9 @@ const AuthContainer = props => {
             <SignInPage
                 email={email}
                 setEmail={setEmail}
-                showForgotPasswordPage={() => setSubPage('forgotPassword')}
-                showEmailNotVerifiedPage={() => setSubPage('emailNotVerified')}
+                showSignUpPage={() => setCurrentPath(ROUTES.SIGN_UP)}
+                showForgotPasswordPage={() => setCurrentPath(`${route}${SUB_ROUTES.FORGOT_PASSWORD}`)}
+                showEmailNotVerifiedPage={() => setCurrentPath(`${route}${SUB_ROUTES.EMAIL_NOT_VERIFIED}`)}
             />
         </StoreConsumer>
     )

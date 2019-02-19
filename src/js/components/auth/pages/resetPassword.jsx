@@ -20,6 +20,7 @@ import Error from '../common/error'
 import PasswordFormControl from '../formControls/passwordFormControl'
 import Submit from '../common/submit'
 import MUTATIONS from '../../../database/mutations'
+import ROUTES from '../../../routes';
 
 const styles = theme => ({
     main: {
@@ -52,10 +53,10 @@ const ChangePassword = props => {
         <Query query={QUERIES.VALIDATE_PASSWORD_RESET_TOKEN} variables={{ passwordResetToken }}>
             {({ loading, data, error }) => {
                 if (loading) {
-                    return 'LOADING...'
+                    return 'LOADING...' // TODO: better loading thing here, linear bar?
                 }
                 if (error) {
-                    return <Redirect to="/signin" />
+                    return <Redirect to={ROUTES.SIGN_IN} />
                 }
                 if (data.isPasswordResetTokenValid) {
                     return (

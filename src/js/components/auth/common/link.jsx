@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link as RouterLink } from 'react-router-dom'
 import { Link as MaterialLink, withStyles } from '@material-ui/core'
 
 const styles = theme => ({
@@ -13,13 +12,12 @@ const styles = theme => ({
 })
 
 const Link = props => {
-    const { classes, text, routeTo, handleOnClick, isDisabled } = props
+    const { classes, text, handleOnClick, isDisabled } = props
     return (
         <MaterialLink
-            disabled={isDisabled !== undefined ? isDisabled : false}
-            component={routeTo !== undefined ? RouterLink : 'button'}
-            to={routeTo !== undefined ? routeTo : ''}
-            onClick={handleOnClick !== undefined ? handleOnClick : () => false}
+            disabled={Boolean(isDisabled)}
+            component={'button'}
+            onClick={handleOnClick}
             variant="body1"
             className={classes.link}
         >

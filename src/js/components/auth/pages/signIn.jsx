@@ -42,7 +42,7 @@ const styles = theme => ({
 })
 
 const SignIn = props => {
-    const { classes, store, email, setEmail, showForgotPasswordPage, showEmailNotVerifiedPage } = props
+    const { classes, store, email, setEmail, showSignUpPage, showForgotPasswordPage, showEmailNotVerifiedPage } = props
     const { setIsUserAuthenticated } = store
     const [password, setPassword] = useState('')
     const [isPasswordEntered, setIsPasswordEntered] = useState('true')
@@ -134,7 +134,7 @@ const SignIn = props => {
                             firstLink={
                                 <Link
                                     isDisabled={loading}
-                                    routeTo={ROUTES.SIGN_UP}
+                                    handleOnClick={showSignUpPage}
                                     text={STRING_TABLE.PAGES.SIGN_IN.LINKS.SIGN_UP}
                                 />
                             }

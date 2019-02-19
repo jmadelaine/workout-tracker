@@ -12,6 +12,30 @@ import DiaryPage from './diary/main/index'
 import AddToDiaryPage from './diary/addToDiary/index'
 import Loading from './common/loading'
 
+const showPage = (page, subPage, setSubPage) => {
+    if (subPage === 'addToDiary') {
+        return <AddToDiaryPage showDiaryPage={() => setSubPage('')} />
+    }
+
+    if (page === 'dashboard') {
+        return (
+            <StoreConsumer>
+                <DashboardPage />
+            </StoreConsumer>
+        )
+    }
+
+    if (page === 'diary') {
+        return (
+            <StoreConsumer>
+                <DiaryPage showAddToDiaryPage={() => setSubPage('addToDiary')} />
+            </StoreConsumer>
+        )
+    }
+
+    return <DashboardPage />
+}
+
 const AppContainer = props => {
     const { store, page } = props
     const { isUserAuthenticated, setIsUserAuthenticated } = store
@@ -22,51 +46,32 @@ const AppContainer = props => {
         return <Redirect to={ROUTES.SIGN_IN} />
     }
 
-    if (isUserAuthenticated) {
-        return (
-            <Query query={QUERIES.IS_USER_AUTHENTICATED} fetchPolicy="no-cache">
-                {({ loading, data, error }) => {
-                    if (!isAuthConfirmed) {
-                        if (loading) {
-                            return <Loading />
-                        }
-                        if (error) {
-                            setIsUserAuthenticated(false)
-                            return <Redirect to={ROUTES.SIGN_IN} />
-                        }
-                        if (data.isUserAuthenticated) {
-                            setIsAuthConfirmed(true)
-                            return <Loading />
-                        } else {
-                            setIsUserAuthenticated(false)
-                            return <Redirect to={ROUTES.SIGN_IN} />
-                        }
-                    } else {
-                        if (subPage === 'addToDiary') {
-                            return <AddToDiaryPage showDiaryPage={() => setSubPage('')} />
-                        }
-
-                        if (page === 'dashboard') {
-                            return (
-                                <StoreConsumer>
-                                    <DashboardPage />
-                                </StoreConsumer>
-                            )
-                        }
-
-                        if (page === 'diary') {
-                            return (
-                                <StoreConsumer>
-                                    <DiaryPage showAddToDiaryPage={() => setSubPage('addToDiary')} />
-                                </StoreConsumer>
-                            )
-                        }
-                        return <DashboardPage />
+    // if isUserAuthenticated === true and this render is the initial render of this component,
+    // we confirm with server whether user is actually authenticated before showing a page
+    return (
+        <Query query={QUERIES.IS_USER_AUTHENTICATED} fetchPolicy="no-cache">
+            {({ loading, data, error }) => {
+                if (isAuthConfirmed) {
+                    return showPage(page, subPage, setSubPage)
+                } else {
+                    if (loading) {
+                        return <Loading />
                     }
-                }}
-            </Query>
-        )
-    }
+                    if (error) {
+                        // TODO: show error message here
+                        setIsUserAuthenticated(false)
+                        return <Redirect to={ROUTES.SIGN_IN} />
+                    }
+                    if (data.isUserAuthenticated) {
+                        setIsAuthConfirmed(true)
+                        return <Loading />
+                    }
+                    setIsUserAuthenticated(false)
+                    return <Redirect to={ROUTES.SIGN_IN} />
+                }
+            }}
+        </Query>
+    )
 }
 
 export default AppContainer

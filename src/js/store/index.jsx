@@ -1,32 +1,18 @@
 import React, { createContext, useState, cloneElement, Children } from 'react'
 import { getCurrentDateString } from '../utils/dateHelpers'
+import { getStoredValue, setStoredValue } from './persistentState'
 
 const StoreContext = createContext({})
-
-const getIsUserAuthenticatedFromLocalStorage = () => {
-    const localStorage = window.localStorage
-    if (Boolean(localStorage)) {
-        return localStorage.getItem('isUserAuthenticated') === 'true'
-    }
-    return false
-}
-
-const setIsUserAuthenticatedToLocalStorage = value => {
-    const localStorage = window.localStorage
-    if (Boolean(localStorage)) {
-        localStorage.setItem('isUserAuthenticated', Boolean(value))
-    }
-}
 
 export const StoreProvider = props => {
     const { children } = props
 
-    // Define store state
-    const [isUserAuthenticated, setIsUserAuthenticatedHook] = useState(getIsUserAuthenticatedFromLocalStorage)
-    const [currentDate, setCurrentDate] = useState(getCurrentDateString)
+    // Define store's initial state
+    const [isUserAuthenticated, setIsUserAuthenticatedHook] = useState(Boolean(getStoredValue('isUserAuthenticated')))
+    const [currentDate, setCurrentDate] = useState(getCurrentDateString())
 
     const setIsUserAuthenticated = value => {
-        setIsUserAuthenticatedToLocalStorage(value)
+        setStoredValue('isUserAuthenticated', value)
         setIsUserAuthenticatedHook(value)
     }
 

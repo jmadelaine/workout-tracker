@@ -10,6 +10,7 @@ import Heading from '../common/heading'
 import Message from '../common/message'
 import Navigation from '../common/navigation'
 import Link from '../common/link'
+import ROUTES from '../../../routes'
 
 const styles = theme => ({
     main: {
@@ -42,9 +43,7 @@ const EmailVerified = props => {
                 <Heading text={STRING_TABLE.PAGES.EMAIL_VERIFIED.HEADING} />
                 <Message text={STRING_TABLE.PAGES.EMAIL_VERIFIED.MESSAGE} />
                 <Navigation
-                    firstLink={
-                        <Link handleOnClick={showSignInPage} text={STRING_TABLE.PAGES.EMAIL_VERIFIED.LINKS.SIGN_IN} />
-                    }
+                    firstLink={<Link routeTo={ROUTES.SIGN_IN} text={STRING_TABLE.PAGES.EMAIL_VERIFIED.LINKS.SIGN_IN} />}
                 />
             </Paper>
         </main>

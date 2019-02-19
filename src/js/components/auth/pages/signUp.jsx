@@ -44,7 +44,7 @@ const styles = theme => ({
 })
 
 const SignUp = props => {
-    const { classes, email, setEmail, username, setUsername, showEmailVerificationSent } = props
+    const { classes, email, setEmail, username, setUsername, showSignInPage, showEmailVerificationSentPage } = props
     const [password, setPassword] = useState('')
     const [isPasswordValid, setIsPasswordValid] = useState(true)
     const [isEmailValid, setIsEmailValid] = useState(true)
@@ -73,7 +73,7 @@ const SignUp = props => {
             }}
             onCompleted={data => {
                 if (data.signUp) {
-                    showEmailVerificationSent()
+                    showEmailVerificationSentPage()
                 }
             }}
         >
@@ -168,7 +168,7 @@ const SignUp = props => {
                             firstLink={
                                 <Link
                                     isDisabled={loading}
-                                    routeTo={ROUTES.SIGN_IN}
+                                    handleOnClick={showSignInPage}
                                     text={STRING_TABLE.PAGES.SIGN_UP.LINKS.SIGN_IN}
                                 />
                             }
