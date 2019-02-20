@@ -6,7 +6,7 @@ import PersonIcon from '@material-ui/icons/Person'
 
 import MUTATIONS from '../../../database/mutations'
 import STRING_TABLE from '../../../stringTable'
-import ROUTES from '../../../routes'
+import { ROUTES } from '../../../routes'
 
 import { isValidPassword, isValidEmail, isValidUsername } from '../../../businessLogic/validation'
 

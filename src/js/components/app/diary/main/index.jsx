@@ -36,7 +36,7 @@ const styles = theme => ({
 })
 
 const DiaryPage = props => {
-    const { classes, store } = props
+    const { classes, store, showAddToDiaryPage } = props
     const { currentDate } = store
     const [dateShown, setDateShown] = useState(currentDate)
 
@@ -108,7 +108,12 @@ const DiaryPage = props => {
                                         />
                                     ))}
                                     <div className={classes.fabContainer}>
-                                        <Fab color="primary" aria-label="Add" className={classes.fab}>
+                                        <Fab
+                                            color="primary"
+                                            aria-label="Add"
+                                            className={classes.fab}
+                                            onClick={showAddToDiaryPage}
+                                        >
                                             <AddIcon />
                                         </Fab>
                                     </div>

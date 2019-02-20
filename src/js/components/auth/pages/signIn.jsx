@@ -7,7 +7,7 @@ import LockIcon from '@material-ui/icons/Lock'
 
 import MUTATIONS from '../../../database/mutations'
 import STRING_TABLE from '../../../stringTable'
-import ROUTES from '../../../routes'
+import { ROUTES } from '../../../routes'
 
 import Loading from '../common/loading'
 import Icon from '../common/icon'
@@ -85,7 +85,10 @@ const SignIn = props => {
                             <Error text={errorMessage} isVisible={errorMessage !== ''} />
                             <EmailFormControl
                                 email={email}
-                                isError={!isEmailEntered || (errorMessage !== '' && errorMessage !== STRING_TABLE.FORMS.ERRORS.SUBMIT)}
+                                isError={
+                                    !isEmailEntered ||
+                                    (errorMessage !== '' && errorMessage !== STRING_TABLE.FORMS.ERRORS.SUBMIT)
+                                }
                                 onValueChange={e => {
                                     if (e.target.value.length > 0) {
                                         setIsEmailEntered(true)
@@ -96,7 +99,10 @@ const SignIn = props => {
                             <Error text={STRING_TABLE.FORMS.FIELDS.EMAIL.EMPTY_FIELD} isVisible={!isEmailEntered} />
                             <PasswordFormControl
                                 password={password}
-                                isError={!isPasswordEntered || (errorMessage !== '' && errorMessage !== STRING_TABLE.FORMS.ERRORS.SUBMIT)}
+                                isError={
+                                    !isPasswordEntered ||
+                                    (errorMessage !== '' && errorMessage !== STRING_TABLE.FORMS.ERRORS.SUBMIT)
+                                }
                                 onValueChange={e => {
                                     if (e.target.value.length > 0) {
                                         setIsPasswordEntered(true)

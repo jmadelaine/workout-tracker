@@ -54,7 +54,7 @@ const styles = theme => ({
         flex: '1 1 auto',
         padding: `0 ${theme.spacing.unit * 2}px`,
     },
-    buttons: {
+    buttonsCol: {
         flex: '0 0 auto',
         padding: `${theme.spacing.unit}px 0`,
     },
@@ -107,7 +107,7 @@ const WorkSetControl = props => {
                         </Grid>
                     </Grid>
                 </Grid>
-                <Grid item className={classes.buttons}>
+                <Grid item className={classes.buttonsCol}>
                     <IconButton onClick={event => setMenuAnchorEl(event.target)}>
                         <MoreVertIcon />
                     </IconButton>

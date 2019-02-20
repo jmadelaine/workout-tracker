@@ -6,8 +6,8 @@ import AddIcon from '@material-ui/icons/Add'
 import MoreVertIcon from '@material-ui/icons/MoreVert'
 
 import TopBar from '../../common/topBar'
-import AddWorkoutExercise from './addWorkoutExercise'
-import AddWorkout from './addWorkout'
+import AddWorkoutExerciseTab from './addWorkoutExerciseTab'
+import AddWorkoutTab from './addWorkoutTab'
 
 const styles = theme => ({
     root: {
@@ -41,7 +41,7 @@ const styles = theme => ({
 })
 
 const AddToDiaryPage = props => {
-    const { classes, store } = props
+    const { classes } = props
     const [currentTab, setCurrentTab] = useState(0)
 
     return (
@@ -72,7 +72,7 @@ const AddToDiaryPage = props => {
                         <Tab className={classes.tab} label="Exercise" />
                         <Tab className={classes.tab} label="Workout" />
                     </Tabs>
-                    {currentTab === 0 && <AddWorkoutExercise />}
+                    {currentTab === 0 && <AddWorkoutExerciseTab />}
                     {/* {currentTab === 1 && <AddWorkout />} */}
                 </Paper>
             </main>

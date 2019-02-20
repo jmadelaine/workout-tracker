@@ -10,7 +10,7 @@ import Heading from '../common/heading'
 import Message from '../common/message'
 import Navigation from '../common/navigation'
 import Link from '../common/link'
-import ROUTES from '../../../routes'
+import { ROUTES } from '../../../routes'
 
 const styles = theme => ({
     main: {

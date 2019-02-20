@@ -4,7 +4,7 @@ import { Query } from 'react-apollo'
 
 import { StoreConsumer } from '../../store/index'
 
-import ROUTES from '../../routes'
+import { ROUTES, APP_SUB_ROUTES } from '../../routes'
 import QUERIES from '../../database/queries'
 
 import DashboardPage from './dashboard/main/index'
@@ -12,12 +12,18 @@ import DiaryPage from './diary/main/index'
 import AddToDiaryPage from './diary/addToDiary/index'
 import Loading from './common/loading'
 
-const showPage = (page, subPage, setSubPage) => {
-    if (subPage === 'addToDiary') {
-        return <AddToDiaryPage showDiaryPage={() => setSubPage('')} />
+const showPage = (route, currentPath, setCurrentPath) => {
+    return <AddToDiaryPage showDiaryPage={() => setCurrentPath(ROUTES.DIARY)} />
+
+    if (currentPath === `${ROUTES.DIARY}${APP_SUB_ROUTES.ADD_TO_DIARY}`) {
+        return <AddToDiaryPage showDiaryPage={() => setCurrentPath(ROUTES.DIARY)} />
     }
 
-    if (page === 'dashboard') {
+    if (currentPath === ROUTES.DASHBOARD) {
+        if (route !== ROUTES.DASHBOARD) {
+            return <Redirect to={ROUTES.DASHBOARD} />
+        }
+
         return (
             <StoreConsumer>
                 <DashboardPage />
@@ -25,22 +31,31 @@ const showPage = (page, subPage, setSubPage) => {
         )
     }
 
-    if (page === 'diary') {
+    if (currentPath === ROUTES.DIARY) {
+        if (route !== ROUTES.DIARY) {
+            return <Redirect to={ROUTES.DIARY} />
+        }
+
         return (
             <StoreConsumer>
-                <DiaryPage showAddToDiaryPage={() => setSubPage('addToDiary')} />
+                <DiaryPage showAddToDiaryPage={() => setCurrentPath(`${ROUTES.DIARY}${APP_SUB_ROUTES.ADD_TO_DIARY}`)} />
             </StoreConsumer>
         )
     }
 
-    return <DashboardPage />
+    console.log('woops')
+    return (
+        <StoreConsumer>
+            <DashboardPage />
+        </StoreConsumer>
+    )
 }
 
 const AppContainer = props => {
-    const { store, page } = props
+    const { store, route } = props
     const { isUserAuthenticated, setIsUserAuthenticated } = store
+    const [currentPath, setCurrentPath] = useState(route)
     const [isAuthConfirmed, setIsAuthConfirmed] = useState(false)
-    const [subPage, setSubPage] = useState('')
 
     if (!isUserAuthenticated) {
         return <Redirect to={ROUTES.SIGN_IN} />
@@ -52,7 +67,7 @@ const AppContainer = props => {
         <Query query={QUERIES.IS_USER_AUTHENTICATED} fetchPolicy="no-cache">
             {({ loading, data, error }) => {
                 if (isAuthConfirmed) {
-                    return showPage(page, subPage, setSubPage)
+                    return showPage(route, currentPath, setCurrentPath)
                 } else {
                     if (loading) {
                         return <Loading />

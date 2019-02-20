@@ -9,7 +9,7 @@ import Heading from '../common/heading'
 import Message from '../common/message'
 import Navigation from '../common/navigation'
 import Link from '../common/link'
-import ROUTES from '../../../routes'
+import { ROUTES } from '../../../routes'
 
 const styles = theme => ({
     main: {
@@ -44,7 +44,10 @@ const EmailNotVerified = props => {
                 <Navigation
                     doubleLayout
                     firstLink={
-                        <Link routeTo={ROUTES.SIGN_IN} text={STRING_TABLE.PAGES.EMAIL_NOT_VERIFIED.LINKS.SIGN_IN} />
+                        <Link
+                            handleOnClick={showSignInPage}
+                            text={STRING_TABLE.PAGES.EMAIL_NOT_VERIFIED.LINKS.SIGN_IN}
+                        />
                     }
                     secondLink={
                         <Link

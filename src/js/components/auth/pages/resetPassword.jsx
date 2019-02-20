@@ -20,7 +20,7 @@ import Error from '../common/error'
 import PasswordFormControl from '../formControls/passwordFormControl'
 import Submit from '../common/submit'
 import MUTATIONS from '../../../database/mutations'
-import ROUTES from '../../../routes';
+import { ROUTES } from '../../../routes'
 
 const styles = theme => ({
     main: {

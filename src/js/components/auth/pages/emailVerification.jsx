@@ -16,7 +16,7 @@ import EmailFormControl from '../formControls/emailFormControl'
 import Submit from '../common/submit'
 import Navigation from '../common/navigation'
 import Link from '../common/link'
-import ROUTES from '../../../routes'
+import { ROUTES } from '../../../routes'
 
 const styles = theme => ({
     main: {

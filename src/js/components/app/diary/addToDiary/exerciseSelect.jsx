@@ -46,6 +46,7 @@ const ExerciseSelect = props => {
                 return (
                     <div>
                         <TextField
+                            label="Exercise"
                             className={classes.input}
                             {...other}
                             InputProps={{

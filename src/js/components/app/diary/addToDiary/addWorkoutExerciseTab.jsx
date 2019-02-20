@@ -6,7 +6,7 @@ import ExerciseSelect from './exerciseSelect'
 import RepsInput from './repsInput'
 import WeightInput from './weightInput'
 import WorkSetControl from './workSetControl'
-import WorkSetsTableHeader from './workSetsTableHeader'
+import WorkSetsTable from './workSetsTable'
 
 const styles = theme => ({
     root: {
@@ -30,19 +30,32 @@ const AddWorkoutExercise = props => {
                         exercises={[{ name: 'testExercise' }]}
                     />
                 </Grid>
-                <Grid item xs={12}>
-                    <div>
-                        <Button variant="outlined">Add Set</Button>
-                    </div>
+                <Grid item xs={6}>
+                    <TextField
+                        label="Reps"
+                        value={8}
+                        onChange={() => false}
+                        type="number"
+                        InputLabelProps={{
+                            shrink: true,
+                        }}
+                        margin="normal"
+                    />
+                </Grid>
+                <Grid item xs={6}>
+                    <TextField
+                        label="Weight"
+                        value={100}
+                        onChange={() => false}
+                        type="number"
+                        InputLabelProps={{
+                            shrink: true,
+                        }}
+                        margin="normal"
+                    />
                 </Grid>
                 <Grid item xs={12}>
-                    <WorkSetsTableHeader />
-                    <List>
-                        <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
-                        <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
-                        <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
-                        <WorkSetControl workSet={{ index: 0, reps: 8, weight: 100 }} />
-                    </List>
+                    <WorkSetsTable sets={sets} />
                 </Grid>
             </Grid>
         </div>

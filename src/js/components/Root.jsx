@@ -1,7 +1,7 @@
 import React from 'react'
 import { Route, Switch, Redirect } from 'react-router-dom'
 
-import ROUTES from '../routes'
+import { ROUTES } from '../routes'
 
 import AuthContainer from './auth/container'
 import AppContainer from './app/container'
