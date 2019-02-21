@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 
-import { withStyles, Grid, Typography, List } from '@material-ui/core'
+import { withStyles, Typography, Table, TableHead, TableCell, TableRow, TableBody } from '@material-ui/core'
 import WorkSetControl from './workSetControl'
 
 const styles = theme => ({
@@ -34,6 +34,23 @@ const styles = theme => ({
         padding: `${theme.spacing.unit}px 0`,
         width: `${theme.spacing.unit * 11}px`,
     },
+    drag: {
+        display: 'inline-block',
+        cursor: 'move',
+        textAlign: 'center',
+        flex: '0 0 auto',
+        fontSize: theme.typography.pxToRem(24),
+        padding: '12px 4px',
+        overflow: 'visible', // Explicitly set the default value to solve a bug on IE 11.
+        color: theme.palette.grey[500],
+        verticalAlign: 'middle',
+    },
+    dragLabel: {
+        width: '100%',
+        display: 'flex',
+        alignItems: 'inherit',
+        justifyContent: 'inherit',
+    },
 })
 
 const testData = [
@@ -61,45 +78,36 @@ const testData = [
 
 const WorkSetsTableHeader = props => {
     const { classes, sets } = props
+    const [menuAnchorEl, setMenuAnchorEl] = useState(null)
 
     return (
-        <Grid container className={classes.container}>
-            <Grid item xs={12}>
-                <Grid container className={classes.columnContainer}>
-                    <Grid item className={classes.workSetCol}>
+        <Table>
+            <TableHead>
+                <TableRow>
+                    <TableCell>
                         <Typography variant="body1" align="center" className={classes.workSetText}>
                             Set
                         </Typography>
-                    </Grid>
-                    <Grid item className={classes.repsCol}>
+                    </TableCell>
+                    <TableCell>
                         <Typography variant="body1" align="center" className={classes.workSetText}>
                             Reps
                         </Typography>
-                    </Grid>
-                    <Grid item className={classes.weightCol}>
+                    </TableCell>
+                    <TableCell>
                         <Typography variant="body1" align="center" className={classes.workSetText}>
                             Weight
                         </Typography>
-                    </Grid>
-                    <Grid item className={classes.buttonsColHeaderSpacer} />
-                </Grid>
-            </Grid>
-            <Grid item xs={12}>
-                <List>
-                    {testData.map(s => (
-                        <WorkSetControl
-                            key={s.index}
-                            workSet={s}
-                            classes={{
-                                workSetCol: classes.workSetCol,
-                                repsCol: classes.repsCol,
-                                weightCol: classes.weightCol,
-                            }}
-                        />
-                    ))}
-                </List>
-            </Grid>
-        </Grid>
+                    </TableCell>
+                    <TableCell />
+                </TableRow>
+            </TableHead>
+            <TableBody>
+                {testData.map((s, i) => (
+                    <WorkSetControl key={i} workSet={s} />
+                ))}
+            </TableBody>
+        </Table>
     )
 }
 

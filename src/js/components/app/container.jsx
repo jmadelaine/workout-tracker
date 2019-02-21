@@ -55,7 +55,7 @@ const AppContainer = props => {
     const { store, route } = props
     const { isUserAuthenticated, setIsUserAuthenticated } = store
     const [currentPath, setCurrentPath] = useState(route)
-    const [isAuthConfirmed, setIsAuthConfirmed] = useState(false)
+    const [isAuthConfirmed, setIsAuthConfirmed] = useState(true) // TODO: set false for non dev
 
     if (!isUserAuthenticated) {
         return <Redirect to={ROUTES.SIGN_IN} />

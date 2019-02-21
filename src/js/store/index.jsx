@@ -8,7 +8,8 @@ export const StoreProvider = props => {
     const { children } = props
 
     // Define store's initial state
-    const [isUserAuthenticated, setIsUserAuthenticatedHook] = useState(Boolean(getStoredValue('isUserAuthenticated')))
+    // const [isUserAuthenticated, setIsUserAuthenticatedHook] = useState(Boolean(getStoredValue('isUserAuthenticated')))
+    const [isUserAuthenticated, setIsUserAuthenticatedHook] = useState(true)
     const [currentDate, setCurrentDate] = useState(getCurrentDateString())
 
     const setIsUserAuthenticated = value => {
