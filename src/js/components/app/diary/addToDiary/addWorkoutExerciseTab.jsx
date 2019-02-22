@@ -3,11 +3,11 @@ import React, { useState, Fragment } from 'react'
 import { Paper, TextField, withStyles, Button, Grid, Divider, IconButton } from '@material-ui/core'
 import SearchIcon from '@material-ui/icons/Search'
 
+import Loading from '../../common/loading'
+
 import FormSubmitOrCancel from '../../common/formSubmitOrCancel'
 import SelectableExerciseList from '../../common/selectableExerciseList'
-import ExerciseSelect from './exerciseSelect'
 
-import { generateId } from '../../../../utils/util'
 import { ApolloConsumer } from 'react-apollo'
 
 import QUERIES from '../../../../database/queries'
@@ -36,29 +36,25 @@ const styles = theme => ({
 })
 
 const AddWorkoutExercise = props => {
-    const { classes, store } = props
-    const [canSubmit, setCanSubmit] = useState(false)
-    const [isLoading, setIsLoading] = useState(false)
+    const { classes } = props
+    const [recentExercises, setRecentExercises] = usetstate([])
+    const [searchedExercises, setSearchedExercises] = usetstate([])
     const [searchTerm, setSearchTerm] = useState('')
-    const [exercises, setExercises] = useState([])
+    const [isSearching, setIsSearching] = useState(false)
+    const [shouldQueryRecentEntries, setShouldQueryRecentEntries] = useState(true)
 
     /*
-    // TODO:
-
-    // On load, fire query to find all user exercises
-    // Show loading spinner in list section while loading
-    // Show user exercises ordered by most recent performed
-
-    // If search button is clicked, query is fired to search for all
-    // global exercises that contain search term
-    // Loading spinner is shown in exercise list section
-    // Exercises are returned and list is populated with all matching exercises,
-    // where previously performed matching exercises are at the top (and friend exercises too)
-    
-    A user can now either select from the list, or just press the ADD button to add the current
-    // search term as an exercises
-    
+    if searchTerm.length < 1 && searchedEntries.length > 0 then SET searchedEntries to empty []
+    shouldQueryRecentExercises ? QUERY :
+    isSearching ? LOADING :
+    searchTerm.length < 1 ? RECENT EXERCISES :
+    searchedEntries < 1 ? RECENT EXERCISES FILTERED BY SEARCH TERM :
+    SEARCHED ENTRIES
 */
+
+    if (searchTerm.length < 1 && searchedExercises.length > 0) {
+        setSearchedExercises([])
+    }
 
     return (
         <div className={classes.root}>
@@ -110,7 +106,32 @@ const AddWorkoutExercise = props => {
                     </Paper>
                 </Grid>
                 <Grid item xs={12}>
-                    <SelectableExerciseList exercises={exercises} />
+                    {shouldQueryRecentEntries ? (
+                        <Query query={QUERIES.GET_USER_EXERCISES}>
+                            {({ loading, data, error }) => {
+                                if (loading) {
+                                    return <Loading />
+                                }
+                                if (error) {
+                                    // TODO: handle error
+                                }
+                                if (data.userExercises) {
+                                    setRecentExercises(data.userExercises)
+                                    setShouldQueryRecentEntries(false)
+                                }
+                                return <Loading />
+                            }}
+                        </Query>
+                    ) : isSearching ? (
+                        <Loading />
+                    ) : searchTerm.length < 1 ? (
+                        <SelectableExerciseList exercises={recentExercises} />
+                    ) : searchedExercises.length < 1 ? (
+                        // TODO show filter recent exercises here
+                        <p>filtered recent exercises</p>
+                    ) : (
+                        <SelectableExerciseList exercises={searchedExercises} />
+                    )}
                 </Grid>
             </Grid>
         </div>
