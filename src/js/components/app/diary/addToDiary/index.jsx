@@ -53,7 +53,7 @@ const AddToDiaryPage = props => {
                         <ArrowBackIcon />
                     </IconButton>
                 }
-                heading="Diary - Add Exercise"
+                heading="Diary - Add"
             >
                 <IconButton color="inherit">
                     <MoreVertIcon />

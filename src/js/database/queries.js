@@ -23,6 +23,11 @@ const QUERIES = {
             isPasswordResetTokenValid(passwordResetToken: $passwordResetToken)
         }
     `,
+    GET_EXERCISES_WHERE_NAME_INCLUDES_TEXT: gql`
+        query GetExercisesWhereNameIncludesText($text: String!) {
+            getExercisesWhereNameIncludesText(text: $text)
+        }
+    `,
 }
 
 export default QUERIES

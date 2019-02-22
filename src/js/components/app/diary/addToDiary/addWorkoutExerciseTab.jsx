@@ -1,11 +1,16 @@
 import React, { useState, Fragment } from 'react'
 
-import { Paper, TextField, withStyles, Button, Grid, Divider } from '@material-ui/core'
+import { Paper, TextField, withStyles, Button, Grid, Divider, IconButton } from '@material-ui/core'
+import SearchIcon from '@material-ui/icons/Search'
 
+import FormSubmitOrCancel from '../../common/formSubmitOrCancel'
+import SelectableExerciseList from '../../common/selectableExerciseList'
 import ExerciseSelect from './exerciseSelect'
-import WorkSetsTable from './workSetsTable'
 
 import { generateId } from '../../../../utils/util'
+import { ApolloConsumer } from 'react-apollo'
+
+import QUERIES from '../../../../database/queries'
 
 const styles = theme => ({
     root: {
@@ -26,122 +31,86 @@ const styles = theme => ({
         textAlign: 'right',
     },
     buttonLeft: {
-        margin: `0 ${theme.spacing.unit * 4}px 0 0`,
+        margin: `0 ${theme.spacing.unit * 2}px 0 0`,
     },
 })
 
 const AddWorkoutExercise = props => {
     const { classes, store } = props
-    const [exercise, setExercise] = useState('')
-    const [workSets, setWorkSets] = useState([])
-    const [reps, setReps] = useState('')
-    const [weight, setWeight] = useState('')
-    const [idOfWorkSetBeingEdited, setIdOfWorkSetBeingEdited] = useState(null)
+    const [canSubmit, setCanSubmit] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
+    const [searchTerm, setSearchTerm] = useState('')
+    const [exercises, setExercises] = useState([])
+
+    /*
+    // TODO:
+
+    // On load, fire query to find all user exercises
+    // Show loading spinner in list section while loading
+    // Show user exercises ordered by most recent performed
+
+    // If search button is clicked, query is fired to search for all
+    // global exercises that contain search term
+    // Loading spinner is shown in exercise list section
+    // Exercises are returned and list is populated with all matching exercises,
+    // where previously performed matching exercises are at the top (and friend exercises too)
+    
+    A user can now either select from the list, or just press the ADD button to add the current
+    // search term as an exercises
+    
+*/
 
     return (
         <div className={classes.root}>
             <Grid container>
                 <Grid item xs={12}>
                     <Paper square className={classes.paper}>
-                        <Grid container>
-                            <Grid item xs={12} className={classes.cellTop}>
-                                <ExerciseSelect
-                                    exercise={exercise}
-                                    setExercise={setExercise}
-                                    exercises={[{ name: 'testExercise' }]}
-                                />
-                            </Grid>
-                            <Grid item xs={12}>
-                                <Divider />
-                            </Grid>
-                            <Grid item xs={6} className={classes.cellTop}>
-                                <TextField
-                                    fullWidth
-                                    label="Reps"
-                                    value={reps}
-                                    onChange={event => setReps(event.target.value)}
-                                    type="number"
-                                    margin="none"
-                                />
-                            </Grid>
-                            <Grid item xs={6} className={classes.cellTop}>
-                                <TextField
-                                    fullWidth
-                                    label="Weight"
-                                    value={weight}
-                                    onChange={event => setWeight(event.target.value)}
-                                    type="number"
-                                    margin="none"
-                                />
-                            </Grid>
-                            <Grid item xs={12} className={classes.cellBottom}>
-                                <div className={classes.alignRight}>
-                                    {idOfWorkSetBeingEdited ? (
-                                        <Fragment>
-                                            <Button
-                                                color="primary"
-                                                className={classes.buttonLeft}
-                                                onClick={() => setIdOfWorkSetBeingEdited(null)}
-                                            >
-                                                Cancel
-                                            </Button>
-                                            <Button
-                                                type="submit"
-                                                variant="contained"
-                                                color="primary"
-                                                onClick={() => {
-                                                    const newWorkSets = [...workSets]
-                                                    const index = workSets.findIndex(
-                                                        s => s.id === idOfWorkSetBeingEdited
-                                                    )
-                                                    newWorkSets[index] = {
-                                                        id: idOfWorkSetBeingEdited,
-                                                        reps,
-                                                        weight,
-                                                    }
-                                                    setWorkSets(newWorkSets)
-                                                    setIdOfWorkSetBeingEdited(null)
-                                                }}
-                                            >
-                                                Edit Set
-                                            </Button>
-                                        </Fragment>
-                                    ) : (
-                                        <Button
-                                            variant="contained"
-                                            color="primary"
-                                            type="submit"
-                                            onClick={() =>
-                                                setWorkSets([
-                                                    ...workSets,
-                                                    {
-                                                        id: generateId(),
-                                                        reps,
-                                                        weight,
-                                                    },
-                                                ])
+                        <form>
+                            <TextField
+                                fullWidth
+                                label="Exercise"
+                                value={searchTerm}
+                                onChange={event => {
+                                    setCanSubmit(false)
+                                    setSearchTerm(event.target.value)
+                                }}
+                            />
+                            <ApolloConsumer>
+                                {client => (
+                                    <IconButton
+                                        disabled={searchTerm.length < 1 || isLoading}
+                                        onClick={async () => {
+                                            setIsLoading(true)
+                                            const { data, error } = await client.query({
+                                                query: QUERIES.GET_EXERCISES_WHERE_NAME_INCLUDES_TEXT,
+                                                variables: { text: searchTerm },
+                                            })
+                                            setIsLoading(false)
+                                            if (error) {
+                                                // handle error here
+                                                setExercises([])
                                             }
-                                        >
-                                            Add Set
-                                        </Button>
-                                    )}
-                                </div>
-                            </Grid>
-                        </Grid>
+                                            if (data.exercises) {
+                                                setExercises(data.exercises)
+                                                setCanSubmit(true)
+                                            }
+                                        }}
+                                    >
+                                        <SearchIcon />
+                                    </IconButton>
+                                )}
+                            </ApolloConsumer>
+                            <FormSubmitOrCancel
+                                submitText="Add"
+                                submitDisabled={!canSubmit || isLoading}
+                                onSubmit={() => false}
+                                onCancel={() => false}
+                            />
+                        </form>
                     </Paper>
                 </Grid>
                 <Grid item xs={12}>
-                    <WorkSetsTable
-                        workSets={workSets}
-                        deleteWorkSet={id => setWorkSets(workSets.filter(s => s.id !== id))}
-                        editWorkSet={id => {
-                            const workSetBeingEdited = workSets.find(s => s.id === id)
-                            setIdOfWorkSetBeingEdited(id)
-                            setReps(workSetBeingEdited.reps)
-                            setWeight(workSetBeingEdited.weight)
-                        }}
-                        idOfWorkSetBeingEdited={idOfWorkSetBeingEdited}
-                    />
+                    <SelectableExerciseList exercises={exercises} />
                 </Grid>
             </Grid>
         </div>
