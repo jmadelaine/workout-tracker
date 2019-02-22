@@ -23,10 +23,6 @@ const styles = theme => ({
         padding: 0,
         listStyleType: 'none',
     },
-    input: {
-        width: '100%',
-        padding: '8px',
-    },
 })
 
 const ExerciseSelect = props => {
@@ -46,8 +42,8 @@ const ExerciseSelect = props => {
                 return (
                     <div>
                         <TextField
+                            fullWidth
                             label="Exercise"
-                            className={classes.input}
                             {...other}
                             InputProps={{
                                 inputRef: magicRefStuff => {

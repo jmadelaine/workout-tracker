@@ -1,32 +1,12 @@
 import React, { useState } from 'react'
+import classNames from 'classnames'
 
-import {
-    withStyles,
-    Typography,
-    IconButton,
-    ClickAwayListener,
-    Menu,
-    MenuItem,
-    TableRow,
-    TableCell,
-} from '@material-ui/core'
-import MoreVertIcon from '@material-ui/icons/MoreVert'
+import { withStyles, Typography, IconButton, TableRow, TableCell } from '@material-ui/core'
+import DeleteIcon from '@material-ui/icons/Delete'
 import DragIndicatorIcon from '@material-ui/icons/DragIndicator'
 
 const styles = theme => ({
-    root: {
-        padding: '0',
-    },
-    gutters: {
-        padding: '0',
-    },
     container: {
-        display: 'flex',
-        flex: '1 1 auto',
-        width: '100%',
-        flexWrap: 'nowrap',
-    },
-    columnContainer: {
         display: 'flex',
         flex: '1 1 auto',
         width: '100%',
@@ -36,24 +16,6 @@ const styles = theme => ({
         width: '100%',
         lineHeight: `${theme.spacing.unit * 8}px`,
         textAlign: 'center',
-    },
-    workSetCol: {
-        width: '20%',
-        flex: '1 1 auto',
-    },
-    repsCol: {
-        width: '40%',
-        flex: '1 1 auto',
-        padding: `0 0 0 ${theme.spacing.unit * 2}px`,
-    },
-    weightCol: {
-        width: '40%',
-        flex: '1 1 auto',
-        padding: `0 ${theme.spacing.unit * 2}px`,
-    },
-    buttonsCol: {
-        flex: '0 0 auto',
-        padding: `${theme.spacing.unit}px 0`,
     },
     drag: {
         display: 'inline-block',
@@ -72,54 +34,48 @@ const styles = theme => ({
         alignItems: 'inherit',
         justifyContent: 'inherit',
     },
+    rowDisabled: {
+        backgroundColor: theme.palette.grey[200],
+    },
+    clickable: {
+        cursor: 'pointer',
+    },
 })
 
 const WorkSetControl = props => {
-    const { classes, workSet, deleteWorkSet } = props
-    const [menuAnchorEl, setMenuAnchorEl] = useState(null)
+    const { classes, index, workSet, deleteWorkSet, isEditing, editWorkSet, isDisabled } = props
 
     return (
-        <TableRow key={workSet.index}>
-            <TableCell>
+        <TableRow
+            key={workSet.index}
+            className={classNames({
+                [classes.rowDisabled]: isDisabled,
+            })}
+        >
+            <TableCell className={classes.clickable} onClick={() => editWorkSet(workSet.id)}>
                 <Typography variant="body1" align="center" className={classes.workSetText}>
-                    {workSet.index}
+                    {Number(index) + 1}
                 </Typography>
             </TableCell>
-            <TableCell>
+            <TableCell className={classes.clickable} onClick={() => editWorkSet(workSet.id)}>
                 <Typography variant="body1" align="center" className={classes.workSetText}>
                     {workSet.reps}
                 </Typography>
             </TableCell>
-            <TableCell>
+            <TableCell className={classes.clickable} onClick={() => editWorkSet(workSet.id)}>
                 <Typography variant="body1" align="center" className={classes.workSetText}>
                     {workSet.weight}
                 </Typography>
             </TableCell>
             <TableCell>
-                <IconButton onClick={event => setMenuAnchorEl(event.target)}>
-                    <MoreVertIcon />
+                <IconButton disabled={isDisabled || isEditing} onClick={() => deleteWorkSet(workSet.id)}>
+                    <DeleteIcon />
                 </IconButton>
                 <div className={classes.drag}>
                     <span className={classes.dragLabel}>
                         <DragIndicatorIcon />
                     </span>
                 </div>
-                <ClickAwayListener onClickAway={() => setMenuAnchorEl(null)}>
-                    <div>
-                        <Menu
-                            open={menuAnchorEl !== null}
-                            getContentAnchorEl={null}
-                            anchorEl={menuAnchorEl}
-                            anchorOrigin={{
-                                vertical: 'bottom',
-                                horizontal: 'left',
-                            }}
-                        >
-                            <MenuItem onClick={() => onEdit(workoutExercise.id)}>Duplicate</MenuItem>
-                            <MenuItem onClick={() => onDelete(workoutExercise.id)}>Delete</MenuItem>
-                        </Menu>
-                    </div>
-                </ClickAwayListener>
             </TableCell>
         </TableRow>
     )

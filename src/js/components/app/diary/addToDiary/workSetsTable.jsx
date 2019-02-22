@@ -1,38 +1,12 @@
 import React, { useState } from 'react'
 
-import { withStyles, Typography, Table, TableHead, TableCell, TableRow, TableBody } from '@material-ui/core'
+import { withStyles, Typography, Table, TableHead, TableCell, TableRow, TableBody, Paper } from '@material-ui/core'
 import WorkSetControl from './workSetControl'
 
 const styles = theme => ({
-    container: {
+    paper: {
         display: 'flex',
         flex: '1 1 auto',
-        width: '100%',
-    },
-    columnContainer: {
-        display: 'flex',
-        flex: '1 1 auto',
-        width: '100%',
-        flexWrap: 'nowrap',
-    },
-    workSetCol: {
-        width: '20%',
-        flex: '1 1 auto',
-        padding: `0 ${theme.spacing.unit * 4}px`,
-    },
-    repsCol: {
-        width: '40%',
-        flex: '1 1 auto',
-        padding: `0 ${theme.spacing.unit * 4}px`,
-    },
-    weightCol: {
-        width: '40%',
-        flex: '1 1 auto',
-        padding: `0 ${theme.spacing.unit * 4}px`,
-    },
-    buttonsColHeaderSpacer: {
-        padding: `${theme.spacing.unit}px 0`,
-        width: `${theme.spacing.unit * 11}px`,
     },
     drag: {
         display: 'inline-block',
@@ -77,37 +51,46 @@ const testData = [
 ]
 
 const WorkSetsTableHeader = props => {
-    const { classes, sets } = props
-    const [menuAnchorEl, setMenuAnchorEl] = useState(null)
+    const { classes, workSets, deleteWorkSet, editWorkSet, idOfWorkSetBeingEdited } = props
 
     return (
-        <Table>
-            <TableHead>
-                <TableRow>
-                    <TableCell>
-                        <Typography variant="body1" align="center" className={classes.workSetText}>
-                            Set
-                        </Typography>
-                    </TableCell>
-                    <TableCell>
-                        <Typography variant="body1" align="center" className={classes.workSetText}>
-                            Reps
-                        </Typography>
-                    </TableCell>
-                    <TableCell>
-                        <Typography variant="body1" align="center" className={classes.workSetText}>
-                            Weight
-                        </Typography>
-                    </TableCell>
-                    <TableCell />
-                </TableRow>
-            </TableHead>
-            <TableBody>
-                {testData.map((s, i) => (
-                    <WorkSetControl key={i} workSet={s} />
-                ))}
-            </TableBody>
-        </Table>
+        <Paper className={classes.paper}>
+            <Table>
+                <TableHead>
+                    <TableRow>
+                        <TableCell>
+                            <Typography variant="body1" align="center" className={classes.workSetText}>
+                                Set
+                            </Typography>
+                        </TableCell>
+                        <TableCell>
+                            <Typography variant="body1" align="center" className={classes.workSetText}>
+                                Reps
+                            </Typography>
+                        </TableCell>
+                        <TableCell>
+                            <Typography variant="body1" align="center" className={classes.workSetText}>
+                                Weight
+                            </Typography>
+                        </TableCell>
+                        <TableCell />
+                    </TableRow>
+                </TableHead>
+                <TableBody>
+                    {workSets.map((s, i) => (
+                        <WorkSetControl
+                            key={s.id}
+                            index={i}
+                            workSet={s}
+                            deleteWorkSet={deleteWorkSet}
+                            isEditing={s.id === idOfWorkSetBeingEdited}
+                            isDisabled={s.id !== idOfWorkSetBeingEdited && idOfWorkSetBeingEdited !== null}
+                            editWorkSet={editWorkSet}
+                        />
+                    ))}
+                </TableBody>
+            </Table>
+        </Paper>
     )
 }
 

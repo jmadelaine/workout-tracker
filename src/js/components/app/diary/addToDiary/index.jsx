@@ -61,7 +61,7 @@ const AddToDiaryPage = props => {
             </TopBar>
             <main className={classes.main}>
                 <div className={classes.topBarSpacer} />
-                <Paper>
+                <Paper square>
                     <Tabs
                         classes={{
                             indicator: classes.tabIndicator,
@@ -72,9 +72,9 @@ const AddToDiaryPage = props => {
                         <Tab className={classes.tab} label="Exercise" />
                         <Tab className={classes.tab} label="Workout" />
                     </Tabs>
-                    {currentTab === 0 && <AddWorkoutExerciseTab />}
-                    {/* {currentTab === 1 && <AddWorkout />} */}
                 </Paper>
+                {currentTab === 0 && <AddWorkoutExerciseTab />}
+                {/* {currentTab === 1 && <AddWorkout />} */}
             </main>
         </div>
     )
