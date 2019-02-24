@@ -6,9 +6,9 @@ const QUERIES = {
             isUserAuthenticated
         }
     `,
-    GET_USER_WORKOUT_EXERCISES: gql`
-        query WorkoutExercises($date: String!) {
-            workoutExercises(date: $date) {
+    GET_WORKOUT_EXERCISES_BY_DATE: gql`
+        query WorkoutExercisesByDate($date: String!) {
+            workoutExercisesByDate(date: $date) {
                 id
                 name
                 workSets {
@@ -30,9 +30,10 @@ const QUERIES = {
             }
         }
     `,
-    GET_USER_EXERCISES: gql`
-        query GetUserExercises {
-            getUserExercises {
+    GET_WORKOUT_EXERCISES_NAMES: gql`
+        query WorkoutExercises {
+            workoutExercises {
+                id
                 name
             }
         }

@@ -76,7 +76,7 @@ const DiaryPage = props => {
                     }}
                 />
                 <Query
-                    query={QUERIES.GET_USER_WORKOUT_EXERCISES}
+                    query={QUERIES.GET_WORKOUT_EXERCISES_BY_DATE}
                     variables={{ date: dateShown }}
                     context={{
                         fetchOptions: {
@@ -91,19 +91,19 @@ const DiaryPage = props => {
                         if (error) {
                             return <p>error loading exercises...</p>
                         }
-                        if (data.workoutExercises) {
-                            const { workoutExercises } = data
+                        if (data.workoutExercisesByDate) {
+                            const { workoutExercisesByDate } = data
                             return (
                                 <Fragment>
-                                    {workoutExercises.map(ex => (
+                                    {workoutExercisesByDate.map(ex => (
                                         <WorkoutExercise
                                             key={ex.id}
                                             workoutExercise={ex}
                                             onEdit={id => {
-                                                setSampleData(workoutExercises.filter(ex => ex.id !== id))
+                                                setSampleData(workoutExercisesByDate.filter(ex => ex.id !== id))
                                             }}
                                             onDelete={id => {
-                                                setSampleData(workoutExercises.filter(ex => ex.id !== id))
+                                                setSampleData(workoutExercisesByDate.filter(ex => ex.id !== id))
                                             }}
                                         />
                                     ))}

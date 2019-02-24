@@ -13,3 +13,8 @@ const _padStringWithLeadingZeros = (str, characterCount) => {
     while (str.length < characterCount) str = '0' + str
     return str
 }
+
+export const filterExercisesByNameSubstring = (exercises, substring) => {
+    const searchTerm = substring.trim().toLowerCase()
+    return searchTerm.length === 0 ? [] : exercises.filter(e => e.name.toLowerCase().includes(searchTerm))
+}

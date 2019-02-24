@@ -1,6 +1,7 @@
-import React, { useState, Fragment } from 'react'
+import React, { useState } from 'react'
+import { Query } from 'react-apollo'
 
-import { Paper, TextField, withStyles, Button, Grid, Divider, IconButton } from '@material-ui/core'
+import { Paper, TextField, withStyles, Grid, IconButton } from '@material-ui/core'
 import SearchIcon from '@material-ui/icons/Search'
 
 import Loading from '../../common/loading'
@@ -11,6 +12,7 @@ import SelectableExerciseList from '../../common/selectableExerciseList'
 import { ApolloConsumer } from 'react-apollo'
 
 import QUERIES from '../../../../database/queries'
+import { filterExercisesByNameSubstring } from '../../../../utils/util'
 
 const styles = theme => ({
     root: {
@@ -37,8 +39,8 @@ const styles = theme => ({
 
 const AddWorkoutExercise = props => {
     const { classes } = props
-    const [recentExercises, setRecentExercises] = usetstate([])
-    const [searchedExercises, setSearchedExercises] = usetstate([])
+    const [recentExercises, setRecentExercises] = useState([])
+    const [searchedExercises, setSearchedExercises] = useState([])
     const [searchTerm, setSearchTerm] = useState('')
     const [isSearching, setIsSearching] = useState(false)
     const [shouldQueryRecentEntries, setShouldQueryRecentEntries] = useState(true)
@@ -67,28 +69,26 @@ const AddWorkoutExercise = props => {
                                 label="Exercise"
                                 value={searchTerm}
                                 onChange={event => {
-                                    setCanSubmit(false)
                                     setSearchTerm(event.target.value)
                                 }}
                             />
                             <ApolloConsumer>
                                 {client => (
                                     <IconButton
-                                        disabled={searchTerm.length < 1 || isLoading}
                                         onClick={async () => {
-                                            setIsLoading(true)
+                                            // setIsLoading(true)
                                             const { data, error } = await client.query({
                                                 query: QUERIES.GET_EXERCISES_WHERE_NAME_INCLUDES_TEXT,
                                                 variables: { text: searchTerm },
                                             })
-                                            setIsLoading(false)
+                                            // setIsLoading(false)
                                             if (error) {
                                                 // handle error here
-                                                setExercises([])
+                                                // setExercises([])
                                             }
                                             if (data.exercises) {
-                                                setExercises(data.exercises)
-                                                setCanSubmit(true)
+                                                // setExercises(data.exercises)
+                                                // setCanSubmit(true)
                                             }
                                         }}
                                     >
@@ -98,7 +98,7 @@ const AddWorkoutExercise = props => {
                             </ApolloConsumer>
                             <FormSubmitOrCancel
                                 submitText="Add"
-                                submitDisabled={!canSubmit || isLoading}
+                                // submitDisabled={!canSubmit || isLoading}
                                 onSubmit={() => false}
                                 onCancel={() => false}
                             />
@@ -107,16 +107,17 @@ const AddWorkoutExercise = props => {
                 </Grid>
                 <Grid item xs={12}>
                     {shouldQueryRecentEntries ? (
-                        <Query query={QUERIES.GET_USER_EXERCISES}>
+                        <Query query={QUERIES.GET_WORKOUT_EXERCISES_NAMES}>
                             {({ loading, data, error }) => {
                                 if (loading) {
                                     return <Loading />
                                 }
                                 if (error) {
                                     // TODO: handle error
+                                    return <p>Error</p>
                                 }
-                                if (data.userExercises) {
-                                    setRecentExercises(data.userExercises)
+                                if (data.workoutExercises) {
+                                    setRecentExercises(data.workoutExercises)
                                     setShouldQueryRecentEntries(false)
                                 }
                                 return <Loading />
@@ -127,8 +128,9 @@ const AddWorkoutExercise = props => {
                     ) : searchTerm.length < 1 ? (
                         <SelectableExerciseList exercises={recentExercises} />
                     ) : searchedExercises.length < 1 ? (
-                        // TODO show filter recent exercises here
-                        <p>filtered recent exercises</p>
+                        <SelectableExerciseList
+                            exercises={filterExercisesByNameSubstring(recentExercises, searchTerm)}
+                        />
                     ) : (
                         <SelectableExerciseList exercises={searchedExercises} />
                     )}
