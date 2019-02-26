@@ -11,7 +11,7 @@ const SelectableExerciseList = props => {
         <Paper>
             <List dense>
                 {exercises.map(e => (
-                    <ListItem key={e.id} onClick={() => handleOnClick(e.id)}>
+                    <ListItem key={e.name} onClick={() => handleOnClick(e.name)}>
                         <ListItemIcon>
                             <PersonIcon />
                         </ListItemIcon>

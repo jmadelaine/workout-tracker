@@ -39,7 +39,7 @@ const styles = theme => ({
 
 const AddWorkoutExercise = props => {
     const { classes } = props
-    const [recentExercises, setRecentExercises] = useState([])
+    const [userExercises, setUserExercises] = useState([])
     const [searchedExercises, setSearchedExercises] = useState([])
     const [searchTerm, setSearchTerm] = useState('')
     const [isSearching, setIsSearching] = useState(false)
@@ -49,8 +49,8 @@ const AddWorkoutExercise = props => {
     if searchTerm.length < 1 && searchedEntries.length > 0 then SET searchedEntries to empty []
     shouldQueryRecentExercises ? QUERY :
     isSearching ? LOADING :
-    searchTerm.length < 1 ? RECENT EXERCISES :
-    searchedEntries < 1 ? RECENT EXERCISES FILTERED BY SEARCH TERM :
+    searchTerm.length < 1 ? USER EXERCISES :
+    searchedEntries < 1 ? USER EXERCISES FILTERED BY SEARCH TERM :
     SEARCHED ENTRIES
 */
 
@@ -78,7 +78,7 @@ const AddWorkoutExercise = props => {
                                         onClick={async () => {
                                             // setIsLoading(true)
                                             const { data, error } = await client.query({
-                                                query: QUERIES.GET_EXERCISES_WHERE_NAME_INCLUDES_TEXT,
+                                                query: QUERIES.EXERCISES_WITH_NAME_SUBSTRING__ID_NAME,
                                                 variables: { text: searchTerm },
                                             })
                                             // setIsLoading(false)
@@ -107,7 +107,7 @@ const AddWorkoutExercise = props => {
                 </Grid>
                 <Grid item xs={12}>
                     {shouldQueryRecentEntries ? (
-                        <Query query={QUERIES.GET_WORKOUT_EXERCISES_NAMES}>
+                        <Query query={QUERIES.USER_EXERCISES__ID_NAME}>
                             {({ loading, data, error }) => {
                                 if (loading) {
                                     return <Loading />
@@ -116,8 +116,8 @@ const AddWorkoutExercise = props => {
                                     // TODO: handle error
                                     return <p>Error</p>
                                 }
-                                if (data.workoutExercises) {
-                                    setRecentExercises(data.workoutExercises)
+                                if (data.userExercises) {
+                                    setUserExercises(data.userExercises)
                                     setShouldQueryRecentEntries(false)
                                 }
                                 return <Loading />
@@ -126,11 +126,9 @@ const AddWorkoutExercise = props => {
                     ) : isSearching ? (
                         <Loading />
                     ) : searchTerm.length < 1 ? (
-                        <SelectableExerciseList exercises={recentExercises} />
+                        <SelectableExerciseList exercises={userExercises} />
                     ) : searchedExercises.length < 1 ? (
-                        <SelectableExerciseList
-                            exercises={filterExercisesByNameSubstring(recentExercises, searchTerm)}
-                        />
+                        <SelectableExerciseList exercises={filterExercisesByNameSubstring(userExercises, searchTerm)} />
                     ) : (
                         <SelectableExerciseList exercises={searchedExercises} />
                     )}
