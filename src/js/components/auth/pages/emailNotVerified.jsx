@@ -4,11 +4,11 @@ import VerifiedUserIcon from '@material-ui/icons/VerifiedUser'
 
 import STRING_TABLE from '../../../stringTable'
 
-import Icon from '../common/icon'
-import Heading from '../common/heading'
-import Message from '../common/message'
-import Navigation from '../common/navigation'
-import Link from '../common/link'
+import Icon from '../shared/icon'
+import Heading from '../shared/heading'
+import Message from '../shared/message'
+import Navigation from '../shared/navigation'
+import Link from '../shared/link'
 import { ROUTES } from '../../../routes'
 
 const styles = theme => ({

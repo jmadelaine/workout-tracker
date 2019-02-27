@@ -7,10 +7,10 @@ import { StoreConsumer } from '../../store/index'
 import { ROUTES, APP_SUB_ROUTES } from '../../routes'
 import QUERIES from '../../database/queries'
 
-import DashboardPage from './dashboard/main/index'
-import DiaryPage from './diary/main/index'
-import AddToDiaryPage from './diary/addToDiary/index'
-import Loading from './common/loading'
+import DashboardPage from './pages/dashboard'
+import DiaryPage from './pages/diary'
+import AddToDiaryPage from './pages/addToDiary'
+import Loading from './shared/loadingSection'
 
 const showPage = (route, currentPath, setCurrentPath) => {
     return <AddToDiaryPage showDiaryPage={() => setCurrentPath(ROUTES.DIARY)} />

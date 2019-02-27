@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
 import { Query } from 'react-apollo'
 
-import { Paper, TextField, withStyles, Grid, IconButton } from '@material-ui/core'
+import { Paper, TextField, withStyles, Grid, IconButton, Typography } from '@material-ui/core'
 import SearchIcon from '@material-ui/icons/Search'
 
-import Loading from '../../common/loading'
+import Loading from '../../shared/loadingSection'
 
-import FormSubmitOrCancel from '../../common/formSubmitOrCancel'
-import SelectableExerciseList from '../../common/selectableExerciseList'
+import FormSubmitOrCancel from '../../shared/formSubmitOrCancel'
+import SelectableExerciseList from '../../shared/selectableExerciseList'
+import Error from '../../../shared/error'
+import Form from '../../../shared/form'
 
 import { ApolloConsumer } from 'react-apollo'
 
@@ -18,10 +20,17 @@ const styles = theme => ({
     root: {
         display: 'flex',
         margin: `0`,
-    },
-    paper: {
-        display: 'flex',
         flex: '1 1 auto',
+    },
+    flexFill: {
+        display: 'flex',
+        flexFlow: 'column',
+        flex: '1 1 auto',
+    },
+    flexContent: {
+        display: 'flex',
+        flexFlow: 'column',
+        flex: '0 0 auto',
     },
     cellTop: {
         padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 4}px`,
@@ -38,21 +47,20 @@ const styles = theme => ({
 })
 
 const AddWorkoutExercise = props => {
-    const { classes } = props
-    const [userExercises, setUserExercises] = useState([])
-    const [searchedExercises, setSearchedExercises] = useState([])
-    const [searchTerm, setSearchTerm] = useState('')
+    const {
+        classes,
+        searchTerm,
+        setSearchTerm,
+        userExercises,
+        setUserExercises,
+        searchedExercises,
+        setSearchedExercises,
+        onSelectExercise,
+    } = props
     const [isSearching, setIsSearching] = useState(false)
+    const [canSubmit, setCanSubmit] = useState(false)
     const [shouldQueryRecentEntries, setShouldQueryRecentEntries] = useState(true)
-
-    /*
-    if searchTerm.length < 1 && searchedEntries.length > 0 then SET searchedEntries to empty []
-    shouldQueryRecentExercises ? QUERY :
-    isSearching ? LOADING :
-    searchTerm.length < 1 ? USER EXERCISES :
-    searchedEntries < 1 ? USER EXERCISES FILTERED BY SEARCH TERM :
-    SEARCHED ENTRIES
-*/
+    const [searchTermErrorText, setSearchTermErrorText] = useState('')
 
     if (searchTerm.length < 1 && searchedExercises.length > 0) {
         setSearchedExercises([])
@@ -60,35 +68,57 @@ const AddWorkoutExercise = props => {
 
     return (
         <div className={classes.root}>
-            <Grid container>
-                <Grid item xs={12}>
-                    <Paper square className={classes.paper}>
-                        <form>
+            <Grid container className={classes.flexFill}>
+                <Grid item xs={12} className={classes.flexContent}>
+                    <Paper square>
+                        <Form>
                             <TextField
                                 fullWidth
+                                error={searchTermErrorText.length > 0}
                                 label="Exercise"
                                 value={searchTerm}
                                 onChange={event => {
+                                    if (canSubmit) {
+                                        setCanSubmit(false)
+                                    }
+                                    if (searchTermErrorText.length > 0) {
+                                        setSearchTermErrorText('')
+                                    }
                                     setSearchTerm(event.target.value)
                                 }}
                             />
+                            <Error isVisible={searchTermErrorText.length > 0} text={searchTermErrorText} />
                             <ApolloConsumer>
                                 {client => (
                                     <IconButton
+                                        disabled={isSearching || searchTerm.length < 1}
                                         onClick={async () => {
                                             // setIsLoading(true)
+
+                                            if (searchTerm.length < 1) {
+                                                setSearchTermErrorText('please enter search term')
+                                                return
+                                            }
+
+                                            if (!searchTerm.match(/[a-z]/i)) {
+                                                setSearchTermErrorText('please use letters in your search')
+                                                return
+                                            }
+
+                                            setIsSearching(true)
+                                            setSearchedExercises([])
                                             const { data, error } = await client.query({
                                                 query: QUERIES.EXERCISES_WITH_NAME_SUBSTRING__ID_NAME,
-                                                variables: { text: searchTerm },
+                                                variables: { nameSubstring: searchTerm },
                                             })
-                                            // setIsLoading(false)
+                                            setIsSearching(false)
                                             if (error) {
-                                                // handle error here
-                                                // setExercises([])
+                                                // TODO: handle error here
+                                                console.log('error getting searched exercises')
                                             }
                                             if (data.exercises) {
-                                                // setExercises(data.exercises)
-                                                // setCanSubmit(true)
+                                                setSearchedExercises(data.exercises)
+                                                setCanSubmit(true)
                                             }
                                         }}
                                     >
@@ -98,14 +128,14 @@ const AddWorkoutExercise = props => {
                             </ApolloConsumer>
                             <FormSubmitOrCancel
                                 submitText="Add"
-                                // submitDisabled={!canSubmit || isLoading}
-                                onSubmit={() => false}
+                                submitDisabled={!canSubmit || isSearching}
+                                onSubmit={() => onSelectExercise(searchTerm)}
                                 onCancel={() => false}
                             />
-                        </form>
+                        </Form>
                     </Paper>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid item xs={12} className={classes.flexFill}>
                     {shouldQueryRecentEntries ? (
                         <Query query={QUERIES.USER_EXERCISES__ID_NAME}>
                             {({ loading, data, error }) => {
@@ -126,11 +156,14 @@ const AddWorkoutExercise = props => {
                     ) : isSearching ? (
                         <Loading />
                     ) : searchTerm.length < 1 ? (
-                        <SelectableExerciseList exercises={userExercises} />
+                        <SelectableExerciseList exercises={userExercises} handleOnClick={onSelectExercise} />
                     ) : searchedExercises.length < 1 ? (
-                        <SelectableExerciseList exercises={filterExercisesByNameSubstring(userExercises, searchTerm)} />
+                        <SelectableExerciseList
+                            exercises={filterExercisesByNameSubstring(userExercises, searchTerm)}
+                            handleOnClick={onSelectExercise}
+                        />
                     ) : (
-                        <SelectableExerciseList exercises={searchedExercises} />
+                        <SelectableExerciseList exercises={searchedExercises} handleOnClick={onSelectExercise} />
                     )}
                 </Grid>
             </Grid>

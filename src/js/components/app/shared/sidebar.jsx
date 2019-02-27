@@ -18,6 +18,7 @@ const styles = theme => ({
 const Sidebar = props => {
     const { classes } = props
 
+    return <p>unused</p>
     return (
         <Drawer
             className={classes.drawer}

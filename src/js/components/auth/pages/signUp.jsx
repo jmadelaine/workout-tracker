@@ -10,17 +10,17 @@ import { ROUTES } from '../../../routes'
 
 import { isValidPassword, isValidEmail, isValidUsername } from '../../../businessLogic/validation'
 
-import Loading from '../common/loading'
-import Icon from '../common/icon'
-import Heading from '../common/heading'
-import Form from '../common/form'
-import Error from '../common/error'
+import Loading from '../shared/loading'
+import Icon from '../shared/icon'
+import Heading from '../shared/heading'
+import Form from '../../shared/form'
+import Error from '../../shared/error'
 import PasswordFormControl from '../formControls/passwordFormControl'
 import UsernameFormControl from '../formControls/usernameFormControl'
 import EmailFormControl from '../formControls/emailFormControl'
-import Submit from '../common/submit'
-import Navigation from '../common/navigation'
-import Link from '../common/link'
+import Submit from '../shared/submit'
+import Navigation from '../shared/navigation'
+import Link from '../shared/link'
 
 const styles = theme => ({
     main: {
