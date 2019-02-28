@@ -6,12 +6,6 @@ import DeleteIcon from '@material-ui/icons/Delete'
 import DragIndicatorIcon from '@material-ui/icons/DragIndicator'
 
 const styles = theme => ({
-    container: {
-        display: 'flex',
-        flex: '1 1 auto',
-        width: '100%',
-        flexWrap: 'nowrap',
-    },
     workSetText: {
         width: '100%',
         lineHeight: `${theme.spacing.unit * 8}px`,

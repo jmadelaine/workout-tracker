@@ -2,7 +2,7 @@ import React from 'react'
 import { withStyles } from '@material-ui/core'
 
 const styles = theme => ({
-    form: {
+    root: {
         width: '100%', // Fix IE 11 issue.
         marginTop: theme.spacing.unit,
     },
@@ -11,7 +11,7 @@ const styles = theme => ({
 const Form = props => {
     const { classes, children } = props
     return (
-        <form className={classes.form} onSubmit={e => e.preventDefault()} noValidate>
+        <form className={classes.root} onSubmit={e => e.preventDefault()} noValidate>
             {children}
         </form>
     )

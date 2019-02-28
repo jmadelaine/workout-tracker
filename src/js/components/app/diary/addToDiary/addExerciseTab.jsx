@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Query } from 'react-apollo'
 
-import { Paper, TextField, withStyles, Grid, IconButton, Typography } from '@material-ui/core'
+import { Paper, withStyles, Grid, List, ListSubheader, InputAdornment, FormControl, Input } from '@material-ui/core'
 import SearchIcon from '@material-ui/icons/Search'
 
 import Loading from '../../shared/loadingSection'
@@ -25,7 +25,7 @@ const styles = theme => ({
     flexFill: {
         display: 'flex',
         flexFlow: 'column',
-        flex: '1 1 auto',
+        flex: '1 0 auto',
     },
     flexContent: {
         display: 'flex',
@@ -44,6 +44,16 @@ const styles = theme => ({
     buttonLeft: {
         margin: `0 ${theme.spacing.unit * 2}px 0 0`,
     },
+    search: {
+        padding: `${theme.spacing.unit}px`,
+        margin: '0',
+    },
+    searchButton: {
+        display: 'none',
+    },
+    formPaper: {
+        padding: `${theme.spacing.unit}px 0`,
+    },
 })
 
 const AddWorkoutExercise = props => {
@@ -56,55 +66,70 @@ const AddWorkoutExercise = props => {
         searchedExercises,
         setSearchedExercises,
         onSelectExercise,
+        hasSearched,
+        setHasSearched,
     } = props
     const [isSearching, setIsSearching] = useState(false)
     const [canSubmit, setCanSubmit] = useState(false)
-    const [shouldQueryRecentEntries, setShouldQueryRecentEntries] = useState(true)
+    const [shouldQueryUserExercises, setShouldQueryUserExercises] = useState(true)
     const [searchTermErrorText, setSearchTermErrorText] = useState('')
 
-    if (searchTerm.length < 1 && searchedExercises.length > 0) {
-        setSearchedExercises([])
+    if (searchTerm.length < 1) {
+        if (searchedExercises.length > 0) {
+            setSearchedExercises([])
+        }
+        if (hasSearched) {
+            setHasSearched(false)
+        }
     }
 
     return (
         <div className={classes.root}>
             <Grid container className={classes.flexFill}>
                 <Grid item xs={12} className={classes.flexContent}>
-                    <Paper square>
-                        <Form>
-                            <TextField
-                                fullWidth
-                                error={searchTermErrorText.length > 0}
-                                label="Exercise"
-                                value={searchTerm}
-                                onChange={event => {
-                                    if (canSubmit) {
-                                        setCanSubmit(false)
+                    <Paper square className={classes.formPaper}>
+                        <Form classes={{ root: classes.search }}>
+                            <FormControl error={searchTermErrorText.length > 0} margin="normal" required fullWidth>
+                                <Input
+                                    name="exercise"
+                                    type="search"
+                                    value={searchTerm}
+                                    placeholder="Search for an exercise"
+                                    autoComplete="off"
+                                    autoFocus
+                                    startAdornment={
+                                        <InputAdornment position="start">
+                                            <SearchIcon color="action" />
+                                        </InputAdornment>
                                     }
-                                    if (searchTermErrorText.length > 0) {
-                                        setSearchTermErrorText('')
-                                    }
-                                    setSearchTerm(event.target.value)
-                                }}
-                            />
-                            <Error isVisible={searchTermErrorText.length > 0} text={searchTermErrorText} />
+                                    onChange={event => {
+                                        const value = event.target.value
+                                        if (canSubmit) {
+                                            setCanSubmit(false)
+                                        }
+                                        if (searchTermErrorText.length > 0) {
+                                            setSearchTermErrorText('')
+                                        }
+                                        setSearchTerm(value)
+                                    }}
+                                />
+                            </FormControl>
                             <ApolloConsumer>
                                 {client => (
-                                    <IconButton
+                                    <button
+                                        type="submit"
+                                        className={classes.searchButton}
                                         disabled={isSearching || searchTerm.length < 1}
                                         onClick={async () => {
-                                            // setIsLoading(true)
-
+                                            setHasSearched(false)
                                             if (searchTerm.length < 1) {
                                                 setSearchTermErrorText('please enter search term')
                                                 return
                                             }
-
                                             if (!searchTerm.match(/[a-z]/i)) {
                                                 setSearchTermErrorText('please use letters in your search')
                                                 return
                                             }
-
                                             setIsSearching(true)
                                             setSearchedExercises([])
                                             const { data, error } = await client.query({
@@ -118,53 +143,69 @@ const AddWorkoutExercise = props => {
                                             }
                                             if (data.exercises) {
                                                 setSearchedExercises(data.exercises)
+                                                setHasSearched(true)
                                                 setCanSubmit(true)
                                             }
                                         }}
-                                    >
-                                        <SearchIcon />
-                                    </IconButton>
+                                    />
                                 )}
                             </ApolloConsumer>
-                            <FormSubmitOrCancel
-                                submitText="Add"
-                                submitDisabled={!canSubmit || isSearching}
-                                onSubmit={() => onSelectExercise(searchTerm)}
-                                onCancel={() => false}
-                            />
+
+                            <Error isVisible={searchTermErrorText.length > 0} text={searchTermErrorText} />
                         </Form>
+                        <FormSubmitOrCancel
+                            submitText="Add"
+                            submitDisabled={!canSubmit || isSearching}
+                            onSubmit={() => onSelectExercise(searchTerm)}
+                            onCancel={() => false}
+                        />
                     </Paper>
                 </Grid>
                 <Grid item xs={12} className={classes.flexFill}>
-                    {shouldQueryRecentEntries ? (
-                        <Query query={QUERIES.USER_EXERCISES__ID_NAME}>
-                            {({ loading, data, error }) => {
-                                if (loading) {
-                                    return <Loading />
-                                }
-                                if (error) {
-                                    // TODO: handle error
-                                    return <p>Error</p>
-                                }
-                                if (data.userExercises) {
-                                    setUserExercises(data.userExercises)
-                                    setShouldQueryRecentEntries(false)
-                                }
-                                return <Loading />
-                            }}
-                        </Query>
-                    ) : isSearching ? (
-                        <Loading />
-                    ) : searchTerm.length < 1 ? (
-                        <SelectableExerciseList exercises={userExercises} handleOnClick={onSelectExercise} />
-                    ) : searchedExercises.length < 1 ? (
-                        <SelectableExerciseList
-                            exercises={filterExercisesByNameSubstring(userExercises, searchTerm)}
-                            handleOnClick={onSelectExercise}
-                        />
-                    ) : (
-                        <SelectableExerciseList exercises={searchedExercises} handleOnClick={onSelectExercise} />
-                    )}
+                    <Paper square className={classes.flexFill}>
+                        <List
+                            className={classes.flexFill}
+                            dense
+                            subheader={
+                                <ListSubheader component="div">
+                                    {isSearching ? 'Searching...' : hasSearched ? 'Search Results' : 'History'}
+                                </ListSubheader>
+                            }
+                        >
+                            {isSearching ? (
+                                <Loading />
+                            ) : shouldQueryUserExercises ? (
+                                <Query query={QUERIES.USER_EXERCISES__ID_NAME}>
+                                    {({ loading, data, error }) => {
+                                        if (loading) {
+                                            return <Loading />
+                                        }
+                                        if (error) {
+                                            // TODO: handle error
+                                            return <p>Error</p>
+                                        }
+                                        if (data.userExercises) {
+                                            setUserExercises(data.userExercises)
+                                            setShouldQueryUserExercises(false)
+                                        }
+                                        return <Loading />
+                                    }}
+                                </Query>
+                            ) : hasSearched ? (
+                                <SelectableExerciseList
+                                    exercises={searchedExercises}
+                                    handleOnClick={onSelectExercise}
+                                />
+                            ) : searchTerm.length < 1 ? (
+                                <SelectableExerciseList exercises={userExercises} handleOnClick={onSelectExercise} />
+                            ) : (
+                                <SelectableExerciseList
+                                    exercises={filterExercisesByNameSubstring(userExercises, searchTerm)}
+                                    handleOnClick={onSelectExercise}
+                                />
+                            )}
+                        </List>
+                    </Paper>
                 </Grid>
             </Grid>
         </div>

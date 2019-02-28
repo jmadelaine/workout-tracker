@@ -30,6 +30,7 @@ const AddToDiaryPage = props => {
     const [exerciseSearchTerm, setExerciseSearchTerm] = useState('')
     const [workoutSearchTerm, setWorkoutSearchTerm] = useState('')
     const [selectedExerciseName, setSelectedExerciseName] = useState('')
+    const [hasSearched, setHasSearched] = useState(false)
 
     return (
         <PageBase heading="Diary - Add">
@@ -60,6 +61,8 @@ const AddToDiaryPage = props => {
                             setUserExercises={setUserExercises}
                             searchedExercises={searchedExercises}
                             setSearchedExercises={setSearchedExercises}
+                            hasSearched={hasSearched}
+                            setHasSearched={setHasSearched}
                             onSelectExercise={exerciseName => {
                                 setSelectedExerciseName(exerciseName)
                             }}
