@@ -4,7 +4,6 @@ import { withStyles } from '@material-ui/core'
 const styles = theme => ({
     root: {
         width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing.unit,
     },
 })
 

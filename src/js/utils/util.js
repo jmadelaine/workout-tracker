@@ -21,13 +21,20 @@ export const filterExercisesByNameSubstring = (exercises, substring) => {
 
 // TODO: this is specific to exercise with implemented data.
 // make so we can define
-export const sortByProps = arr => {
-    return arr.sort((a, b) => {
+// TODO: if search results contain exercise with exact name (case insensitive)
+// we should show this single exercise at the top of the list, then filter the rest as below
+export const sortExercises = (exercises, searchTerm) => {
+    // TODO: need to apply same string cleaning to searchTerm as on server so we get correct match
+    return exercises.sort((a, b) => {
         // return b.hasUserImplemented !== a.hasUserImplemented
         //     ? b.hasUserImplemented
         //         ? 1
         //         : -1
-        return b.usersWhoImplementedCount !== a.usersWhoImplementedCount
+        return a.name === searchTerm
+            ? -1
+            : b === searchTerm
+            ? 1
+            : b.usersWhoImplementedCount !== a.usersWhoImplementedCount
             ? b.usersWhoImplementedCount > a.usersWhoImplementedCount
                 ? 1
                 : -1

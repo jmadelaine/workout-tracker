@@ -1,15 +1,16 @@
 import React, { useState } from 'react'
 import { Mutation } from 'react-apollo'
 
-import { CssBaseline, Paper, withStyles } from '@material-ui/core'
+import { withStyles } from '@material-ui/core'
 import PersonIcon from '@material-ui/icons/Person'
 
 import MUTATIONS from '../../../database/mutations'
 import STRING_TABLE from '../../../stringTable'
-import { ROUTES } from '../../../routes'
 
 import { isValidPassword, isValidEmail, isValidUsername } from '../../../businessLogic/validation'
 
+import PageBase from '../shared/pageBase'
+import PaperBase from '../shared/paperBase'
 import Loading from '../shared/loading'
 import Icon from '../shared/icon'
 import Heading from '../shared/heading'
@@ -22,26 +23,7 @@ import Submit from '../shared/submit'
 import Navigation from '../shared/navigation'
 import Link from '../shared/link'
 
-const styles = theme => ({
-    main: {
-        width: 'auto',
-        display: 'block', // Fix IE 11 issue.
-        marginLeft: theme.spacing.unit * 3,
-        marginRight: theme.spacing.unit * 3,
-        [theme.breakpoints.up(400 + theme.spacing.unit * 3 * 2)]: {
-            width: 400,
-            marginLeft: 'auto',
-            marginRight: 'auto',
-        },
-    },
-    paper: {
-        marginTop: theme.spacing.unit * 8,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
-    },
-})
+const styles = theme => ({})
 
 const SignUp = props => {
     const { classes, email, setEmail, username, setUsername, showSignInPage, showEmailVerificationSentPage } = props
@@ -78,9 +60,8 @@ const SignUp = props => {
             }}
         >
             {(signUp, { loading }) => (
-                <main className={classes.main}>
-                    <CssBaseline />
-                    <Paper className={classes.paper}>
+                <PageBase>
+                    <PaperBase>
                         <Loading isVisible={loading} />
                         <Icon icon={<PersonIcon />} />
                         <Heading text={STRING_TABLE.PAGES.SIGN_UP.HEADING} />
@@ -173,8 +154,8 @@ const SignUp = props => {
                                 />
                             }
                         />
-                    </Paper>
-                </main>
+                    </PaperBase>
+                </PageBase>
             )}
         </Mutation>
     )

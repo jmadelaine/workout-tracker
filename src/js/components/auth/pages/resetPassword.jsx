@@ -3,7 +3,7 @@ import { Query, Mutation } from 'react-apollo'
 import { withRouter, Redirect } from 'react-router-dom'
 import queryString from 'query-string'
 
-import { CssBaseline, Paper, withStyles } from '@material-ui/core'
+import { withStyles } from '@material-ui/core'
 import LockIcon from '@material-ui/icons/Lock'
 
 import QUERIES from '../../../database/queries'
@@ -11,6 +11,8 @@ import STRING_TABLE from '../../../stringTable'
 
 import { isValidPassword } from '../../../businessLogic/validation'
 
+import PageBase from '../shared/pageBase'
+import PaperBase from '../shared/paperBase'
 import Loading from '../shared/loading'
 import Icon from '../shared/icon'
 import Heading from '../shared/heading'
@@ -22,26 +24,7 @@ import Submit from '../shared/submit'
 import MUTATIONS from '../../../database/mutations'
 import { ROUTES } from '../../../routes'
 
-const styles = theme => ({
-    main: {
-        width: 'auto',
-        display: 'block', // Fix IE 11 issue.
-        marginLeft: theme.spacing.unit * 3,
-        marginRight: theme.spacing.unit * 3,
-        [theme.breakpoints.up(400 + theme.spacing.unit * 3 * 2)]: {
-            width: 400,
-            marginLeft: 'auto',
-            marginRight: 'auto',
-        },
-    },
-    paper: {
-        marginTop: theme.spacing.unit * 8,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        padding: `${theme.spacing.unit * 2}px ${theme.spacing.unit * 3}px ${theme.spacing.unit * 3}px`,
-    },
-})
+const styles = theme => ({})
 
 const ChangePassword = props => {
     const { classes, location } = props
@@ -72,9 +55,8 @@ const ChangePassword = props => {
                             }}
                         >
                             {(resetPassword, { loading }) => (
-                                <main className={classes.main}>
-                                    <CssBaseline />
-                                    <Paper className={classes.paper}>
+                                <PageBase>
+                                    <PaperBase>
                                         <Loading isVisible={loading} />
                                         <Icon icon={<LockIcon />} />
                                         <Heading text={STRING_TABLE.PAGES.RESET_PASSWORD.HEADING} />
@@ -111,8 +93,8 @@ const ChangePassword = props => {
                                                 }}
                                             />
                                         </Form>
-                                    </Paper>
-                                </main>
+                                    </PaperBase>
+                                </PageBase>
                             )}
                         </Mutation>
                     )
