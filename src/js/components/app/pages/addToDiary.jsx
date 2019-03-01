@@ -68,7 +68,7 @@ const AddToDiaryPage = props => {
                             }}
                         />
                     )}
-                    {currentTabIndex === 1 && (
+                    {/* {currentTabIndex === 1 && (
                         <AddWorkoutTab
                             searchTerm={workoutSearchTerm}
                             setSearchTerm={setWorkoutSearchTerm}
@@ -78,7 +78,7 @@ const AddToDiaryPage = props => {
                             setSearchedWorkouts={setSearchedWorkouts}
                             setSelectedWorkout={setSelectedWorkout}
                         />
-                    )}
+                    )} */}
                 </Fragment>
             )}
         </PageBase>

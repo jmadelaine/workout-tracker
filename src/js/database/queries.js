@@ -23,14 +23,25 @@ const QUERIES = {
             isPasswordResetTokenValid(passwordResetToken: $passwordResetToken)
         }
     `,
-    EXERCISES_WITH_NAME_SUBSTRING__ID_NAME: gql`
-        query Exercises($nameSubstring: String!) {
-            exercises(nameSubstring: $nameSubstring) {
+    EXERCISES_WITH_IMPLEMENTED_DATA_BY_NAME_SUBSTRING: gql`
+        query ExercisesWithImplementedData($nameSubstring: String!) {
+            exercisesWithImplementedData(nameSubstring: $nameSubstring) {
                 name
+                usersWhoImplementedCount
+                hasUserImplemented
             }
         }
     `,
-    USER_EXERCISES__ID_NAME: gql`
+    EXERCISES_WITH_IMPLEMENTED_DATA_FOR_USER: gql`
+        query ExercisesWithImplementedDataForUser {
+            exercisesWithImplementedDataForUser {
+                name
+                usersWhoImplementedCount
+                hasUserImplemented
+            }
+        }
+    `,
+    USER_EXERCISES__NAME: gql`
         query UserExercises {
             userExercises {
                 name

@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react'
 import { withStyles, ListItem, ListItemIcon, ListItemText } from '@material-ui/core'
 import PersonIcon from '@material-ui/icons/Person'
-import PersonOutlineIcon from '@material-ui/icons/PersonOutline'
 
 const styles = theme => ({
     item: {
@@ -19,7 +18,7 @@ const styles = theme => ({
     },
 })
 
-const SelectableExerciseList = props => {
+const ExerciseListItems = props => {
     const { classes, exercises, handleOnClick } = props
 
     return (
@@ -28,22 +27,23 @@ const SelectableExerciseList = props => {
                 <ListItem key={e.name} className={classes.item} onClick={() => handleOnClick(e.name)}>
                     <ListItemText
                         primary={e.name}
-                        secondary="Used 16 times"
+                        secondary={`${e.usersWhoImplementedCount} ${
+                            e.usersWhoImplementedCount === 1 ? 'person' : 'people'
+                        }`}
                         color="inherit"
                         classes={{
                             primary: classes.itemText,
                         }}
                     />
-                    <ListItemIcon>
-                        <PersonIcon />
-                    </ListItemIcon>
-                    <ListItemIcon>
-                        <PersonOutlineIcon />
-                    </ListItemIcon>
+                    {e.hasUserImplemented && (
+                        <ListItemIcon>
+                            <PersonIcon color="primary" />
+                        </ListItemIcon>
+                    )}
                 </ListItem>
             ))}
         </Fragment>
     )
 }
 
-export default withStyles(styles)(SelectableExerciseList)
+export default withStyles(styles)(ExerciseListItems)

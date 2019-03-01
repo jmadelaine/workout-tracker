@@ -18,3 +18,19 @@ export const filterExercisesByNameSubstring = (exercises, substring) => {
     const searchTerm = substring.trim().toLowerCase()
     return searchTerm.length === 0 ? [] : exercises.filter(e => e.name.toLowerCase().includes(searchTerm))
 }
+
+// TODO: this is specific to exercise with implemented data.
+// make so we can define
+export const sortByProps = arr => {
+    return arr.sort((a, b) => {
+        // return b.hasUserImplemented !== a.hasUserImplemented
+        //     ? b.hasUserImplemented
+        //         ? 1
+        //         : -1
+        return b.usersWhoImplementedCount !== a.usersWhoImplementedCount
+            ? b.usersWhoImplementedCount > a.usersWhoImplementedCount
+                ? 1
+                : -1
+            : b.name < a.name
+    })
+}

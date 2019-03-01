@@ -7,14 +7,14 @@ import SearchIcon from '@material-ui/icons/Search'
 import Loading from '../../shared/loadingSection'
 
 import FormSubmitOrCancel from '../../shared/formSubmitOrCancel'
-import SelectableExerciseList from '../../shared/selectableExerciseList'
+import ExerciseListItems from '../../shared/exerciseListItems'
 import Error from '../../../shared/error'
 import Form from '../../../shared/form'
 
 import { ApolloConsumer } from 'react-apollo'
 
 import QUERIES from '../../../../database/queries'
-import { filterExercisesByNameSubstring } from '../../../../utils/util'
+import { filterExercisesByNameSubstring, sortByProps } from '../../../../utils/util'
 
 const styles = theme => ({
     root: {
@@ -52,7 +52,7 @@ const styles = theme => ({
         display: 'none',
     },
     formPaper: {
-        padding: `${theme.spacing.unit}px 0`,
+        padding: `${theme.spacing.unit}px`,
     },
 })
 
@@ -133,7 +133,7 @@ const AddWorkoutExercise = props => {
                                             setIsSearching(true)
                                             setSearchedExercises([])
                                             const { data, error } = await client.query({
-                                                query: QUERIES.EXERCISES_WITH_NAME_SUBSTRING__ID_NAME,
+                                                query: QUERIES.EXERCISES_WITH_IMPLEMENTED_DATA_BY_NAME_SUBSTRING,
                                                 variables: { nameSubstring: searchTerm },
                                             })
                                             setIsSearching(false)
@@ -141,8 +141,8 @@ const AddWorkoutExercise = props => {
                                                 // TODO: handle error here
                                                 console.log('error getting searched exercises')
                                             }
-                                            if (data.exercises) {
-                                                setSearchedExercises(data.exercises)
+                                            if (data.exercisesWithImplementedData) {
+                                                setSearchedExercises(sortByProps(data.exercisesWithImplementedData))
                                                 setHasSearched(true)
                                                 setCanSubmit(true)
                                             }
@@ -175,7 +175,7 @@ const AddWorkoutExercise = props => {
                             {isSearching ? (
                                 <Loading />
                             ) : shouldQueryUserExercises ? (
-                                <Query query={QUERIES.USER_EXERCISES__ID_NAME}>
+                                <Query query={QUERIES.EXERCISES_WITH_IMPLEMENTED_DATA_FOR_USER}>
                                     {({ loading, data, error }) => {
                                         if (loading) {
                                             return <Loading />
@@ -184,22 +184,19 @@ const AddWorkoutExercise = props => {
                                             // TODO: handle error
                                             return <p>Error</p>
                                         }
-                                        if (data.userExercises) {
-                                            setUserExercises(data.userExercises)
+                                        if (data.exercisesWithImplementedDataForUser) {
+                                            setUserExercises(sortByProps(data.exercisesWithImplementedDataForUser))
                                             setShouldQueryUserExercises(false)
                                         }
                                         return <Loading />
                                     }}
                                 </Query>
                             ) : hasSearched ? (
-                                <SelectableExerciseList
-                                    exercises={searchedExercises}
-                                    handleOnClick={onSelectExercise}
-                                />
+                                <ExerciseListItems exercises={searchedExercises} handleOnClick={onSelectExercise} />
                             ) : searchTerm.length < 1 ? (
-                                <SelectableExerciseList exercises={userExercises} handleOnClick={onSelectExercise} />
+                                <ExerciseListItems exercises={userExercises} handleOnClick={onSelectExercise} />
                             ) : (
-                                <SelectableExerciseList
+                                <ExerciseListItems
                                     exercises={filterExercisesByNameSubstring(userExercises, searchTerm)}
                                     handleOnClick={onSelectExercise}
                                 />
