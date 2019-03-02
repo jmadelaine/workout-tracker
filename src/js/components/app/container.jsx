@@ -10,10 +10,15 @@ import QUERIES from '../../database/queries'
 import DashboardPage from './pages/dashboard'
 import DiaryPage from './pages/diary'
 import AddToDiaryPage from './pages/addToDiary'
+import AddExercisePage from './pages/addExercise'
+import AddSetsPage from './pages/addSets'
 import Loading from './shared/loadingSection'
 
+// TODO this container is only rendered once, therefore if user becomes unauthenticated
+// during app use, it will not redirect to sign in!!
+
 const showPage = (route, currentPath, setCurrentPath) => {
-    return <AddToDiaryPage showDiaryPage={() => setCurrentPath(ROUTES.DIARY)} />
+    return <AddSetsPage showDiaryPage={() => setCurrentPath(ROUTES.DIARY)} />
 
     if (currentPath === `${ROUTES.DIARY}${APP_SUB_ROUTES.ADD_TO_DIARY}`) {
         return <AddToDiaryPage showDiaryPage={() => setCurrentPath(ROUTES.DIARY)} />

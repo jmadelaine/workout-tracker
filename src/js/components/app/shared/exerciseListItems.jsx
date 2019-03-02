@@ -28,7 +28,7 @@ const ExerciseListItems = props => {
                     <ListItemText
                         primary={e.name}
                         secondary={`${e.usersWhoImplementedCount} ${
-                            e.usersWhoImplementedCount === 1 ? 'person' : 'people'
+                            e.usersWhoImplementedCount === 1 ? 'user' : 'users'
                         }`}
                         color="inherit"
                         classes={{

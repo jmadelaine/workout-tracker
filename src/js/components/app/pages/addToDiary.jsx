@@ -1,86 +1,68 @@
-import React, { useState, Fragment } from 'react'
+import React, { useState } from 'react'
 
-import { withStyles, Tabs, Tab, Paper } from '@material-ui/core'
-import ArrowBackIcon from '@material-ui/icons/ArrowBack'
+import { withStyles, Paper, Grid, FormControlLabel, FormControl, Checkbox, Button } from '@material-ui/core'
 import AddIcon from '@material-ui/icons/Add'
-import MoreVertIcon from '@material-ui/icons/MoreVert'
 
 import PageBase from '../shared/pageBase'
-import AddExerciseTab from '../diary/addToDiary/addExerciseTab'
-import AddWorkoutTab from '../diary/addToDiary/addWorkoutTab'
+import Form from '../../shared/form'
+import { TextField } from 'material-ui'
 
 const styles = theme => ({
-    tabIndicator: {
-        backgroundColor: theme.palette.primary.main,
-    },
-    tab: {
+    root: {
         display: 'flex',
+        margin: `0`,
         flex: '1 1 auto',
-        maxWidth: 'none',
+    },
+    flexFill: {
+        display: 'flex',
+        flexFlow: 'column',
+        flex: '1 0 auto',
+    },
+    flexContent: {
+        display: 'flex',
+        flexFlow: 'column',
+        flex: '0 0 auto',
+    },
+    listFlexContainer: {
+        display: 'flex',
+        flexFlow: 'column',
+        flex: '1 0 0',
     },
 })
 
 const AddToDiaryPage = props => {
     const { classes } = props
-    const [currentTabIndex, setCurrentTabIndex] = useState(0)
-    const [userExercises, setUserExercises] = useState([])
-    const [userWorkouts, setUserWorkouts] = useState([])
-    const [searchedExercises, setSearchedExercises] = useState([])
-    const [searchedWorkouts, setSearchedWorkouts] = useState([])
-    const [exerciseSearchTerm, setExerciseSearchTerm] = useState('')
-    const [workoutSearchTerm, setWorkoutSearchTerm] = useState('')
-    const [selectedExerciseName, setSelectedExerciseName] = useState('')
-    const [hasSearched, setHasSearched] = useState(false)
+    const [saveAsWorkout, setSaveAsWorkout] = useState(false)
 
     return (
         <PageBase heading="Diary - Add">
-            {selectedExerciseName.length > 0 ? (
-                <Fragment>
-                    <p>{selectedExerciseName}</p>
-                    <button onClick={() => setSelectedExerciseName('')}>CLEAR EXERCISE NAME</button>
-                </Fragment>
-            ) : (
-                <Fragment>
-                    <Paper square>
-                        <Tabs
-                            classes={{
-                                indicator: classes.tabIndicator,
-                            }}
-                            value={currentTabIndex}
-                            onChange={(_, value) => setCurrentTabIndex(value)}
-                        >
-                            <Tab className={classes.tab} label="Exercise" />
-                            <Tab className={classes.tab} label="Workout" />
-                        </Tabs>
-                    </Paper>
-                    {currentTabIndex === 0 && (
-                        <AddExerciseTab
-                            searchTerm={exerciseSearchTerm}
-                            setSearchTerm={setExerciseSearchTerm}
-                            userExercises={userExercises}
-                            setUserExercises={setUserExercises}
-                            searchedExercises={searchedExercises}
-                            setSearchedExercises={setSearchedExercises}
-                            hasSearched={hasSearched}
-                            setHasSearched={setHasSearched}
-                            onSelectExercise={exerciseName => {
-                                setSelectedExerciseName(exerciseName)
-                            }}
-                        />
-                    )}
-                    {/* {currentTabIndex === 1 && (
-                        <AddWorkoutTab
-                            searchTerm={workoutSearchTerm}
-                            setSearchTerm={setWorkoutSearchTerm}
-                            userWorkouts={userWorkouts}
-                            setUserWorkouts={setUserWorkouts}
-                            searchedWorkouts={searchedWorkouts}
-                            setSearchedWorkouts={setSearchedWorkouts}
-                            setSelectedWorkout={setSelectedWorkout}
-                        />
-                    )} */}
-                </Fragment>
-            )}
+            <div className={classes.root}>
+                <Grid container className={classes.flexFill}>
+                    <Grid item xs={12} className={classes.flexContent}>
+                        <Paper square className={classes.formPaper}>
+                            <Button color="primary">Add</Button>
+
+                            <Form>
+                                <FormControl>
+                                    <FormControlLabel
+                                        label="Save as workout"
+                                        control={
+                                            <Checkbox
+                                                color="primary"
+                                                checked={saveAsWorkout}
+                                                onChange={() => setSaveAsWorkout(!saveAsWorkout)}
+                                            />
+                                        }
+                                    />
+                                </FormControl>
+                            </Form>
+                        </Paper>
+                    </Grid>
+                    <Grid item xs={12} className={classes.listFlexContainer}>
+                        <Paper square className={classes.listFlexContainer} />
+                    </Grid>
+                </Grid>
+            </div>
         </PageBase>
     )
 }

@@ -19,8 +19,6 @@ export const filterExercisesByNameSubstring = (exercises, substring) => {
     return searchTerm.length === 0 ? [] : exercises.filter(e => e.name.toLowerCase().includes(searchTerm))
 }
 
-// TODO: this is specific to exercise with implemented data.
-// make so we can define
 // TODO: if search results contain exercise with exact name (case insensitive)
 // we should show this single exercise at the top of the list, then filter the rest as below
 export const sortExercises = (exercises, searchTerm) => {
